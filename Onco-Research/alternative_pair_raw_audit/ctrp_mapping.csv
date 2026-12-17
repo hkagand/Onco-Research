@@ -1,0 +1,16 @@
+drug_id,status,curves
+1022,eligible,803
+1022,no_expression,18
+1022,unmatched,47
+1026,eligible,790
+1026,no_expression,17
+1026,unmatched,48
+1079,eligible,793
+1079,no_expression,16
+1079,unmatched,48
+1083,eligible,775
+1083,no_expression,16
+1083,unmatched,44
+1190,eligible,795
+1190,no_expression,18
+1190,unmatched,48

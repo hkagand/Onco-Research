@@ -1,0 +1,13 @@
+scope: cell_line
+endpoint: LN_IC50
+R: 4.5.2
+seed: 42
+selected_genes: 256
+ridge_penalty: 10
+mlp_penalty: 0.1
+ridge_validation_mae: 1.39660752457917
+mlp_validation_mae: 1.53593891655516
+     work/paclitaxel_common_range.csv work/depmap_paclitaxel_expression.csv 
+   "93341016a914071ebda403b92e5d3456"    "55706c9614b4baada76c52fbe5809f49" 
+           work/depmap_unique_ids.csv 
+   "48187dc90ea44229ee02b873ff5a1f2c" 

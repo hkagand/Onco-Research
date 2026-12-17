@@ -1,0 +1,10 @@
+"scope","n","donors","model","spearman"
+"new_donor_and_line",398,395,"lineage_only",0.374750005018817
+"new_donor_and_line",398,395,"ridge",0.498956639883635
+"new_donor_and_line",398,395,"lineage_ridge",0.437425516764476
+"new_line_donor_unknown",0,0,"lineage_only",NA
+"new_line_donor_unknown",0,0,"ridge",NA
+"new_line_donor_unknown",0,0,"lineage_ridge",NA
+"training_overlap",367,360,"lineage_only",0.390756545150332
+"training_overlap",367,360,"ridge",0.580612532871922
+"training_overlap",367,360,"lineage_ridge",0.546270975667047

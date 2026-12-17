@@ -1,0 +1,21 @@
+\section{gCSI üçüncü tarama ve sabit modelin son durumu}
+Genentech ham dağıtım adresi üzerinden veri alınamadığı için ORCESTRA tarafından hazırlanan gCSI 2019 PharmacoSet kullanıldı \cite{gcsi,haverty}. 1,7 GB'lık arşivin yerel MD5 özeti Zenodo kaydındaki değerle eşleşti. PharmacoSet'in deney metadata'sı ve ham doz--canlılık dizisi deney kimliğiyle hizalandı. Paclitaxel etiketine tam eşleşen kayıtlar seçildi. Dozlar mikromolar, canlılık yüzdesi bölü 100 olarak işlendi. Alternatif formülasyon adları paklitaksele otomatik birleştirilmedi.
+
+550 eğri, 496 farklı örnek etiketi içeriyordu. Deney satırı düzeyinde 491 eğri önceki hat veya donörlerle örtüştü. 26 eğri, RNA-seq bulunan 23 yeni hatta karşılık geldi. 21 eğri RNA-seq bulunmayan 18 yeni hatta, 12 eğri ise belirsiz veya bulunamayan eşleşmelere karşılık geldi. Satır sayısı ve benzersiz hat sayısı birbirine karıştırılmamalıdır.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Yrr@{}}
+\toprule
+Uygunluk koşulu & CCLE 2015 & gCSI 2019 \\
+\midrule
+Paklitaksel yanıt satırı veya eğrisi & 503 & 550 \\
+Sabit 0,002--0,010~\uM{} penceresinin uçlarını kapsayan kayıt & 0 & 550 \\
+Sabit pencere içinde en az iki ölçülmüş doz ve uç kapsamı & 0 & 0 \\
+Yeni donör ve hat, RNA-seq ve doz koşullarını birlikte karşılayan hat & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+gCSI'nin tüm eğrilerinde sabit pencere içinde yalnız bir ölçülmüş doz vardır. Yaygın gridde bu nokta yaklaşık 0,004125~\uM{} ve yanındaki ölçümler 0,001375 ve 0,012375~\uM{}'dır. Uçları çevreleyen ölçümlerin bulunması, pencere içinde yeterli gözlem bulunduğu anlamına gelmez. Üçüncü test için ilk ortak AUC deneyinde uygulanan iki iç ölçüm koşulu korundu. Bu nedenle gCSI üzerinde sayısal performans hesaplanmadı. Bu karar model performansının gözlenen başarısızlığı değil, önceden tanımlanan ölçüm tasarımına göre veri uygunluğu sonucudur.
+
+Son modelin 256 gen kimliği, eğitim merkez ve ölçeği, ridge katsayıları ve sabit CTRPv2 düzeltmesi tek RDS nesnesinde saklandı. Önceki 391 test tahmini, bu nesnedeki katsayılarla tekrar uygulandığında mutlak sayısal fark $10^{-10}$ eşiğinin altında kaldı. Araştırma sürümü, üçüncü taramada sayısal doğrulama için ölçüm aralığının uygun olduğu ve daha önce kullanılmamış hatlar içeren yeni bir veri setine ihtiyaç duyar.

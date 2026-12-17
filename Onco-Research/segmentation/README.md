@@ -1,0 +1,8 @@
+# Maskesiz inceleme
+Bu deney için önceden hazırlanmış BraTS 2021 FLAIR verileri kullanıldı. Kafatası çıkarılmış, yaklaşık 1 mm izotropik, tek kanallı 3B NIfTI gereklidir. İnceleme alanı bütün vücuda açık olsa da otomatik ağaç yalnızca bu beyin FLAIR bağlamında eğitildi. Klinik doğrulama yoktur. Negatif olgulardaki yanlış alarm oranı veya çok odaklı hastalık performansı ölçülmedi.
+
+01017 ve 01018'den vaka başına 100.000 pozitif sinyalli voksel seçildi. Hedef, kaynak maskede sıfırdan büyük etiketlerin birleşimidir. Girdiler vaka içinde standartlaştırılmış sinyal ve iki komşuluk ölçeğinde ortalama sinyaldir. Derinliği beşle sınırlandırılmış karar ağacı eğitildi. Çıktıda altı komşuluğa göre en büyük bağlantılı bileşen tutulur. seed ve eğitim parametreleri train.py dosyasındadır. Eğitim için bu klasörde python train.py <BraTS_dosyalarının_klasörü> çalıştırılır.
+
+01019 bu modelin eğitimine ve parametre seçimine girmedi, ancak proje içinde daha önce görüntü ve geometri deneyi olarak kullanıldı. holdout.json tarayıcıyla aynı JavaScript fonksiyonunun bu tek dosyada kaynak işaretlemeye göre sonucudur. Referansın önemli bir bölümü kaçırılmıştır. 01019 FLAIR görüntüsünü BraTS erişim koşulları kapsamında edinip MR ekranından yükleyebilirsiniz.
+
+Noktadan büyütme diğer anatomiler için etkileşimli bir çizim yardımıdır. Komşular seçilen noktanın sinyaline göre süzülür; fiziksel yarıçap ve altı komşuluk bağlantısı aramayı sınırlar. Ayrı bir lezyon tanı modeli içermez. İki yöntemde de mor kaplama taslaktır. Hekim kabul edene kadar hacim ve taşınım hesabına girmez. Kabul işlemi bir klinik doğrulama sayılmaz.

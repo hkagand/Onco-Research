@@ -1,0 +1,36 @@
+{
+  "numpy": "2.5.5",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.4.1",
+  "scope": "GDSC2 retrospective internal comparison; no CTRPv2 model selection",
+  "settings": {
+    "ridge": [
+      0.1,
+      1,
+      10
+    ],
+    "mlp": [
+      [
+        1,
+        40
+      ],
+      [
+        1,
+        80
+      ],
+      [
+        10,
+        40
+      ],
+      [
+        10,
+        80
+      ]
+    ]
+  },
+  "mlp_hidden_layers": [
+    32,
+    16,
+    8
+  ]
+}

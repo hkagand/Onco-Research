@@ -1,0 +1,42 @@
+\section{Hipotezlerin değerlendirilmesi ve teslim kapsamı}
+\begin{tabularx}{\textwidth}{@{}p{.09\textwidth}YY@{}}
+\toprule
+Hipotez & Bulgular & Yorum \\
+\midrule
+H1 & RNA-seq Ridge, paklitaksel dış sıralamasında doku kökeni referansını geçti. & Göreli tek ilaç duyarlılığı için destek vardır. Hücre hattı sonucudur. \\
+H2 & Doz hedefi eşitlense de sapma sürdü. CTRPv2 köprüsü CTRPv2 içinde hatayı düşürdü. & Sayısal tarama farkı sürdü. Yeni taramaya genelleme açık kaldı. \\
+H3 & Ana tek ilaçlı karşılaştırmada MLP Ridge'i geçmedi. Çok ilaçlı sıralamada istikrarlı bir RNA-seq kazancı bulunmadı. & Bu veri ve ayarlarda model karmaşıklığına dayalı üstünlük gösterilemedi. \\
+H4 & 5SYF'de yakın poz bulundu, fakat kutu ve tohum kontrollerinde başarı düşük kaldı. & Alternatif yapı tekil poz başarısı sağladı. Kararlı geri kazanım gösterilemedi. \\
+\bottomrule
+\end{tabularx}
+
+Teslim edilen araştırma sürümü kaynak kodu, işlenmiş etiketleri ve metrikleri, sabit modelleri, bir tarayıcı arayüzünü ve yeniden üretim adımlarını içerir. Sentetik vaka akışı, NIfTI görüntü ve maske geometrisi, koşullu taşınım ile hücre hattı deneyleri aynı arayüzde erişilebilir. Ortak hasta kohortunda birlikte eğitilmiş görüntü ve RNA-seq modeli, otomatik segmentasyon ve klinik ilaç seçimi ayrı çalışma hedefleridir.
+
+\subsection{Sade çalışma ekranı}
+Ana ekranda MR kesiti, maske, hacim ve boyut ölçümleri yer alır. İki varsayımsal taşınım senaryosu çalıştırıldığında tümör içinde ortalama maruziyetin hangi senaryoda yüksek olduğu sade bir cümleyle gösterilir. Ölçüm tablosu, kesit haritası, denklemler, model doğrulamaları ve docking sonuçları açılır bölümlerdedir. Araştırma ekranı, hasta için ilaç sıralaması veya doz önerisi üretmez.
+
+\subsection{Gerçek veri pilotuna hazırlık}
+Arayüz, görüntü açma, maske açma, fiziksel uyum ve ölçüm durumunu ayrı gösterir.
+Bilinen geometriyle üretilen NIfTI dosyalarında 48 maskeli voksel, 1,152 mL
+hacim ve $8\times9\times16$ mm boyut ölçümleri doğrulandı. Kaydırılmış dönüşüm,
+tekil dönüşüm, boş maske ve ikili olmayan maske sınandı. Gerçek vaka pilotu
+için referans görüntüleyici ölçümlerini kaydeden boş şablon eklendi.
+Klinik yanıt tahmini ve üç tedavinin karşılaştırılması için ayrı tasarımlar
+hazırlandı \cite{externalclin}. Bu aşamada hasta verisiyle model eğitimi
+veya klinik doğrulama yapılmadı.
+
+\subsection{Yayımlanmış bir FLAIR ve maske ile geometri karşılaştırması}
+Açık BraTS 2021 arşivinden 01017 olgusunun FLAIR görüntüsü ve yayımlanmış
+segmentasyonu alındı \cite{bratspilot}. Pozitif etiketler ikili maskeye
+dönüştürüldü. NiBabel ile uygulamanın JavaScript hesapları görüntü ve
+maskenin fiziksel dönüşümünde, 98.447 pozitif vokselde, 98,447 mL hacimde
+ve $54\times92\times68$ mm sınır kutusunda eşleşti. Bu, ön işlenmiş tek
+açık veri vakasında geometri karşılaştırmasıdır. Uzman tarafından
+görsel inceleme ve hastane dosya iş akışı ayrı değerlendirme gerektirir.
+
+Arşiv sırasındaki 01018 ve 01019 olgularında aynı karşılaştırma tekrarlandı.
+Uygulama ve NiBabel, sırasıyla 130,763 ve 161,243 mL maske hacmi,
+$61\times91\times82$ ve $73\times86\times85$ mm sınır kutusu verdi.
+Fiziksel dönüşüm ve dört kesitteki maske sayımları eşleşti.
+Bu ek karşılaştırmalar JavaScriptCore üzerinde yürütüldü.
+Tarayıcı entegrasyon deneyi 01017 olgusuna aittir.

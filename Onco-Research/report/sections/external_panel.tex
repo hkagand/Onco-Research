@@ -1,0 +1,177 @@
+\section{Çok ilaçlı model için dış test verisinin denetimi}
+Dört ilaçlı GDSC2 panelinin sabit AUC penceresi 0,00001--0,010~\uM{} idi. Bu hedefi değiştirmeden bağımsız değerlendirme yapabilmek için aynı bileşiklerin aynı hücre hatlarında ölçülmesi, konsantrasyonların pencerenin iki sınırını kapsaması ve pencere içinde en az iki farklı ölçülmüş doz bulunması koşulları uygulandı.
+
+CTRPv2 bileşik ve deney metadata tabloları, ortalama ölçülmüş doz--yanıt tablosuyla bileşik ve deney kimliği üzerinden birleştirildi \cite{ctrp}. CCLE 2015'te bileşik adları yanıt tablosundan, gCSI'de deney düzeyindeki etiketler yerel PharmacoSet dosyasından çıkarıldı \cite{ccle,gcsi}. Normalleştirilmiş adlar ve denetim kodundaki eş adlar kullanıldı. Farklı etkin maddeler aynı bileşik kabul edilmedi. Kaynak dosyalarının SHA-256 değerleri ve bileşik envanterleri analiz çıktısına kaydedildi.
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Bileşik & CTRPv2 & CCLE 2015 & gCSI \\
+\midrule
+Paklitaksel & 843 hat & 503 hat & 550 deney kaydı \\
+SN-38 & 713 hat & Eşleşme yok & Eşleşme yok \\
+Daktinomisin & Eşleşme yok & Eşleşme yok & Eşleşme yok \\
+Romidepsin & Eşleşme yok & Eşleşme yok & Eşleşme yok \\
+\bottomrule
+\end{tabularx}
+
+CTRPv2'de 691 yerel hücre hattı kimliği hem paklitaksel hem SN-38 ölçümüne sahipti. Paklitaksel için en düşük ölçülen doz 0,002~\uM{}, SN-38 için 0,000041~\uM{} idi. İki bileşikte de sabit pencerenin 0,00001~\uM{} alt sınırı karşılanmadı. Dolayısıyla dört ilaçlı model için dış performans metriği hesaplanmadı.
+
+Önceki paklitaksel deneyindeki 0,002--0,010~\uM{} penceresinde 686 CTRPv2 hattı iki bileşik için de yalnızca doz uygunluğu ölçütlerini sağladı. Bu aday sayı, RNA-seq eşleştirmesi ve GDSC2 eğitim donörlerinin dışlanmasından önce hesaplandı. İki ilaçlı değerlendirme yeni bir hedeftir. GDSC2 ham verisinde aynı pencerede paklitaksel ve SN-38 etiketleri hesaplanıp model yeniden eğitilirse test edilebilir.
+
+\subsection{Paklitaksel--SN-38 bağımsız tarama testi}
+İki bileşik için 0,002--0,010~\uM{} aralığındaki AUC, log doz üzerinde trapez integrasyonu ve pencere uzunluğuyla normalizasyonla hesaplandı. GDSC2 kuyu sinyalleri plaka boş ve araç kontrolleriyle normalize edildi. CTRPv2'de ölçülmüş log2 değerler doğrusal ölçeğe çevrildi. Pencere dışına ekstrapolasyon yapılmadı. Birden çok uygun eğrinin AUC değeri hücre hattı ve bileşik düzeyinde medyanla birleştirildi.
+
+GDSC2'de iki hedefi de olan 466 hücre hattıyla eğitim yapıldı. CTRPv2'de iki hedef ve RNA-seq profili olan 632 hat bulundu. Eğitimdeki 281 hat ve aynı donöre ait yedi başka hat çıkarıldı. Testte 342 donöre ait 344 hat kaldı. Gen seçimi ve ölçekleme yalnızca eğitim bölümlerinde yapıldı. Ridge ve MLP ayarları, GDSC2 içinde donör gruplu beş katlı doğrulamada AUC MAE ile seçildi. MLP eğitiminde tanımlı iterasyon tavanına ulaşıldı. Dış yanıtlar ayar seçiminde veya yeniden eğitimde kullanılmadı. CTRPv2 daha önce tek ilaçlı araştırmada incelendiği için bu karşılaştırma önceden kaydedilmiş kör bir deney olarak yorumlanmamalıdır.
+
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Model & AUC MAE & İki ilaç sırası doğruluğu \\
+\midrule
+GDSC2 ilaç ortalaması & 0,2492 & \%21,5 \\
+Ridge & 0,2240 & \%23,5 \\
+Çok çıktılı MLP & 0,2409 & \%28,5 \\
+\bottomrule
+\end{tabularx}
+
+Sıralama farkının 10.000 eşleştirilmiş donör bootstrap örneğindeki \%95 yüzdelik aralığı ridge için $+2{,}03$ yüzde puan ($+0{,}58$ ile $+3{,}75$), MLP için $+6{,}98$ yüzde puandı ($+3{,}49$ ile $+10{,}53$). Aralıklar test donörlerinin örneklemesine koşulludur. İki model de düşük mutlak doğruluk verdi. Eğitimde 466 hattın 345'inde SN-38 daha düşük AUC'ye sahipti. Dış testte 344 hattın 270'inde paklitaksel daha düşük AUC verdi. Ayrıca dış performans hesabından çıkarılmış, iki taramada da ölçülen aynı 281 hattın 133'ünde sıra yönü değişti. Böylece farkın bir kısmı aynı hücre hatlarında da gözlendi. Bu karşılaştırma deney koşulları, normalizasyon ve başka tarama farklarının ayrı ayrı etkisini belirleyemez.
+
+\subsection{Eşleşmiş hatlarla taramalar arası kalibrasyon}
+281 ortak hat ve 281 donörde CTRPv2 AUC eksi GDSC2 AUC farkının medyanı ilaç başına hesaplandı. Bu fark paklitakselde $-0{,}2371$, SN-38'de $+0{,}0529$ idi. Sabit GDSC2 tahminlerine bu değerler eklendi. İlaç ortalaması referansına da aynı düzeltme uygulandı. Düzeltme için kullanılan donörler 344 hatlık dış testten ayrıdır. Test grubunun önceki sonuçları görülmüş olduğundan çalışma keşifsel bir takip analizidir.
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Model & Düzeltme öncesi sıra doğruluğu & Düzeltme sonrası sıra doğruluğu & Düzeltme sonrası MAE \\
+\midrule
+İlaç ortalaması & \%21,5 & \%78,5 & 0,2106 \\
+Ridge & \%23,5 & \%77,3 & 0,1733 \\
+MLP & \%28,5 & \%70,3 & 0,1849 \\
+\bottomrule
+\end{tabularx}
+
+Kalibre edilmiş ilaç ortalaması her hatta paklitakseli öne koydu. Ridge'in bu referansa göre sıralama farkı $-1{,}16$ yüzde puandır (\%95 donör bootstrap aralığı $-4{,}35$ ile $+2{,}03$). MLP'nin farkı $-8{,}14$ yüzde puandır ($-13{,}12$ ile $-3{,}19$). Düzeltme sonrasında ridge daha düşük sayısal AUC hatası verdi, ancak RNA-seq ile örneğe özgü sıralama kazancı gösterilemedi. Bootstrap aralıkları sabit düzeltmeye koşulludur. Yeni bir taramada bu düzeltmenin taşınabilirliği sınanmadı.
+
+\subsection{Hücre hattına özgü ilaç farkının ayırt edilmesi}
+CTRPv2'de 270 hatta paklitaksel, 74 hatta SN-38 daha düşük AUC verdi. Kalibre edilmiş ilaç ortalaması tüm hatlarda paklitakseli öne koyduğu için ham doğruluk iki sınıftaki başarımı birlikte göstermez. Pozitif sınıf olarak SN-38'in daha düşük AUC verdiği hatlar, sürekli skor olarak tahmin edilen $\mathrm{AUC}_{\mathrm{paklitaksel}}-\mathrm{AUC}_{\mathrm{SN38}}$ kullanıldı. Sabit ilaç düzeltmeleri bu skorun hatlar arası sırasını koruduğu için AUROC düzeltme öncesindeki sürekli skordan hesaplandı. Dengeli doğruluk, kalibre edilmiş tahminlerde sıfır eşiğinde iki sınıfın yakalama oranının ortalamasıdır.
+
+\begin{tabularx}{\textwidth}{@{}lYYYY@{}}
+\toprule
+Model & AUROC & Dengeli doğruluk & SN-38 yakalama & Paklitaksel yakalama \\
+\midrule
+İlaç ortalaması & 0,500 & \%50,0 & \%0,0 & \%100,0 \\
+Ridge & 0,595 & \%56,1 & \%18,9 & \%93,3 \\
+MLP & 0,586 & \%57,6 & \%35,1 & \%80,0 \\
+\bottomrule
+\end{tabularx}
+
+10.000 donör bootstrap tekrarında AUROC için \%95 yüzdelik aralıklar ridge'de 0,517--0,674, MLP'de 0,506--0,665 idi. Modellerde sınırlı ayırt etme sinyali gözlendi. SN-38'in daha düşük AUC verdiği 74 hattın ridge ile 14'ü, MLP ile 26'sı bulundu. Eşik test etiketleriyle ayarlanmadı. Analiz daha önce incelenmiş aynı test grubuna dayanır. Aralıklar sabit modeller ve sabit kalibrasyon altında donör örneklemesini yansıtır.
+
+\subsection{Üçüncü tarama: PRISM 19Q4}
+Resmî PRISM v4 dosyalarının sağlama değerleri doğrulandı \cite{prism19q4}. Birincil taramada iki ilaç 2,5~\uM{} tek dozda yer aldı. İkincil taramada iki ilacın birlikte ölçüldüğü HTS002 serisi kullanıldı. MTS010 kaydında paklitaksel vardı, SN-38 eşleşmesi bulunmadı. HTS002 için gözlenen log2 yanıtlar doğrusal ölçeğe çevrildi ve 0,002--0,010~\uM{} AUC önceki ölçütlerle hesaplandı.
+
+481 PRISM hattının 20'si eşlenik doz penceresi, dördü donör veya RNA-seq bilgisi nedeniyle çıkarıldı. 225 hat GDSC2 eğitim donörleriyle, 191 başka hat önceki CTRPv2 kohortuyla örtüştü. Geriye 41 yeni donörden 41 hat kaldı. Bu grupta 40 hatta SN-38, bir hatta paklitaksel daha düşük AUC verdi. Önceki CTRPv2 donörlerinden gelen 191 hat içinde de ölçülen sıra 183 hatta SN-38 lehindeydi. Bu 191 hat performans hesabına alınmadı.
+
+Dondurulmuş GDSC2 ağırlıkları ve değişmeden taşınan CTRPv2 AUC düzeltmeleri kullanıldığında, SN-38'in önde olduğu 40 hattan 2'si Ridge, 12'si MLP ve sıfırı basit referansla yakalandı. Tek paklitaksel hattı üç modelde de doğru sınıflandı. Ham sürekli skorda AUROC Ridge için 0,20, MLP için 0,95 idi. Her AUROC karşılaştırması aynı tek paklitaksel hattına dayandığından bu değerlerden güvenilir model üstünlüğü veya bağımsız doğrulama sonucu çıkarılamaz. Tek sınıflı bootstrap örnekleri tanımsız olduğu için dışlandı. İki sınıfın da temsil edildiği 6.338 örneğin tümünde aynı paklitaksel hattı kullanılmıştır.
+
+\subsection{Bir sonraki bağımsız doğrulama için kesinlik tasarımı}
+Yeni tarama için birincil ölçüt, dondurulmuş Ridge modelinin tahmin ettiği iki ilaç arasındaki AUC farkından hesaplanan AUROC olarak belirlendi. MLP ve sınıf başına yakalama oranları ikincil ölçütlerdir. Model dosyası ve CTRPv2 düzeltmesi sağlama değerleriyle sabitlendi. Önceki deneylerden ayrı donörler ve donör başına tek hat kullanılacağı protokole yazıldı.
+
+Sınıf başına yakalama oranı için en kötü durumda \%95 Wilson aralığının yarı genişliğinin en fazla 10 yüzde puan olması hedeflendi. Bunun için her sınıfta en az 93 bağımsız donör gerekir. Bağımsız binom örnekleme varsayımıyla, iki sınıfta bu sayıya birlikte ulaşma olasılığının en az \%90 olması için küçük sınıf oranı \%50, \%25 ve \%10 iken sırasıyla 209, 415 ve 1.049 uygun donör gerekir. Bunlar varsayıma dayalı kapsam senaryolarıdır ve AUROC güç hesabı değildir. Yeni bir taramadan sonuç elde edilmedi.
+
+\subsection{Yeni tarama adaylarının kapsam denetimi}
+GDSC1 8.5 çalışma kitabında paklitaksel (11) ve SN-38 (1490 ve 1494) kayıtları ayrı tutuldu \cite{gdsc1release85}. Sanger kimliklerinden tekil DepMap eşleşmeleri, ifade profili ve bilinen donör arandı. Önceki iki ilaçlı GDSC2 eğitim, CTRPv2 ve PRISM kohortlarındaki donörler çıkarıldı. İki SN-38 kaydına karşı sırasıyla 360 ve 374 ortak Sanger hattı bulundu. Bildirilen konsantrasyon uçları hedef pencereyi kapsıyordu. RNA-seq ile eşleşme ve donör dışlamasından sonra iki kayıtta en çok 25 ve 27 yeni donör kaldı. Tekilleştirilmiş birleşim üst sınırı \textbf{27} donördür.
+
+Bu sayılar yalnızca yayımlanmış doz uçlarına dayanan üst sınırlardır. Pencere içindeki ölçüm sayısı, aynı deney serisi koşulu ve sınıf dağılımı bu dosyadan doğrulanmadı. Her iki sınıfta da 93 donör hedefi bu üst sınırla karşılanamaz. Standart NCI-60 paneli 60 güncel hücre hattıyla tek başına benzer kapsam kısıtına sahiptir \cite{nci60growth}. Genişletilmiş NCI arşivi için ham ölçüm ve donör denetimi yapılmadı. Bu aşamada yeni dış performans metriği hesaplanmadı.
+
+\subsection{Alternatif bileşik çiftlerinde veri kapsamı}
+GDSC2 ve CTRPv2 arasında normalleştirilmiş bileşik adı ve tarama başına tekil kimlik kullanılarak 68 bileşik eşleştirildi \cite{gdscsource,ctrp,depmap}. Olası 2.278 çift için 0,002--0,010~\uM{} penceresi tarandı. GDSC2 için yayımlanmış doz uçları, CTRPv2 için ölçülmüş dozlar kullanıldı. İki bileşik aynı hücre hattında bulunmalı, RNA-seq ve donör eşleşmesi yapılabilmeliydi. Dış aday sayısı hesaplanırken ilgili çiftin GDSC2 eğitim adaylarıyla örtüşen donörler çıkarıldı.
+
+136 çiftte iki taramada da uygun adaylar vardı. Bunların 103'ünde en az 186 dış aday donör vardı, yani her sınıfta 93 donör hedefi aritmetik olarak mümkündü. Önceliklendirme için GDSC2 tarafında ayrıca en az 100 aday donör şartı uygulandığında 72 çift kaldı. Yüz donör eşiği iş sırasını düzenleyen bir seçimdir ve güç hesabından türetilmedi. Adaylar doz kapsamı ve sayı ile sıralandı.
+
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Çift & GDSC2 aday donörü & CTRPv2 aday donörü \\
+\midrule
+AZD7762--Gemsitabin & 109 & 654 \\
+AZD7762--Dasatinib & 108 & 653 \\
+AZD7762--Krizotinib & 124 & 630 \\
+AZD7762--Tanespimisin & 232 & 571 \\
+\bottomrule
+\end{tabularx}
+
+GDSC2 sayıları bildirilen doz uçlarına dayanır. Ham kuyu denetimi, bileşik kimliği teyidi ve ölçülen iki yanıt sınıfının donör sayıları yeni deney için gereklidir. CTRPv2 bu aday çiftler için GDSC2'den ayrı bir taramadır. Önceki paklitaksel--SN-38 protokolü kapsamında yeni bir tarama oluşturmaz. Bu aşamada model eğitimi veya performans hesabı yapılmadı.
+
+\subsection{Dört aday çift için ham doz ve yanıt denetimi}
+AZD7762 ile gemsitabin, dasatinib, krizotinib ve tanespimisin çiftleri incelendi. GDSC2'de ham kuyu sinyalleri boş ve araç kontrollerine göre normalize edildi. CTRPv2 ortalama log2 yanıtları doğrusal ölçeğe çevrildi. Önceki deneylerin 0,002--0,010~\uM{} penceresi ve en az iki pencere içi ölçüm koşulu sabit tutuldu.
+
+GDSC2 ham plaka taramasında beş bileşikte de pencerenin iki ucunu kapsayan plakalar bulundu. Ancak pencere içinde en az iki doz koşulunu aynı anda karşılayan plaka görülmedi. Örneğin 0,003164 ve 0,010004~\uM{} dozları, 0,010~\uM{} üst sınırında yalnızca bir pencere içi ölçüm sağlar. O nedenle GDSC2 eşlenik eğitim etiketi dört çiftte de sıfırdı. Önceki çalışma kitabı sayımları doz uçlarına dayanan üst sınırlardı.
+
+CTRPv2'de donör başına alfabetik sırada ilk uygun ModelID seçildi. İlk sayı AZD7762'nin, ikinci sayı diğer bileşiğin daha düşük ölçülmüş AUC verdiği donörleri gösterir. GDSC2 eğitimi olmadığı için tüm bu sayılar ölçüm kapsamıdır.
+
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+AZD7762 ile eşleşen bileşik & CTRPv2 tüm uygun donörler & Önceki iki ilaçlı kohortlar çıkarılınca \\
+\midrule
+Gemsitabin & 316 / 430 & 20 / 26 \\
+Dasatinib & 209 / 535 & 15 / 26 \\
+Krizotinib & 468 / 259 & 31 / 11 \\
+Tanespimisin & 483 / 257 & 34 / 8 \\
+\bottomrule
+\end{tabularx}
+
+Ham GDSC2 plaka ızgarasında alternatif 0,002--0,020~\uM{} aralığı beş bileşikte de iki ölçüm ve uç kapsamı koşullarını sağlayan plakalar içerdi. Bu sonuç yalnızca plaka kapsamıdır. Ortak hücre hattı, plaka kontrolü ve CTRPv2 kapsamı bu yeni pencere için sınanmalıdır. Yeni pencerenin AUC hedefi ayrı bir deney oluşturur.
+
+\subsection{Geniş ortak pencerede eşlenik donör kapsamı}
+Ham plaka denetimi sonrasında dört aday çift için AUC hedefi 0,002--0,020~\uM{} olarak yeniden tanımlandı. İki taramada da aynı pencere, en az iki farklı pencere içi doz, uçların ölçümlerle çevrelenmesi ve log doz üzerinde trapez integrasyonu kullanıldı. GDSC2 kuyu sinyalleri plaka kontrolleriyle normalize edildi. Tekil Sanger eşleşmesi, RNA-seq profili ve donör kimliği eğitim adaylarında arandı. Her iki ilaçta da geçerli yanıtı olan donörlerden alfabetik olarak ilk uygun ModelID alındı. CTRPv2 sayımından, ilgili çiftin eşlenik GDSC2 donörleri çıkarıldı. Önceki paklitaksel--SN-38 kohortlarıyla örtüşme ayrı olarak sayıldı.
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+AZD7762 ile eşleşen bileşik & GDSC2 eğitim adayı & CTRPv2 eğitim dışı & CTRPv2 sıra yönleri \\
+\midrule
+Gemsitabin & 109 & 654 & 220 / 434 \\
+Dasatinib & 108 & 653 & 198 / 455 \\
+Krizotinib & 124 & 630 & 448 / 182 \\
+Tanespimisin & 232 & 573 & 389 / 184 \\
+\bottomrule
+\end{tabularx}
+
+İlk sıra yönünde AZD7762, ikinci yönde diğer bileşik daha düşük ölçülmüş AUC verdi. Dört çiftte de eğitim donörleriyle örtüşmeyen CTRPv2 grubunda iki yönde en az 93 donör gözlendi. Önceki iki ilaçlı kohortlar da çıkarıldığında 26--43 donör kaldı. Dolayısıyla sayılar yeni çiftler için taramalar arası keşifsel değerlendirmeyi destekler. Daha önce görülmemiş tüm donörleri hedefleyen ayrı doğrulama protokolünün kesinlik hedefi bu sayılarla karşılanmaz. Bir sonraki keşifsel modelleme adayı, en çok eğitim donörü olan AZD7762--tanespimisin çiftidir. Bu aşamada model eğitimi ve performans hesabı yapılmadı.
+
+\subsection{AZD7762--tanespimisin için keşifsel dış test}
+Bir önceki kapsam denetiminde en çok eğitim donörü bulunan çift kullanıldı. Model ayarı ve 256'ya kadar varyans temelli gen seçimi GDSC2'nin 232 donörüyle yapıldı. Beş eğitim katının her birinde gen seçimi ve standardizasyon yalnızca ilgili eğitim bölümüne uyarlandı. Ayarlar ortalama MAE ile seçildi. MLP bazı uyumlarda iterasyon tavanına ulaştı. Nihai modeller CTRPv2'nin 573 eğitim dışı donöründe değerlendirildi. Dış etiketlerle kalibrasyon veya eşik seçimi yapılmadı. İki ilacın tahmini AUC farkı sürekli AUROC skorunu, sıfır fark ise sıralama kararını tanımladı.
+
+\begin{tabularx}{\textwidth}{@{}lYYYY@{}}
+\toprule
+Model & AUC MAE & Sıra doğruluğu & AUROC & Tanespimisin yakalama \\
+\midrule
+İlaç ortalaması & 0,0695 & \%67,9 & 0,500 & 0/184 \\
+Ridge & 0,0742 & \%67,7 & 0,576 & 4/184 \\
+MLP & 0,0733 & \%67,9 & 0,575 & 0/184 \\
+\bottomrule
+\end{tabularx}
+
+Donör bootstrap \%95 AUROC aralıkları Ridge için 0,529--0,624, MLP için 0,527--0,623 idi. Dengeli doğruluk sırasıyla \%50,4 ve \%50,0 oldu. İlaç ortalamasına göre Ridge ve MLP'nin AUC MAE farkı artı yöndeydi. Sürekli skorda sınırlı ayırt etme görülmesine karşın sıfır eşiğinde sıralama kazanımı ortaya çıkmadı. Önceki iki ilaçlı kohortlardan farklı 26 donör içinde tanespimisin AUC'si yalnızca dört donörde daha düşüktü. Bu alt grupta Ridge AUROC'si 0,727 (0,432--0,942), MLP AUROC'si 0,636 (0,396--0,870) idi. Bu alt grup bağımsız doğrulama için yetersiz kesinliktedir.
+
+\subsection{İki ilaç arasındaki AUC farkını doğrudan öğrenme}
+Aynı 232 GDSC2 donörüyle hedef $\mathrm{AUC}_{\mathrm{AZD7762}}-\mathrm{AUC}_{\mathrm{tanespimisin}}$ olarak tanımlandı. İki ayrı AUC tahmini üreten önceki modeller aynı 573 CTRPv2 donöründe referans olarak kullanıldı. Ayar ızgarası ve RNA-seq ön işlemesi korundu. Ayarlar GDSC2 içinde beş katlı fark MAE'siyle seçildi. MLP uyumları iterasyon sınırına ulaştı. Sıfır karar eşiği korundu.
+
+Aynı Ridge cezası seçildiğinde doğrusal modelin fark tahmini sayısal yuvarlama dışında iki ayrı Ridge tahmininin farkıyla aynıydı. Ridge AUROC'si 0,576 ve dengeli doğruluğu \%50,4 olarak kaldı. Doğrudan MLP AUROC'si 0,573, önceki MLP'ninki 0,575 idi. Eşleştirilmiş 10.000 donör bootstrap tekrarında fark $-0{,}0022$ (\%95 aralık $-0{,}0129$ ile $+0{,}0085$) oldu. Sıfır eşiğinde tanespimisin lehine 184 donörün Ridge ile dördü, her iki MLP ile sıfırı yakalandı. Ortalama fark hatası basit referansta 0,1048, doğrudan Ridge'de 0,1116 ve doğrudan MLP'de 0,1107 idi. Bu, aynı dış kohortta yapılan keşifsel bir takip analizidir.
+
+\subsection{AZD7762--tanespimisin için taramalar arası sabit düzeltme}
+GDSC2 eğitiminde yer alan ve CTRPv2'de iki ölçümü de bulunan 169 aynı hücre hattı kullanıldı. Donör başına eşit ağırlıkla hesaplanan medyan CTRPv2 eksi GDSC2 AUC farkı AZD7762 için $+0{,}0194$, tanespimisin için $-0{,}0074$ idi. Aynı sabit değerler ilaç ortalaması ve iki RNA-seq modeline uygulandı. Doğrudan fark modellerine iki ofsetin farkı eklendi. Düzeltme donörleri 573 CTRPv2 test donöründen ayrıdır. Bu daha önce incelenen test grubunda keşifsel bir takip analizidir.
+
+\begin{tabularx}{\textwidth}{@{}lYYYY@{}}
+\toprule
+Model & Sıra doğruluğu & Dengeli doğruluk & AUC MAE & Tanespimisin yakalama \\
+\midrule
+İlaç ortalaması & \%67,9 & \%50,0 & 0,0670 & 0/184 \\
+Ridge & \%68,2 & \%52,8 & 0,0706 & 18/184 \\
+MLP & \%68,4 & \%50,8 & 0,0700 & 3/184 \\
+\bottomrule
+\end{tabularx}
+
+Ridge önceden 4/184 tanespimisin ve 384/389 AZD7762 eşleşmesi verirken düzeltme sonrasında 18/184 ve 373/389 verdi. Kalibre edilmiş basit referansa göre ham sıra doğruluğu farkı Ridge'de $+0{,}35$ yüzde puan (\%95 eşleştirilmiş donör bootstrap aralığı $-1{,}57$ ile $+2{,}27$), MLP'de $+0{,}52$ yüzde puandı ($0{,}00$ ile $+1{,}22$). AUROC sabit fark kaydırmasıyla değişmedi. Doğrudan fark Ridge modeli aynı sonucu verdi. Doğrudan MLP'de dengeli doğruluk \%50,0 ve tanespimisin yakalama 3/184 idi. Sayısal AUC hatasında kalibre edilmiş basit ortalama en iyi kaldı. Düzeltmenin farklı bir taramaya aktarımı değerlendirilmedi.
+
+\subsection{AZD7762--tanespimisin düzeltmesinin PRISM kapsam denetimi}
+PRISM 19Q4 v4 HTS002 serisinde iki bileşik de ölçülmüş ve 0,002--0,020~\uM{} ortak pencereyi desteklemiştir \cite{prism19q4}. 481 hat tarandı. 23 hat eşlenik doz kapsamı ve dört hat donör veya ifade bilgisi nedeniyle elendi. 105 hat GDSC2 eğitim donörleriyle, 348 başka hat mevcut CTRPv2 veya önceki iki ilaçlı kohortlarla örtüştü. Geriye tek yeni donör kaldı ve bu donörde AZD7762 daha düşük AUC verdi. Bağımsız sıralama metriği hesaplanmadı.
+
+Ayrı bir ölçüm karşılaştırmasında GDSC2 ve PRISM'de iki bileşiğin de ölçüldüğü aynı hatlara ait 102 eğitim donörü incelendi. PRISM eksi GDSC2 medyan farkı AZD7762 için $+0{,}1551$, tanespimisin için $-0{,}0477$ idi. Önceki CTRPv2 düzeltmeleri aynı yöndeydi ($+0{,}0194$ ve $-0{,}0074$), fakat daha küçük kaldı. Sabit CTRPv2 düzeltmesi ölçümler arası MAE'yi AZD7762 için 0,2207'den 0,2114'e, tanespimisin için 0,2259'dan 0,2248'e indirdi. Bu tanıda model tahmini ve yeniden uyum kullanılmadı. Donörler örtüştüğü için bu karşılaştırma bağımsız model doğrulaması sağlamaz.

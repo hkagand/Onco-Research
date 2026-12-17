@@ -1,0 +1,71 @@
+{
+  "GSE270967": {
+    "sample_records": 20,
+    "characteristic_fields": [
+      "disease",
+      "group",
+      "molecular subtype",
+      "tissue",
+      "treatment"
+    ],
+    "sha256": "210ab9b90fdaa1e2f5a3007c62430fc1984cd6e31bdfc0e68a9b283a7ec33d85"
+  },
+  "GSE240671": {
+    "sample_records": 122,
+    "characteristic_fields": [
+      "Sex",
+      "age diagnostic",
+      "breast conservative_surgery",
+      "grade",
+      "hormonotherapy type_category",
+      "ki67 binary_(1_>_and_=_15%_et_0_<15%)",
+      "mapped to_intergenic_(%_reads)",
+      "molecular category",
+      "nac category",
+      "nac herceptin_binary",
+      "node invasion",
+      "patient id",
+      "radiotherapy binary",
+      "rcb category",
+      "sentinel lymph_node",
+      "sequencing batch",
+      "statut menopausal",
+      "timing biopsies",
+      "tissue",
+      "tum size_max_diagnostic_(larger_diameter_in_mm)",
+      "unifocal"
+    ],
+    "sha256": "c77947531bf48a89dc70032e8dc6e545100f540f8e9c1ea89d9fe09c1b510769"
+  },
+  "GSE260693": {
+    "sample_records": 73,
+    "characteristic_fields": [
+      "bmi",
+      "deceased",
+      "grade pre-nac",
+      "mastectomy or_lumpectomy",
+      "nac",
+      "nac simple",
+      "patient id",
+      "residual tumor",
+      "residual tumor_size",
+      "tissue",
+      "tissue with_residul"
+    ],
+    "sha256": "1c203147a5d132a29edcacaaa0bcb9eebaaef59024ed5aa3ed3ee1ddb342a054"
+  },
+  "GSE231629": {
+    "sample_records": 109,
+    "characteristic_fields": [
+      "cit256 subtype",
+      "er status",
+      "her2 status",
+      "node status post-nact",
+      "node status pre-nact",
+      "pam50 subtype",
+      "rcb status",
+      "tissue"
+    ],
+    "sha256": "1f1ed09855d76b5f8832279b8fe0634d54961d19180fd2aa18fdf5bbb1bd86dd"
+  }
+}

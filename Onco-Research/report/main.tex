@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf,
+    ItalicFont=lmroman10-italic.otf,
+    BoldItalicFont=lmroman10-bolditalic.otf
+  ]
+\fi
+\usepackage[english,turkish,shorthands=off]{babel}
+\usepackage[a4paper,margin=2.35cm]{geometry}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,frame=single}
+\newcommand{\uM}{\ensuremath{\mathrm{\mu M}}}
+\newcommand{\score}[1]{\ensuremath{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{Onco Research\\RNA-seq ile ilaç duyarlılığı tahmini ve multimodal araştırma prototipi}
+\author{Ecem Sorucu\\Teknik geliştirme ve doğrulama raporu}
+\date{6 Aralık 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bu çalışma, tedavi öncesi kanser hücre hattı RNA-seq profillerinden paklitaksel duyarlılığı tahmininin yeniden üretilebilir bir prototipini geliştirir. GDSC2 ve DepMap eşleşmesinden elde edilen 472 hatla doku kökeni modelleri, ridge regresyonu ve iki gizli katmanlı sinir ağı karşılaştırıldı. Tekrarlı donör gruplu iç doğrulamada RNA-seq ile ridge, doku kökeni modelinden küçük ölçüde daha düşük hata verdi. Sabit ridge modeli, bağımsız CTRPv2 taramasında eğitimde görülmemiş 398 hat üzerinde duyarlılık sıralamasında doku kökeni referansını geçti (Spearman 0,499 ve 0,375). Ortak 0,002--0,010~\uM{} aralığındaki sayısal AUC tahminlerinde CTRPv2 için ortalama +0,263 sapma bulundu. Ayrı 354 CTRPv2 hattından öğrenilen sabit düzeltme, daha önce incelenmiş 391 hattaki mutlak hatayı 0,292'den 0,196'ya indirdi. CCLE 2015 ve gCSI 2019 üçüncü tarama adayları olarak denetlendi. CCLE sabit doz penceresinin alt ucunu karşılamadı. gCSI eğrilerinde pencere içinde tek ölçülmüş doz vardı. Her iki taramada da sayısal doğrulama ölçütlerini karşılayan hat bulunmadı. Geometri ve taşınım ekranı, model değerlendirmeleri ve sabit modelle araştırma tahmini aynı proje paketinde sunulur. Yapısal karşılaştırmada deneysel poz, 5SYF'de altı aramanın birinde ve 6WVR'de hiçbir aramada 2~\AA{} içinde geri kazanıldı. Çok ilaçlı değerlendirmelerde RNA-seq modelleri, ilaç sıralaması için basit referansa karşı tutarlı üstünlük göstermedi. Hasta yanıtı, klinik doz ve tedavi seçimi için ayrı veri ve doğrulama gerekir.
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/implementation}
+\input{sections/kullanim}
+\input{sections/gcsi}
+\input{sections/evidence_and_trees}
+\input{sections/receptors}
+\input{sections/external_panel}
+\input{sections/clinical_progress}
+\input{sections/closure}
+\input{sections/discussion}
+\appendix
+\input{sections/appendix}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

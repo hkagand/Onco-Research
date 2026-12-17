@@ -1,0 +1,203 @@
+:root {
+  color-scheme: light;
+  --ink: #152c2a;
+  --muted: #4d6461;
+  --border: #d1dfd9;
+  --accent: #086958;
+  --wash: #edf5f0;
+}
+body { background: #f6f8f5; color: var(--ink); }
+main { max-width: 1160px; padding: 32px 24px 48px; }
+header.workspace-heading {
+  border: 0;
+  padding: 30px 34px;
+  margin: 0 0 16px;
+  border-radius: 20px;
+  background: #133f39;
+  color: #fff;
+}
+.workspace-heading h1 { font-size: clamp(2rem, 6vw, 3.75rem); letter-spacing: -.055em; }
+.workspace-heading p { color: #e2f0e9; margin: 8px 0 0; }
+h2 { font-size: 1.3rem; margin-bottom: 10px; }
+p, small { color: var(--muted); }
+a, dd { color: var(--accent); }
+button { background: var(--accent); color: white; }
+button:disabled { opacity: .55; cursor: default; }
+input, select { accent-color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #498b70;
+  outline-offset: 3px;
+}
+section { border-color: var(--border); background: white; }
+th, td { border-color: var(--border); }
+.structures article { background: var(--wash); }
+.project-nav { gap: 6px 20px; padding: 0 4px; margin-bottom: 14px; }
+.project-nav a { font-weight: 650; text-underline-offset: 4px; padding: 7px 0; }
+#geometry { grid-template-columns: 1.6fr 1fr; align-items: start; }
+#scan { height: clamp(220px, 36vw, 385px); }
+#case-files label { font-weight: 600; }
+#case-files input { margin-top: 5px; display: block; color: var(--muted); }
+#status { min-height: 0; margin-bottom: 0; }
+.measurements { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+.measurements > div { flex: 1 1 135px; padding: 12px; background: var(--wash); border-radius: 10px; }
+.measurements dt { color: var(--muted); font-size: .9rem; }
+.measurements dd { text-align: left; font-size: 1.25rem; font-weight: 750; margin-top: 4px; }
+details { margin: 10px 0; }
+summary { cursor: pointer; color: var(--ink); font-weight: 650; }
+details.workspace-group {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 12px 0;
+  padding: 16px 20px;
+}
+.workspace-group > summary { font-size: 1.12rem; }
+.workspace-group > section { margin: 12px 0; }
+.research-summary { border-left: 4px solid #468778; }
+.research-summary ul { color: var(--muted); padding-left: 1.2rem; line-height: 1.6; }
+#transportBrief { background: var(--wash); padding: 12px 14px; border-radius: 10px; }
+#transportBrief p { margin: 0; }
+.workspace-group table { margin-bottom: 12px; }
+.table-scroll { overflow-x: auto; }
+.table-scroll:focus-visible { outline: 2px solid var(--accent); }
+@media (max-width: 760px) {
+  main { padding: 16px 12px 32px; }
+  header.workspace-heading { padding: 22px 20px; }
+  #geometry { grid-template-columns: 1fr; gap: 0; }
+  #geometry > .case-details { grid-row: 1; }
+  section, details.workspace-group { padding: 14px; }
+  th, td { min-width: 82px; }
+}
+.imaging-checks { margin: 12px 0 0; padding-left: 1.25rem; line-height: 1.55; color: var(--muted); }
+.imaging-checks li + li { margin-top: 3px; }
+
+#simpleNav {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 28px}
+#simpleNav a:first-child {font-size:1.3rem;font-weight:700;color:#183c36;text-decoration:none}
+#simpleNav a:last-child,.nextChoices a,#readerHead a {font-size:1rem;text-underline-offset:4px}
+main[data-view]:not([data-view="tools"]) > :not(#simpleNav,#simpleHome,#readerHead,#readerEvidence,#geometry,#compoundWorkspace,#transport-workspace,#proteinWorkspace,#rnaWorkspace,#assistantWorkspace,#caseOutcome),
+main:not(:is([data-view="review"],[data-view="tools"])) > #compoundWorkspace,
+main:not(:is([data-view="transport"],[data-view="tools"])) > #transport-workspace,
+main:not(:is([data-view="protein"],[data-view="tools"])) > #proteinWorkspace,
+main:not([data-view="rna"]) > #rnaWorkspace,
+main:not([data-view="assistant"]) > #assistantWorkspace,
+main[data-view]:not([data-view="home"]) > #simpleHome,
+main:not(:is([data-view="myfiles"],[data-view="brain"],[data-view="example"],[data-view="findings"])) > #readerHead,
+main[data-view]:not([data-view="findings"]) > #readerEvidence,
+main:not(:is([data-view="tools"],[data-view="review"],[data-view="myfiles"],[data-view="brain"],[data-view="example"])) > #geometry {display:none}
+main[data-view="home"] > #simpleHome,main[data-view="findings"] > #readerEvidence,
+main:is([data-view="findings"],[data-view="example"],[data-view="myfiles"]) > #readerHead {display:block}
+main:is([data-view="example"],[data-view="myfiles"]) > #geometry {display:grid}
+main[data-view="tools"] :is(#simpleHome,#readerHead,#readerEvidence,.readerOnly),
+main[data-view="example"] #case-files {display:none}
+#simpleHome,#readerHead,#readerEvidence {padding:clamp(1.25rem,4vw,3rem);border-radius:1.3rem;line-height:1.6}
+#simpleHome {background:#e7f0e9;border:1px solid #c6dacf}
+#simpleHome h1,#readerHead h1 {font:600 clamp(2rem,5vw,3.6rem)/1.09 Georgia,serif;letter-spacing:-.035em;color:#173c35;max-width:19ch;margin:12px 0}
+#simpleHome p,#readerHead p,#readerEvidence p {max-width:65ch}
+.startAction {display:inline-block;padding:.8rem 1.1rem;border-radius:.55rem;background:#155548;color:white;text-decoration:none;font-weight:650}
+.demoCaption {font-size:.9rem}
+.nextChoices {border-top:1px solid #c2d2c8;padding-top:1rem;display:flex;gap:1rem 2rem;flex-wrap:wrap;margin-top:2rem}
+#readerHead {margin-bottom:1rem;background:#eef4ef}
+#readerEvidence h2:not(:first-child){margin-top:1.75rem}
+
+main[data-view="myfiles"] #demo {display:none}
+main[data-view="myfiles"] #geometry:has(#imageCheck[data-empty="true"]) > section {display:none}
+main[data-view="myfiles"] #geometry:has(#imageCheck[data-empty="true"]) .case-details > section:last-child {display:none}
+main:not([data-view="brain"]) #brainChooser,
+main[data-view="brain"]:not([data-brain-ready]) #geometry,
+main[data-view="brain"] #case-files {display:none}
+main[data-view="brain"][data-brain-ready] #geometry {display:grid}
+#askResearch {margin:1.5rem 0;text-align:left;border-top:1px solid var(--border);padding-top:1rem}
+#askResearch summary {font-size:1.2rem}
+#askChoices {display:flex;flex-wrap:wrap;gap:.4rem}
+#askChoices button {color:var(--accent);background:var(--wash)}
+#askText {width:min(100%,34rem);padding:.65rem;border:1px solid var(--border);border-radius:.4rem}
+#askAnswer article {border-left:3px solid var(--accent);padding:0 1rem;margin:1rem 0}
+#askAnswer h3 {margin-bottom:0} #askAnswer p {margin:.4rem 0}
+#visitContext {max-width:100%;padding:.6rem}
+#visitCards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin:1rem 0}
+#visitCards article,#visitSummary {background:#fff;border:1px solid #bed2c8;border-radius:12px;padding:1rem}
+#visitCards textarea,#visitCards input:not([type=checkbox]) {width:100%;margin-top:.4rem;padding:.45rem;font:inherit}
+#visitCards label {font-size:.92rem}
+#simpleHome #visitSummary {margin:1rem 0}
+@media print {
+ body:has(#visitSummary:not([hidden])) *{visibility:hidden}
+ body:has(#visitSummary:not([hidden])) #visitSummary,body:has(#visitSummary:not([hidden])) #visitSummary *{visibility:visible}
+ body:has(#visitSummary:not([hidden])) #visitSummary{position:absolute;inset:0 auto auto 0;width:100%;border:0}
+ #visitPrint{display:none}
+ body:has(#visitSummary:not([hidden])) #simpleHome > :not(#visitSummary),body:has(#visitSummary:not([hidden])) #simpleNav{display:none}
+}
+body.visit-patient #simpleNav,body.visit-patient #simpleHome > :not(#visitSummary){display:none}
+body.visit-patient #simpleHome{background:white}
+@media print{#visitBack{display:none}}
+main[data-view="home"] {max-width:860px;margin:0 auto;padding:24px 16px}
+main[data-view="home"] #simpleHome {padding:clamp(18px,4vw,34px);background:white}
+main[data-view="home"] #simpleHome h1 {font-size:clamp(1.8rem,4vw,2.6rem);margin:0}
+#compactForm label {display:grid;gap:4px;font-size:.9rem;margin:9px 0;font-weight:600}
+#compactForm select {padding:7px;max-width:100%;width:100%;color:#173c35;border:1px solid #bfcec7;border-radius:6px;background:white}
+#molecularFields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:8px}
+#compactForm button {margin:8px 0}
+button.quiet {background:#eef4f1;color:#254c43}
+#simpleHome #visitCards {display:block;margin:.5rem 0}
+#simpleHome #visitCards article {padding:10px 0;border:0;border-top:1px solid #dce5e0;border-radius:0}
+#visitCards article h2,#visitSummary h3 {font-size:1.08rem;margin:0}
+#visitCards article p,#visitPatient p {margin:.3rem 0}
+#visitCards article details {font-size:.87rem;margin:4px 0}
+#compactCase,#visitHint {font-size:.86rem}
+#simpleHome > details {font-size:.9rem;border-top:1px solid #dde6df;padding:8px 0;margin:7px 0 0}
+#simpleHome #askResearch summary,#visitEvidence summary {font-size:.9rem}
+#simpleNav {margin-bottom:14px}
+
+#case-intake { margin: 16px 0; padding: 12px; border: 1px solid #b8cbd1; border-radius: 12px; }
+#case-intake h2 { font-size: 1rem; margin: 0 0 6px; }
+#case-intake .case-input { display: block; margin: 8px 0; }
+#case-intake small { display: inline-block; margin-inline-start: 6px; }
+
+#compoundResults { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 12px; }
+#compoundResults article { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; }
+#compoundResults article h3 { margin: 0; }
+#compoundResults img { width: 100%; height: 126px; object-fit: contain; }
+#compoundResults article p { margin: .45rem 0; }
+
+#surfaceDetails { margin-top: 12px; }
+#surface { width: 100%; max-height: 68vh; object-fit: contain; border-radius: 12px; background: #0d1924; }
+#surfaceDetails .parameters { margin-top: 10px; }
+
+#proteinViewer { position: relative; height: clamp(350px,62vh,680px); background: #0d1924; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+
+#geometry:has(#surfaceDetails[open]) { grid-template-columns: minmax(0,1fr); }
+
+main[data-view="review"] > #compoundWorkspace {
+  display: block;
+  max-width: 1140px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #d5e3e1;
+  border-radius: 16px;
+  overflow: hidden;
+}
+main[data-view="review"] > #compoundWorkspace > summary { display: none; }
+main[data-view="review"]:not([data-review-scene]) > #geometry { display:none; }
+main[data-view="review"][data-review-scene="synthetic"] #geometry > .case-details { display:none; }
+#compoundWorkspace > section { padding: clamp(14px,3.5vw,34px); }
+#compoundHeading { font-size: clamp(1.6rem,3vw,2.45rem); line-height:1.15; margin: 0 0 10px; }
+#compoundMaskState, #compoundStudyInfo, #compoundClinicalStatus { color: #314d49; }
+#compoundForm { margin-block: 12px; }
+#compoundForm select { max-width: 100%; }
+#compoundForm > label { display:block; font-weight: 650; }
+#compoundForm .parameters { margin-top: 10px; }
+.compoundActions { display:flex; flex-wrap: wrap; gap:8px; margin: 12px 0; }
+#compoundResults .outcomes { border-block: 1px solid #d8e5e1; margin:12px 0; padding: 8px 0; }
+#compoundResults .outcome { display:flex; align-items: baseline; justify-content: space-between; gap:8px; margin:8px 0; }
+#compoundResults .outcome strong { color: #173c35; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#compoundResults .outcome strong[data-reported] { font-size: 1.32rem; }
+#compoundResults .compoundSpread { background:#f0f6f5; border-radius:8px; padding:8px; margin:10px 0; }
+#compoundResults .outcomeContext { font-size:.85rem; color:#3e5954; }
+#compoundResults details { margin-top: 8px; }
+#compoundResults .compoundSpread button { margin:4px 4px 0 0; }
+#followupWorkspace { margin: 12px 0; padding:10px 12px; background:#f3f7f6; border-radius:8px; }
+#followupForm label { display:block; margin:8px 0; }
+#simpleNav { flex-wrap: wrap; }
+main[data-view="review"] > #compoundWorkspace > section {
+  border: 0;
+  margin: 0;
+}

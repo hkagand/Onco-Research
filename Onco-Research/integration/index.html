@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onco Research · Dashboard önizleme</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f3;color:#172e29;font:16px/1.55 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:clamp(20px,5vw,52px)}
+header{border-bottom:1px solid #bbcfc7;padding-bottom:22px;margin-bottom:22px}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.05;letter-spacing:-.055em;margin:6px 0 12px}
+h2{font-size:20px;margin:0 0 12px}p{margin:.6em 0}
+section{background:white;border:1px solid #d0dfd9;border-radius:14px;padding:22px;margin-bottom:14px}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}dd{margin:0;font-weight:600}
+a{color:#185544}small{color:#47645b}
+</style>
+<main>
+<header><small>Sentetik demo</small><h1>Onco Research</h1><p>Görüntü kontrolü, hacim ve araştırma kanıtı</p></header>
+<p id="status" role="status">Önizleme yükleniyor…</p>
+<div id="content" hidden>
+<section><h2>Örnek görüntü</h2><dl>
+<dt>Vaka kodu</dt><dd id="case"></dd>
+<dt>Görüntü ve maske</dt><dd id="alignment"></dd>
+<dt>Örnek maske hacmi</dt><dd id="volume"></dd>
+</dl></section>
+<section><h2>Araştırma kanıtı</h2><p id="study"></p>
+<p>Bu ölçümler yayımlanmış araştırma kohortunun toplu sonuçlarıdır. Örnek vakaya ilaç sıralaması üretilmez.</p></section>
+</div>
+<p><a href="../Onco_Research_Pilot.html">Tam araştırma uygulamasını aç</a></p>
+</main>
+<script>
+(async () => {
+  const byId = id => document.getElementById(id);
+  const format = (value, digits) => Intl.NumberFormat('tr-TR', {maximumFractionDigits: digits}).format(value);
+  try {
+    const response = await fetch('preview-data.json');
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (data.schema_version !== '1.0' || data.mode !== 'synthetic_demo' ||
+        data.treatment_ranking_available !== false) throw new Error();
+    const evidence = data.research_evidence;
+    byId('case').textContent = data.case.id;
+    byId('alignment').textContent = data.case.mask_compatible ? 'Uyumlu' : 'Uyumsuz';
+    byId('volume').textContent = format(data.case.volume_ml, 2) + ' mL';
+    byId('study').textContent = evidence.source + ' · ' + evidence.cohort_size +
+      ' hasta. Klinik model AUROC ' + format(evidence.clinical_auroc, 3) +
+      ', RNA-seq eklenen model ' + format(evidence.clinical_plus_rnaseq_auroc, 3) +
+      '. Farkın %95 güven aralığı sıfırı içeriyor.';
+    byId('content').hidden = false;
+    byId('status').hidden = true;
+  } catch {
+    byId('status').textContent = 'Önizleme verisi açılamadı. Sayfayı proje sunucusu üzerinden açıp tekrar deneyin.';
+  }
+})();
+</script>
+</html>

@@ -1,0 +1,51 @@
+\section{İki deneysel yapıda paklitaksel pozunun geri kazanılması}
+\subsection{Yapı seçimi ve arama tasarımı}
+6WVR sığır mikrotübülünün 2,90~\AA{} çözünürlüklü kriyo-EM yapısıdır. Alternatif 5SYF, domuz mikrotübülünün 3,50~\AA{} çözünürlüklü kriyo-EM yapısıdır. İki kayıtta da B zincirinde TA1 bulunması ve aynı 62 ağır atomun eşleşmesi doğrudan karşılaştırmayı mümkün kıldı \cite{pdb6wvr,pdb5syf}. Her yapı kendi deneysel pozuna göre değerlendirildi.
+
+Vina 1.2.7 için bağımsız ETKDG başlangıç konformeri, altı rastgele tohum, \texttt{exhaustiveness=16}, \texttt{max\_evals=40000}, en çok dokuz döndürülen poz ve enerji aralığı 5 iki kolda ortaktı. Her yapının arama kutusu kendi deneysel ligandı çevresinde aynı geometrik kuralla kuruldu. Deney böylece bilinen bağlanma cebinde aramayı değerlendirir. Ligandın ağır atom RMSD'si reseptör koordinatlarında, ligand yeniden hizalanmadan ve atom eşdeğerlikleri hesaba katılarak ölçüldü.
+
+\subsection{Sonuç}
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Yapı & İlk poz $\leq 2$~\AA{} & Herhangi bir döndürülen poz $\leq 2$~\AA{} & En düşük RMSD \\
+\midrule
+6WVR & 0/6 & 0/6 & 3,099~\AA{} \\
+5SYF & 1/6 & 1/6 & 1,282~\AA{} \\
+\bottomrule
+\end{tabularx}
+
+5SYF'de eşik altında kalan tek poz 4021 tohumunda ilk sıradaydı. Altı tohum arasında ilk poz RMSD medyanı 6WVR'de 3,619~\AA{}, 5SYF'de 4,141~\AA{} idi. Bu sonuç 5SYF'de bir yakın poz bulunabildiğini, tipik tekrarın ise iyileşmediğini gösterir. Tür, zincir çevresi, deneysel referans pozu ve arama kutusunun boyutları da yapılar arasında değişir. Dolayısıyla fark tek bir reseptör özelliğine bağlanamaz. İki yapıya dayalı bu deney keşifseldir ve bağlanma afinitesi ölçümü içermez.
+
+\subsection{Ortak koordinat sistemi ve arama kutusu}
+Önceki karşılaştırmada kutular yapıya göre değişiyordu. Duyarlılık analizinde 5SYF, 6WVR koordinatlarına rijit olarak taşındı. Her iki yapıda da deneysel liganda en çok 8~\AA{} uzaklıktaki, zincir B'de numarası ve adı eşleşen 53 kalıntının C-alfa atomu kullanıldı. Hizalama sonrası C-alfa RMSD'si 0,604~\AA{} idi. Reseptör atom tiplerini ve yüklerini korumak için dönüşüm hazırlama işleminden sonra, yalnızca koordinatlara uygulandı.
+
+İki aramada da 6WVR'nin kutu merkezi ve boyutları kullanıldı (23,330 $\times$ 20,618 $\times$ 19,767~\AA{}). Dönüştürülen 5SYF deneysel ligandının kutu sınırına en küçük uzaklığı 4,86~\AA{} idi. Aynı başlangıç konformeri ve aynı altı tohum korundu. 6WVR kolu yeniden üretim kontrolü, 5SYF kolu ise ortak arama geometrisine duyarlılık kontrolü olarak kullanıldı.
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Yapı & İlk poz $\leq 2$~\AA{} & Herhangi bir döndürülen poz $\leq 2$~\AA{} & En düşük RMSD \\
+\midrule
+6WVR & 0/6 & 0/6 & 3,099~\AA{} \\
+5SYF & 1/6 & 1/6 & 1,622~\AA{} \\
+\bottomrule
+\end{tabularx}
+
+6WVR'nin tohum bazındaki sonuçları ilk deneyi birebir yeniden üretti. 5SYF'de eşik altına inen tek tekrar önceki 4021 yerine 6073 tohumuydu. İlk poz RMSD medyanı ortak kutuda 5SYF için 5,457~\AA{} ve 6WVR için 3,619~\AA{} idi. 5SYF'de yakın bir poz bulunması ortak arama geometrisinde de gözlendi, fakat tek başarılı tekrar aramanın kararlılığını göstermeye yetmez. 5SYF kolunda koordinat yönelimi ve kutu birlikte değiştiğinden, bunların etkileri birbirinden ayrı ölçülmedi.
+
+\subsection{Arama kutusu merkezi ve boyutunun ayrı etkileri}
+Ortak kutu deneyinde 5SYF için hem koordinat yönelimi hem de arama kutusu değişmişti. Bu ek deneyde hizalanmış 5SYF reseptörü, başlangıç ligandı ve deneysel referans poz sabit tutuldu. Kutunun merkezi ve üç eksendeki boyutları iki faktör olarak değiştirilerek dört koşul oluşturuldu. Her koşul aynı altı rastgele tohumla çalıştırıldı. Yerel merkez ve boyutlar, hizalanmış 5SYF deneysel pozunun ağır atomları üzerinden öncekiyle aynı geometrik kuralla hesaplandı.
+
+Yerel merkez ortak merkezden yaklaşık 0,27~\AA{} uzaklıktaydı. Yerel kutunun boyutları 22,688 $\times$ 20,509 $\times$ 19,297~\AA{} idi. Tüm koşullarda deneysel ligand kutu sınırının en az 4,80~\AA{} içinde kaldı. Bu tasarım kutu ayarlarına duyarlılığı inceler. Ayrı yapılar veya bağımsız biyolojik örnekler üzerinde genelleme testi içermez.
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Merkez / boyut & İlk poz $\leq 2$~\AA{} & İlk dokuzda $\leq 2$~\AA{} & En düşük RMSD \\
+\midrule
+Ortak / ortak & 1/6 & 1/6 & 1,622~\AA{} \\
+Ortak / yerel & 0/6 & 1/6 & 1,777~\AA{} \\
+Yerel / ortak & 1/6 & 1/6 & 1,364~\AA{} \\
+Yerel / yerel & 1/6 & 2/6 & 1,172~\AA{} \\
+\bottomrule
+\end{tabularx}
+
+Ortak merkez ve ortak boyut kolu önceki altı 5SYF sonucunu birebir üretti. Merkez sabitken yalnızca boyut değiştirildiğinde 6073 tohumunda yakın poz ilk dokuzda kaldı, ancak ilk sıradan düştü. Boyut sabitken yalnızca merkez değiştirildiğinde ilk sırada başarılı tohum 6073 yerine 2087 oldu. Yerel merkez ve boyut birlikte kullanıldığında 4021 tohumunda ilk sırada, 5059 tohumunda ise ilk dokuz içinde yakın poz bulundu. En iyi tekil RMSD'nin 1,172~\AA{} olması, bu ayarı güvenilir hale getirmez. Dört koşulun hiçbiri altı tekrarın birinden fazlasında yakın pozu ilk sıraya koymadı.

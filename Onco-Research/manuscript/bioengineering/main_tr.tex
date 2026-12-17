@@ -1,0 +1,262 @@
+\documentclass[bioengineering,article,submit,oneauthor]{Definitions/mdpi}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf,
+    ItalicFont=lmroman10-italic.otf,
+    BoldItalicFont=lmroman10-bolditalic.otf
+  ]
+\fi
+\usepackage[english,turkish,shorthands=off]{babel}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{}
+\daterevised{}
+\dateaccepted{}
+\datepublished{}
+\Title{Onco Research: Transkriptomik Yanıt Modellerinin Dış Değerlendirmesi ve Kaynaklı Onkoloji Platformunun Mühendislik Doğrulaması}
+\Author{Ecem Sorucu}
+\AuthorNames{Ecem Sorucu}
+\address{[Başvuru öncesi kurum ve adres teyit edilecek]}
+\corres{[Sorumlu yazar ve e-posta teyit edilecek]}
+\abstract{\textbf{Amaç:} Onkoloji araştırma araçlarında yanıt olasılığı, tedavinin ek katkısı ve simüle ilaç dağılımı ayrı kanıtlar gerektirir. \textbf{Yöntem:} Meme kanserinde patolojik tam yanıt (pCR) modelleri GSE163882'de (\(n=222\)) geliştirildi ve GSE123845'te (\(n=110\)) sabit olarak sınandı. BrighTNess'in randomize alt grubunda (\(n=245\)) RNA ile değişen karboplatin farkı sabit kol farkıyla karşılaştırıldı. Bağımsız deneyler hücre hattı aktarımını, MR sınır adayını, taşınımı ve kanıt ekranını denetledi. \textbf{Bulgular:} RNA eklenince dış AUROC 0,657'den 0,731'e yükseldi (eşleştirilmiş fark 0,074; \%95 GA \(-0{,}027\) ile 0,175). Brier skoru 0,221'den 0,227'ye kötüleşti. Aktarılan RNA skoru karboplatin karşılaştırmasını iyileştirmedi. CTRPv2'de paklitaksel için RNA ridge Spearman korelasyonu 0,499, doku kökeni referansı 0,375'ti. FLAIR maske adayı tek bir ayrılmış olguda 0,684 Dice verdi. \textbf{Sonuç:} Platform maske geometrisini koşullu taşınıma bağlar ve bağımsız kanıtları kaynaklarıyla sunar. Klinik kullanım için eşleşmiş veriler, tedavi farkının dış sınaması ve ileriye dönük iş akışı değerlendirmesi gerekir.}
+\keyword{onkoloji bilişimi; RNA dizileme; ilaç yanıtı; dış doğrulama; kalibrasyon; MR segmentasyonu; ilaç taşınımı}
+\begin{document}
+\selectlanguage{turkish}
+\section{Giriş}
+Farmakogenomik taramalar, kontrollü deneylerde moleküler özelliklerle ilaç yanıtını eşleştirir \cite{iorio,ctr}. Bir modelin sayısal tahminleri laboratuvarlar arasında kayarken duyarlı ve dirençli örneklerin sırası korunabilir. Hastaya geçişte başka bir güçlük ortaya çıkar: bir tümör birden fazla tedavi şemasına iyi yanıt verebilir, ancak belirli bir ilacı eklemenin sağlayacağı ilave fayda belirsiz kalabilir.
+
+
+Birincil karşılaştırmada, rutin klinik bilgilerle tahmin edilen tam yanıt olasılığının tedavi öncesi RNA eklendiğinde nasıl değiştiğini sorduk. İkinci soruda, bir tedavi altında yanıt verme olasılığı ile karboplatin eklenmesinden sağlanan ilave yararı ayırmak için randomize kol atamasını kullandık. Klinik modelleri hasta sonuçlarıyla eğittik. Ayrı paklitaksel hücre hattı deneyi bu modellerin katsayılarını veya eğitim etiketlerini sağlamadı.
+
+\subsection{Gen ekspresyon profili bize ne söyler?}
+Tedavi öncesi alınan bir biyopsi iki farklı bilgi kaynağı sunar. Patoloji dokunun yapısını ve reseptör durumunu tanımlarken RNA dizileme, örnek alındığı anda dokuda bulunan transkriptlerin bolluğunu ölçer. Ekspresyon matrisinde bu ölçümler genlere ve örneklere göre düzenlenir. Matris tek başına hastanın daha sonra hangi tedaviyi aldığını veya ne ölçüde yanıt verdiğini söylemez. Yanıtın öğrenilebilmesi için her sütun doğru biyopsiyle, biyopsinin alınma zamanıyla ve gözlenen sonuçla eşleşmelidir. Bu çalışmada ilk araştırma ekiplerinin ürettiği işlenmiş ekspresyon matrisleri kullanıldı. Yeni örneklerin dizilenmesi, ham okumaların hizalanması veya varyant çağırma yapılmadı.
+
+\subsection{GEO nedir ve GSE kodlarını nerede kullandık?}
+NCBI tarafından işletilen Gene Expression Omnibus (GEO), fonksiyonel genomik verilerinin arşividir. GSE ile başlayan seri erişim numarası bir çalışma koleksiyonunu, GSM ile başlayan kayıt ise tek bir örneği tanımlar \cite{overview}. Dolayısıyla GSE bir algoritma ya da dizileme tekniği değil, veriyi bulmaya yarayan çalışma kimliğidir. Aynı seride bir kişiden farklı zamanlarda alınmış birden çok biyopsi bulunabilir. Her ekspresyon sütununu ayrı bir hasta saymak veya tedavi sonrasındaki bir biyopsiyi başlangıç tahmini için kullanmak araştırma sorusunu değiştirir.
+
+
+Üç GSE serisinin bu projedeki görevi farklıdır. GSE163882, başlangıç ekspresyonunu tam yanıt veya rezidüel hastalık etiketiyle eşleştirerek model geliştirme verisini sağlar. GSE123845 ayrı bir izlem çalışmasıdır; yalnız tedavi öncesi örnekleri kullanılarak sabit modelin başka hastalara aktarımı sınanır. GSE164458 ise randomize BrighTNess çalışmasının tedavi öncesi ekspresyonunu içerir. Tedavi kolu bilgisi karboplatinin ek katkısının karşılaştırılmasına olanak verir. \cite{geo,park,geopark,loibl,geobright}.
+
+Mühendislik hedefimiz farklı kaynaklardan gelen ölçüm ve kanıtları tek bir çalışma alanında izlenebilir biçimde birbirine bağlamaktı. Klinik hipotezimiz, tedavi öncesi RNA'nın yaş ve reseptör durumuna ek pCR bilgisi taşıdığıydı. Bu hipotezi dış kohortta ayırt etme gücü ve olasılık kalibrasyonuyla birlikte değerlendirdik. Randomize veriyle, yanıt için eğitilen bir imzanın karboplatin farkını test katlarında sabit kol farkından daha iyi açıklayıp açıklamadığını sorduk. Bunlar geriye dönük analizlerdir. Görüntü, yapı ve çözücü deneyleri ayrı mühendislik özelliklerini sınar ve ileride eşleşmiş hasta verisiyle yapılacak çalışmayı hazırlar. TRIPOD+AI ve DECIDE-AI, raporlama ve ileri değerlendirme için kullanıldı \cite{tripod,decide}.
+
+\begin{table}[htbp]\centering\small
+\caption{Veri kaynağı ve analiz birimi. Sayılar farklı deneylere aittir; toplam hasta sayısı elde etmek için toplanamaz.}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Kaynak & Birim ve uygunluk & Analizdeki görevi\\\midrule
+
+GSE163882 & Sonucu bilinen 222 başlangıç örneği & pCR modellerini geliştirme ve iç değerlendirme\\
+GSE123845 & 112 başlangıç adayı; 110 uygun hasta & Ayırt edicilik ve kalibrasyonun dış testi\\
+GSE164458 & RNA verili 482 kayıt; B/C kollarında 245 kişi & Sabit ve skora bağlı tedavi farkını karşılaştırma\\
+
+\bottomrule\end{tabularx}\end{table}
+
+\section{Gereç ve Yöntem}
+
+\subsection{Klinik yanıt ve randomize tedavi farkı}
+GSE163882 tedavi öncesi biyopsilerinde 80 pCR ve 142 rezidüel hastalık gözlemi eşleşti \cite{geo}. Klinik ve klinik+RNA lojistik regresyonları beş dış, üç iç tabakalı katta değerlendirildi. İç karşılaştırmada yaş, ER, PR, HER2, derece ve evre kullanıldı. Dış test öncesinde iki model ortak dört klinik değişkenle (yaş ve reseptör durumları) yeniden eğitildi; birleşik model 50 seçilmiş gen içeriyordu. GSE123845’te her dış test hastası için uygun tek bir tedavi öncesi örnek kullanıldı \cite{park}. AUROC artışının belirsizliği, yanıt sınıfına göre tabakalı eşleştirilmiş yeniden örneklemeyle değerlendirildi. Olasılık tahminleri kalibrasyon ve Brier skoru ile incelendi \cite{riley}.
+
+BrighTNess (GSE164458) çalışmasında RNA verisi değerlendirilebilen 245 katılımcıda karboplatin eklenen kol ile kontrol karşılaştırıldı; veliparib kolu dışlandı \cite{loibl}. Önceki ekspresyon modelindeki 50 genin 48’i eşleştirilebildi. Beş eşleştirilmiş test katında skora bağlı yanıt farkı ile sabit kol farkı, dengeli atama altında tedavi koluna göre kodlanmış sonuç üzerindeki kare hatayla karşılaştırıldı. Ek analizde başlangıç yanıt eğilimi hesaba katıldı. Bu hedeflerin hiçbiri doğrudan gözlenen bireysel tedavi etkisi değildir.
+
+\subsection{Örnek tablosundan sabit klinik tahmine}
+Dış değerlendirmede önce uygun örnekler belirlendi. GSE123845’te başlangıç zamanı T1 olarak kodlanmıştı. Başlangıçtaki 112 adaydan ER, PR veya HER2 durumu eksik ya da beklenen kodların dışında olan kayıtlar elenince 110 hasta kaldı. Örnek kimliğinin hastayı belirten bölümü tekrar açısından kontrol edildi. Yanıt etiketleri, her kaynağın analiz kodunda belgelenen kodlamasına göre ortak biçime çevrildi. Böylece bir hastaya tek bir tedavi öncesi ekspresyon sütunu ve tek bir sonuç atandı. Patoloji sonucu kaynak kayıttan alındı; ameliyat materyali yeniden incelenmedi.
+
+Dış aktarım için bir seride birden fazla satıra karşılık gelen gen sembolleri çıkarıldı. İki kaynak arasında benzersiz eşleşen 20.512 sembol kaldı. Ekspresyona $\log_2(1+x)$ dönüşümü uygulandı. Eğitimde değişmeyen özellikler elendi; genler, yanıtla ilişkiyi ölçen tek değişkenli F istatistiğine göre sıralandı. İlk 50 gen eğitim ortalaması ve standart sapmasıyla ölçeklendi. Eksik yaş eğitim medyanıyla dolduruldu ve yaş ölçeklendi; kategorik değişkenler gösterge sütunlarına dönüştürüldü. Düzenlileştirme gücü eğitimde seçildi. Dış karşılaştırmaya taşınan her iki modelde $C=0{,}1$ idi. Klinik girdileri eşitlemek önemlidir; aksi halde karşılaştırıcının değişmesi RNA’nın katkısı gibi görünebilir.
+
+Sabit model dosyasında sabit terim, katsayılar, reseptör kodları, gen sırası ve eğitim dönüşümleri saklanır. Bu rapor için bu parametreleri dış ekspresyon matrisine ve örnek bilgilerine yeniden uyguladık. Her iki modelin AUROC, ortalama kesinlik ve Brier skorunu tekrar hesaplayarak altı değeri arşiv sonuçlarıyla karşılaştırdık. Kalibrasyon grafiğinde hastalar her model için tahmin sırasına göre eşit büyüklükte beş gruba ayrıldı; ortalama tahmin ile gözlenen pCR sıklığı karşılaştırıldı. Gözlenen oranlar için Wilson aralıkları hesaplandı. Bu betimleyici gruplama özgün olasılıkları değiştirmez.
+
+
+\subsection{Yerel olasılıkların keşifsel yeniden kalibrasyonu}
+Sabit modellerin dış test sonuçlarını gördükten sonra, yerel yanıt kayıtlarıyla olasılık ölçeğini düzeltmenin etkisini araştırdık. GSE123845’te hastaları yanıt oranını koruyarak beş gruba ayırdık (rastgelelik tohumu 123845). Her sabit model için dört grupta cezasız lojistik regresyonla $\mathrm{logit}(q)=a+b\,\mathrm{logit}(p)$ dönüşümünü öğrendik ve beşinci gruba uyguladık. Her hastanın sonucu, kendi olasılığını dönüştüren katsayıların hesabı dışında kaldı. Brier skorunu 110 hastaya ait bu tahminler üzerinden hesapladık. İlk dış değerlendirmede yerel sonuçlarla katsayı öğrenilmedi. Güncelleme deneyi ise yerel sonuçların erişilebilir olduğu koşulu inceler \cite{cal}.
+
+\subsection{Hücre hattı modeli ve dış ekrana aktarım}
+
+GDSC2 doz--yanıt kayıtları (27 Ekim 2023), DepMap 24Q2 ekspresyonuyla eşleştirildi \cite{dep}. Paklitaksel için 958 kaydın 588’inde tahmini yarı maksimum inhibitör konsantrasyon, denenmiş en yüksek dozu aşıyordu. Bu nedenle ana regresyon hedefi olarak canlılık eğrisinin altında kalan alan (AUC) seçildi. Ortak deney aralığında 632 hat vardı; 630 benzersiz kimlik eşleşmesinden 472’sinin ekspresyon verisi mevcuttu. Beş dış katın üç tekrarında bilinen ortak donörler aynı katta tutuldu. En değişken en fazla 256 genin seçimi, ölçekleme ve hiperparametre seçimi eğitim bölümlerinde yapıldı. Ridge, ortalama kare hataya $\lambda\sum_j\beta_j^2$ katsayı cezasını ekleyerek öğrenir.
+
+Derin öğrenme karşılaştırıcısı, 32, 16 ve 8 birimli üç gizli katmanı olan çok katmanlı algılayıcıydı (MLP). ReLU aktivasyonu ve Adam optimizasyonu kullanıldı. İç doğrulamada iki ağırlık cezası (1 ve 10) ile 40 ve 80 eğitim turu karşılaştırıldı. Random Forest ve XGBoost aynı dış bölmelerde sınandı. Ayrı bir dört ilaç deneyinde 427 hatta ikili ilaç sıralaması değerlendirildi. Sabitlenen paklitaksel Ridge modeli, bilinen ortak donör ve hatlar çıkarıldıktan sonra CTRPv2’de doku kökeni modeliyle karşılaştırıldı. İkincil analizde canlılık, 0,002–0,010 µM ortak aralığında logaritmik konsantrasyon üzerinden integre edildi.
+
+\subsection{Mühendislik doğrulama planı}
+Mühendislik deneyleri ortak arayüzün kanıtların kaynağını ve sınırlarını koruyup kontrol edilmiş bir maskeyi taşınım çözücüsüne aktarabildiğini sınar. Beyin örneği için referans maske, tek vokselli deney için bilinen geçirgenlik ve analitik konsantrasyon eğrisi, molekül görüntüleyici için deneysel koordinatlar kullanıldı. Her referans farklı bir özelliği denetler. Şekil~\ref{fig:workflow} bu kanıtların çalışma alanına nerede girdiğini gösterir. Çalışma kayıtları ve hücre hattı sonuçları aynı oturumda incelenebilir. Görüntü örnekleriyle hasta düzeyinde ortak kayıt anahtarı bulunmamaktadır.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[box/.style={draw=blue!35,fill=blue!5,rounded corners,align=center,text width=2.55cm,minimum height=1cm,font=\small},x=1cm,y=1cm,>=stealth]
+\node[box] (mr) at (0,0) {MR ve\\incelenmiş maske};
+\node[box] (geo) at (3.2,0) {Ölçülen\\geometri};
+\node[box] (sim) at (6.4,0) {Koşullu\\taşınım};
+\node[box] (rna) at (0,-1.65) {RNA profili\\ve klinik bağlam};
+\node[box] (records) at (3.2,-1.65) {Kohort, ilaç ve\\çalışma kayıtları};
+\node[box] (ui) at (6.4,-1.65) {Hekim özeti\\ve kaynaklar};
+\draw[->] (mr) -- (geo);
+\draw[->] (geo) -- (sim);
+\draw[->] (rna) -- (records);
+\draw[->] (records) -- (ui);
+\draw[->] (sim) -- (ui);
+\end{tikzpicture}
+\caption{Uygulanan veri akışı. MR geometrisi taşınım hesabına girer. RNA ve klinik bağlam ilgili kaynaklara erişimi sağlar. Özet, her iki kanıtın kaynağını gösterir.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Görüntü girdisi ve sınır incelemesi}
+Tarayıcı, tek hacimli NIfTI-1 görüntüleri ve maskeleri okur. Yerel API uyumlu tek DICOM nesnesini veya ZIP içindeki tek seriyi dcm2niix ile dönüştürebilir. Katmanların bir arada gösteriminde boyut ve fiziksel hizalama kontrol edilir. Ayrık bileşenler dahil tüm pozitif maske vokselleri ölçülen hacme katkı verir. Elle çizilen çevreleme kutusu sağlam doku içerebilir ve kutu hacmi olarak gösterilir. Önceden kafatası çıkarılmış, yaklaşık 1 mm izotropik beyin FLAIR görüntüleri için deneysel otomatik aday üretici vardır. BraTS 2021'den iki olgu (01017 ve 01018), olgu başına sinyali pozitif 100.000 voksel sağladı. Derinliği beş olan ağaçta standartlaştırılmış sinyal ve iki komşuluk ölçeğinin ortalaması kullanıldı. Altı komşuluğa göre en büyük bağlantılı bileşen tutuldu. 01019 eğitimde kullanılmadı ve daha önce projede geometri örneği olarak görülmüştü. Diğer görüntülerde uyumlu maske yüklemek veya kullanıcı işaretlemesiyle aday oluşturmak mümkündür. Otomatik taslak, kullanıcı kabul edince taşınım hesabına girer \cite{brats}.
+
+\subsection{Geometri, taşınım ve bağlanma varsayımları}
+\(N\) pozitif voksel ve milimetre cinsinden uzamsal \(A\) dönüşümü için \(V=N|\det A_{3\times3}|/1000\) mL'dir. Çözücü dik fiziksel ızgarada difüzyon \(D\), birinci dereceden kayıp \(k\) ve isteğe bağlı eksenel hız \(u\) ile \(C\) konsantrasyonunu ilerletir.
+\begin{equation}
+\frac{\partial C}{\partial t}=D\nabla^2 C-u\frac{\partial C}{\partial x}-kC,\qquad
+J_\text{giriş}=P(C_\text{dış}-C_\text{yüzey}).
+\end{equation}
+Dış konsantrasyon üstel azalır. Darcy senaryosunda yüzeysel hız hidrolik iletkenlik ve basınç gradyanından hesaplanır. Gözenek hızı için bu hız gözenekliliğe bölünür. Açık zaman adımı difüzyonda yüz farklarını, taşınımda akış yönüne bağlı ayrıklaştırmayı ve Robin sınırında seri yüzey direncini kullanır. Kod kütle dengesi kalıntısını ve trapez yöntemiyle maruziyet AUC'sini hesaplar. Hasta düzeyinde uygulama perfüzyon, geçirgenlik ve dokuya özgü maruziyet ölçümleri gerektirir \cite{jain}.
+
+Hacim, kesit ve açık yüzey yüzdeleri farklı paydalarla hesaplanır. Turuncu renk, seçili saatte normalize konsantrasyonun gösterim eşiğini geçtiğini belirtir. Bileşik ekranının varsayılan eşiği başlangıç dış konsantrasyonunun yüzde 10'udur. Arşiv örnekleri kendi eşiklerini ve paydalarını korur. Varsayılan \(P\) aralığı ortak senaryodur. Difüzyonun büyüklüğe göre ölçeklenmesi eşit yoğunluklu küre varsayar. Bağlanma, iyonlaşma ve formülasyon için bilgi sağlamaz. Uygun ölçüm bulunduğunda kullanıcı kaynakla birlikte bileşiğe özgü \(D\) ve \(P\) girebilir. Sentetik tek voksel deneyinde \(P\) ikinci saatin ortalamasından kestirilir ve üçüncü saatte denetlenir. Doku içi hedef doluluğu, varsayılan serbest konsantrasyon ve ayrışma sabitiyle \(C_{\mathrm{serbest}}/(K_d+C_{\mathrm{serbest}})\) biçiminde voksel başına hesaplanır. Görüntüleyici deneysel kompleksleri ve kayıtlı bir docking pozunu açar. Docking puanı \(K_d\) veya geçirgenlik yerine kullanılmaz \cite{pdb}.
+
+\subsection{Bileşikler, yayımlanmış sonuçlar ve takip ölçümü}
+Hekim görünümü çalışma grubu ve sonlanımını, maske kaynağını ve RNA kapsamını gösterir. Yayımlanmış sonuç örneğinde Jones ve ark. çalışmasının 3. ve 4. tablolarındaki pay ve paydalar kullanıldı \cite{jones}. Yanıt ve güvenlilik farklı analiz gruplarıyla raporlanır. Aynı lezyona ait karşılaştırılabilir iki maske verildiğinde geçen gün sayısı ve \(100(V_\text{takip}-V_\text{başlangıç})/V_\text{başlangıç}\) ölçülür. Takip tarihi başlangıçtan sonra olmalıdır. Kullanıcı lezyonun ve ölçüm yöntemlerinin karşılaştırılabilir olduğunu ayrıca onaylar. RECIST 1.1 ve RANO 2.0 belirli hastalık ve değerlendirme bağlamlarına göre yanıt ölçütleri sağlar \cite{recist,rano}. Hacim farkı ölçümü bu sınıfları atamaz.
+
+\subsection{Yerel dil modeli ve bağımsız kanıt araçları}
+Paketli asistan llama.cpp ile Qwen2.5-0.5B-Instruct (Q4\_K\_M) çalıştırır. Yerel HTTP uç noktası soru ve izinli özetleri şemayla sınırlandırılmış seçim turuna verir. Yerel araçlar kayıtlı araştırma sonuçlarından, SQLite ve standart girdi/çıktı kullanan MCP servisinden veri alır. Yalnız izinli konu, bileşik ve hastalık terimleri PubMed, Europe PMC, PubChem veya ClinicalTrials.gov servislerine gider. İkinci seçim turu kanıt kimliklerini seçer. Sayısal bulgular kaynak kaydından gösterilir. Yapısal denetim modelin yeni sayılar eklemesini sınırlar. Model ilgili kanıtların bir kısmını gözden kaçırabilir. DICOM dönüşümü ve RNA işlemleri dil modeli olmadan çalışır. Serbest soru yönlendirmesi ve kullanıcı davranışı bu çalışmada ileriye dönük olarak ölçülmedi.
+
+
+
+\section{Bulgular}
+
+\subsection{pCR tahmini ve tedavi farkı}
+
+İç klinik değerlendirmede AUROC klinik değişkenlerle 0,718, RNA eklendiğinde 0,707 idi. Dış grupta 110 hastanın 42’sinde pCR görüldü. Dış AUROC sırasıyla 0,657 ve 0,731 (artış 0,074; \%95 GA $-0{,}027$ ile 0,175), ortalama kesinlik 0,490 ve 0,635 idi. Brier skoru 0,221’den 0,227’ye yükseldi. Gözlenen oran \%38,2 iken ortalama tahminler \%43,9 ve \%47,6, kalibrasyon eğimleri 1,01 ve 0,54 idi. Randomize alt grupta pCR karboplatin kolunda 69/122, kontrolde 40/123 görüldü. Tedavi farkının skora göre değişmesine izin verildiğinde test kaybı 0,9422’den 0,9508’e yükseldi; başlangıç eğilimi için düzeltilmiş kayıplar 0,23142 ve 0,23279 idi. İki kayıp ölçümü farklı ölçeklerdedir.
+
+\begin{table}[htbp]\centering\small
+\caption{Sabitlenmiş iki modelin GSE123845’te aynı 110 hastadaki değerlendirmesi. Yüksek ayırt edicilik, düşük Brier skoru ve bire yakın kalibrasyon eğimi beklenir.}
+\begin{tabular}{lrr}\toprule Dış değerlendirme & Yalnız klinik & Klinik + RNA\\\midrule
+AUROC & 0,657 & 0,731\\
+Ortalama kesinlik & 0,490 & 0,635\\
+Brier skoru & 0,221 & 0,227\\
+Ortalama tahmini pCR olasılığı & 0,439 & 0,476\\
+Gözlenen pCR oranı & 0,382 & 0,382\\
+Kalibrasyon eğimi & 1,01 & 0,54\\
+\bottomrule\end{tabular}\end{table}
+Daha yüksek AUROC, değerlendirme grubundan bir yanıt veren ve bir yanıt vermeyen hasta seçildiğinde, yanıt verenin daha sık yüksek puan alması anlamına gelir. Bu değer, belirli bir eşikte doğru sınıflanan hastaların yüzdesini vermez. Brier skoru ise tahmini olasılıkla gözlenen sonuç arasındaki kare farkların ortalamasıdır. Klinik+RNA modelinde sıralama iyileşirken Brier skoru büyümüştür. Yanlış bir sonuca yüksek güven atfetmek ikinci ölçütte ek hataya yol açtığı için bu bulgular birbirleriyle uyumludur. Gruplu grafikte bu ayrım izlenebilir; her grupta 22 kişi bulunması belirsizliği artırır.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.96\linewidth]{clinical_tr.pdf}\caption{GSE123845 dış kalibrasyonu. Her nokta 22 hastayı, dikey çizgiler gözlenen oranın \%95 Wilson aralığını gösterir. Kesikli çizgi tahmin ile gözlemin eşitliğidir. Gruplar her modelde ayrı kurulduğundan karşılıklı noktalar aynı hastalardan oluşmayabilir.}\label{fig:calibration}\end{figure}
+
+
+\subsection{Yerel güncellemenin sonucu}
+Çapraz uygulanan düzeltmeyle yalnız klinik modelin Brier skoru 0,2209’dan 0,2221’e, RNA içeren modelinki 0,2270’den 0,2061’e değişti. İkinci modeldeki düşüş, sıralamanın bilgi taşıması ve başlangıçtaki olasılık ölçeğinin bu kohorta iyi uymamasıyla tutarlıdır. Analiz sonuçlar görüldükten sonra tek kohortta, tek bir grup bölünmesiyle yapıldı. Klinik kullanıma geçiş için güncelleme kuralının sabitlenmesi ve sonradan gelen hastalarda sınanması gerekir.
+
+\subsection{Randomize karşılaştırma neyi gösterir?}
+RNA verisi değerlendirilebilen alt grupta B ve C kolları arasındaki düzeltilmemiş yanıt farkı 24,0 yüzde puandı (\%95 Newcombe aralığı 11,6 ile 35,4). A kolundaki 237 katılımcı karboplatinle birlikte veliparib aldı. Bu kolu yalnız karboplatin eklenmesini inceleyen karşılaştırmaya katmak girişimin tanımını değiştirirdi. Randomizasyon atanan kolların karşılaştırılmasına dayanak sağlar; biyopsisi değerlendirilebilen hastaların seçimi yine de bulguların tüm çalışma nüfusuna aktarımını sınırlar.
+
+Skor testi, ortalama kol farkı çevresindeki değişkenliği araştırdı. İki gen (GSG2 ve MGC12916) eşleştirilemedi; kalan 48 gende yanıt tahmini için öğrenilmiş ağırlıklar kullanıldı. Beş test katının her biri 49 katılımcı içeriyordu. Skora bağlı kuralın hatası beş katın tamamında daha yüksekti. Ayrı keşifsel MKI67 etkileşim analizinde standart sapma başına odds oranı 1,15 idi (\%95 GA 0,66–2,01). Bu sonuçlar denenen kuralların tahmini iyileştirmediğini gösterir. Başka etki değiştiricilerin varlığı hâlâ mümkündür.
+
+\subsection{Paklitaksel duyarlılığı ve çoklu bileşik kıyaslaması}
+
+\begin{table}[htbp]\centering\small
+\caption{Donör bazında ayrılmış iç katlarda paklitaksel tahmini. Düşük hata ve yüksek korelasyon daha iyi performansı gösterir.}
+\begin{tabular}{lrr}\toprule
+Model & Ortalama mutlak hata & Spearman\\\midrule
+Ridge & 0.04026 & 0.342\\
+Random Forest & 0.04111 & 0.297\\
+XGBoost & 0.04119 & 0.269\\
+MLP (32/16/8) & 0.04221 & 0.238\\\bottomrule\end{tabular}\end{table}
+Sinir ağının ortalama mutlak hatası Ridge’den yüksekti. Dört ilaç karşılaştırmasında ikili sıralama doğruluğu ilaç ortalaması için \%80,6, Ridge için \%80,3, MLP için \%79,8 idi. Bağımsız 398 hatta (395 donör) paklitaksel için RNA-Ridge Spearman korelasyonu 0,499, doku kökeni referansında 0,375 idi (eşleştirilmiş fark 0,124; \%95 GA 0,049 ile 0,203). Sayısal aktarım daha zayıftı: ortak doz aralığında düzeltmesiz Ridge’in ortalama mutlak hatası 0,292, eğitim ortalamasınınki 0,288 idi. Hedef taramadan 354 hatta öğrenilen sabit düzeltme, daha önce incelenmiş 391 değerlendirme hattında hatayı 0,196’ya indirdi. Düzeltme için hedef taramada ölçülmüş yanıtlar gerekti.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.96\linewidth]{ranks_tr.pdf}\caption{CTRPv2’de paklitaksel duyarlılığının dış sıralaması. Her nokta uygun 398 hücre hattından biridir. Sıra canlılık AUC’siyle artar. Köşegen tam sıra uyumunu gösterir; ortak konsantrasyon ölçeği anlamına gelmez. Doku modeli aynı dokudaki hatlara aynı tahmini verdiğinden dikey kümeler oluşur.}\label{fig:ranking}\end{figure}
+
+En güçlü aktarım sonucu tek bir ilaca göreli duyarlılıkta görüldü. Doku kökeni sıralamanın bir kısmını açıklarken bilinen donör örtüşmesi çıkarıldıktan sonra ekspresyon ek katkı sağladı. Dört ilacın sıralamasında ise ilaç başına ortalama zaten sıralamanın büyük kısmını açıklıyordu. Bu farklar, model karmaşıklığını artırmanın veya birkaç ilacı birlikte tahmin etmenin neden daha iyi bir tedavi seçici ortaya koymadığını açıklar. Ekspresyonun bulunmasına bağlı örnek seçimi de dokuların temsiliyetini eşit olmayan biçimde azalttı.
+
+Tam bağlantılı MLP karşılaştırması tek bir mimari, örneklem ve ayar bütçesiyle sınırlıdır. DrugCell biyolojik alt sistemleri ve ilaç yapısını model mimarisine dahil eder \cite{kuenzi}. Yolak bilgisinin bu çalışmadaki katkısını ölçmek için ekspresyon-yolak eşlemesini önceden sabitlemek, aynı donör bölmelerini ve ayar bütçesini kullanmak ve ayrı bir taramayı dış test için saklamak gerekir. Bu çalışmada DrugCell eğitilmedi veya sınanmadı.
+
+\subsection{Mühendislik bulguları ve kanıtın sunumu}
+01019'da maske adayı 88.886, referans 161.243 ve kesişim 85.504 voksel içerdi (Dice 0,684; duyarlılık 0,530; kesinlik 0,962). Aday referans hacmin yaklaşık yarısını yakalayamadı. Bu tek olgu, uygulama denetimi ve yönü bilinen bir hata örneği sağlar (Tablo~\ref{tab:engineering}). QIN denetiminde dönüştürülen prostat maskesinde organ hacmi 67,537 mL ölçüldü \cite{qin}. Bu örneklerden diğer anatomiler için tümör segmentasyonu başarısı çıkarılamaz.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mühendislik doğrulaması. Her çıktı kendi deney birimiyle sunulur.}
+\label{tab:engineering}
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}XX@{}}
+\toprule
+Deney & Kaynak veya girdi & Gözlenen çıktı \\
+\midrule
+Sınır adayı & BraTS 01019, eğitim dışında bir olgu & Dice 0,684 ve duyarlılık 0,530 \\
+Geçirgenlik geri kazanımı & Tek vokselde analitik \(P=0{,}120\) mm/sa & \(0{,}11952\) mm/sa; 3. saatte normalize konsantrasyonun mutlak hatası 0,00154 \\
+Gözlenen hacim farkı & 21 gün aralıklı iki sentetik maske & \(0{,}64\)'ten \(0{,}40\) mL'ye; \(\%37{,}5\) azalma \\
+Tarihsel klinik kanıt & Jones yanıt ve güvenlilik grupları & Paklitaksel ve dosetakselde objektif yanıt \(56/224\) ve \(72/225\); derece 3--4 nötropeni \(121/222\) ve \(207/222\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Jones ve ark. çalışmasında objektif yanıt sayısal olarak farklıydı (\(p=0{,}10\)). Stabil hastalık sayıları 89/224 ve 86/225'ti. Çalışma, kendi dönemindeki yanıt ölçütlerini kullandı. Bir maskenin ölçülen küçülmesi, eşiği geçen voksel yüzdesi ve bir çalışma grubunun yanıt yüzdesi farklı sorulara karşılık gelir. Sentetik hesap ve tarihsel karşılaştırma bireysel tedavi süresini veya görülecek zararı kestirmez.
+
+
+\section{Tartışma}
+
+Bir yanıt skoru her iki tedavi kolunda yanıt verenlerin ortak biyolojisini yakalayabilir. Böylece yanıt sıralaması iyileşse bile karboplatinin ilave faydasına dair az bilgi sağlanabilir. Klinik dış testte farkın güven aralığı sıfırı içerdi; düşük kalibrasyon eğimi, tahminlerin aşırı geniş yayıldığını gösterdi. Ölçüm yöntemleri, hasta dağılımı ve tedavi şemalarındaki farklar olası açıklamalardır; bu kohortlar bunları ayıramaz. Bağımsız tekrarda gen eşlemesi, normalizasyon, katsayılar ve kol karşılaştırması başka bir randomize kohortun sonuçları açılmadan sabitlenmelidir.
+
+\subsection{Modeli genişletmek için gerekli kanıt}
+Birin altındaki eğim, bu örneklemde tahminlerin gereğinden geniş yayıldığını gösterir. Geliştirme aşamasında aşırı öğrenme bu tabloyu açıklayabilir. Ancak ölçüm yöntemleri ve hasta dağılımındaki değişiklikler de aynı görünümü verebilir. Brier skoru hem sıralamadan hem kalibrasyondan etkilenen toplam olasılık hatasını ölçer \cite{cal}. Daha esnek bir yöntem olan izotonik kalibrasyonun değerlendirilmesi daha çok etiketli vaka ve ayrı bir test gerektirir. Olasılık ölçeğini düzeltmek, modele göre ilaç seçmenin hasta sonucunu iyileştirdiğini göstermez.
+
+Radyogenomik, görüntüdeki özelliklerle moleküler özelliklerin ilişkisini araştırır \cite{maz}. Bu soruyu meme kanserinde sınamak için aynı hastalara ait tedavi öncesi meme MR’ı, RNA, tedavi şeması ve yanıt bilgisi gerekir. Görüntü özellikleri ve çıkarım kuralları geliştirme aşamasında sabitlenmeli, katkıları bağımsız hastalarda klinik ve RNA içeren referansa karşı ölçülmelidir. Ek S1’deki beyin ve prostat örnekleri klinik model girdisi olarak kullanılmadı.
+
+\subsection{Araştırma ekranından eşleştirilmiş klinik değerlendirmeye}
+
+\textbf{Taşınım hızı.} Fizik bilgili sinir ağı eğitmeden önce mevcut sonlu fark çözücüsünün süresi ölçülmelidir. Tümör geometrilerinin ve geçirgenlik aralıklarının bir kısmı tamamen test için ayrılmalı, iki çözücü aynı donanımda karşılaştırılmalıdır. Alan hatası, merkezdeki konsantrasyon, kütle dengesi, çalışma süresi ve eğitim maliyeti birlikte raporlanmalıdır. Grossmann ve arkadaşlarının sayısal karşılaştırması bu sınamanın gerekçesini gösterir \cite{pinn}.
+
+\textbf{Uzamsal biyoloji.} Meme tümörü kesitlerinde gen ifadesi bölgeden bölgeye değişebilir \cite{spatial}. Toplu RNA ölçümü örneğin ortalamasını verir. Bir bölgenin MR’daki karşılığı için biyopsi konumu ve kesit yönü saklanmalı, patoloji görüntüsü MR ile hizalanmalı, hizalama hatası ölçülmeli ve örneklenmeyen doku görünür kılınmalıdır. Bir imzayı dirençle ilişkilendirmek ayrıca ölçülmüş bir yanıt gerektirir.
+
+\textbf{Zaman içinde güncelleme.} Meme MR’ıyla geliştirilen dijital ikiz çalışmalarının yayımlanmış örnekleri vardır \cite{twin}. Bizim için sınanabilir soru, ilk kür sonrası çekimin başlangıç MR’ına ne kattığıdır. Aynı hastada başlangıç ve ilk kür sonrası görüntü, şema, doz zamanı ve sonraki patoloji sonucu eşleştirilmelidir. Tahmin anı önceden belirlenmeli ve ikinci ölçümün katkısı başka hastalarda sınanmalıdır. ctDNA için örnekleme zamanı ve saptama sınırı gereklidir. Ana makaledeki yerel kalibrasyon bir kohortta olasılık ölçeğini düzeltir. Tek hastanın zaman içindeki durumunu güncellemek ayrı bir modelleme problemidir.
+
+\textbf{Klinik ekranın sınanması.} İlk kullanılabilirlik deneyinde hekimin ölçülen hacmi, kohort sonucunu ve simüle edilen maruziyeti ayırt edip edemediği ölçülmelidir. Kişiye özgü seçenek sunmadan önce aynı hastalarda eşleşmiş bir kohortta sabit model, klinik ve RNA referansları ile karşılaştırılmalı, kalibrasyon ölçülmeli ve tedavi farkına ilişkin tahmin uygun bir randomize tasarımda sınanmalıdır.
+
+İlk iş akışı çalışmasında kullanıcı grubu, süre ve inceleme sorumluluğu katılımcı alımından önce tanımlanmalıdır. Kanıtı bulma süresi, yanlış yorum, eksik girdiyle karşılaşıldığında yapılan işlemler ve çıktıya aşırı güven ölçülmelidir. Eşleşmiş kohort için görüntü alımı, tedavi basamağı ve sonlanımlar önceden belirlenmelidir. Tedavi süresi, ağır toksisite ve hasta bildirimli sonuçlar kendi tanımlarını ve doğrulamalarını gerektirir \cite{decide,tripod}.
+
+\section{Sonuç}
+
+RNA eklenmesiyle gözlenen sıralama artışının belirsizliği yüksekti ve yerel güncelleme öncesinde mutlak olasılık hatası arttı. Randomize analiz bu imzanın karboplatinden daha fazla yararlanacak bireyleri saptadığını göstermedi.
+
+Platform ölçülen geometriyi, araştırma senaryosunu ve yayımlanmış bulguları tek akışta ayrı kaynaklarıyla gösterir. Klinik fayda, kişisel tedavi farkı, tedavi süresi ve toksisite ayrı değerlendirmeler gerektirir.
+
+\authorcontributions{Yazar listesi ve CRediT rolleri başvuru öncesi teyit edilecek.}
+\funding{Mali destek ve hibe numaraları veya dış finansman bulunmadığı teyit edilecek.}
+\institutionalreview{İkincil araştırma verileri kullanıldı, yeni hasta alınmadı. Kurumsal değerlendirme ve varsa onay numarası başvuru öncesi teyit edilecek.}
+\informedconsent{Kaynaklara ait onam ve veri kullanım koşulları başvuru öncesi teyit edilecek.}
+\dataavailability{İşlenmiş ekspresyon verileri GSE163882, GSE123845 ve GSE164458 üzerinden edinilir. Farmakogenomik kaynaklar sürümleriyle belgelenmiştir. BraTS erişimi veri sağlayıcının koşullarına tabidir. Kod, seçili sonuçlar ve sabit model tanımları \href{https://github.com/ecemsorucu/onco-research}{ecemsorucu/onco-research} adresindeki özel depodadır. Editör erişimi ve yeniden dağıtım izinleri teyit edilecek.}
+\acknowledgments{Veri sağlayıcılarına ve TCIA QIN koleksiyonunu destekleyen U01 CA151261 (yürütücü Fiona Fennessy) projesine teşekkür ederiz. Üretken yapay zekâ taslak, çeviri ve yazılım geliştirmeyi destekledi. Son beyan ve analizler yazar tarafından doğrulanacak.}
+\conflictsofinterest{Çıkar çatışması durumu başvuru öncesi teyit edilecek.}
+\reftitle{Kaynaklar}
+\begin{thebibliography}{999}
+\bibitem{iorio} Iorio F et al. A landscape of pharmacogenomic interactions in cancer. Cell. 2016;166:740--754. \url{https://doi.org/10.1016/j.cell.2016.06.017}
+\bibitem{ctr} Seashore-Ludlow B et al. Harnessing connectivity in a large-scale small-molecule sensitivity dataset. Cancer Discov. 2015;5:1210--1223. \url{https://doi.org/10.1158/2159-8290.CD-15-0235}
+\bibitem{overview} National Center for Biotechnology Information. Gene Expression Omnibus: Overview and data organization. \url{https://www.ncbi.nlm.nih.gov/geo/info/overview.html}
+\bibitem{geo} Gene Expression Omnibus. Breast cancer pretreatment biopsy expression and response, GSE163882. \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE163882}
+\bibitem{park} Park YH et al. Chemotherapy induces dynamic immune responses in breast cancers that impact treatment outcome. Nat Commun. 2020. \url{https://doi.org/10.1038/s41467-020-19933-0}
+\bibitem{geopark} National Center for Biotechnology Information. Gene Expression Omnibus Series GSE123845. \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123845}.
+\bibitem{loibl} Loibl S et al. Addition of the PARP inhibitor veliparib plus carboplatin or carboplatin alone to standard neoadjuvant chemotherapy in triple-negative breast cancer (BrighTNess): a randomised, phase 3 trial. Lancet Oncol. 2018;19:497--509. \url{https://doi.org/10.1016/S1470-2045(18)30111-6}
+\bibitem{geobright} National Center for Biotechnology Information. Gene Expression Omnibus Series GSE164458. \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164458}.
+\bibitem{tripod} Collins, G.S.; Moons, K.G.M.; Dhiman, P.; et al. TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods. \emph{BMJ} \textbf{2024}, \emph{385}, e078378. \url{https://doi.org/10.1136/bmj-2023-078378}.
+\bibitem{decide} Vasey, B.; Nagendran, M.; Campbell, B.; et al. Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI. \emph{Nat. Med.} \textbf{2022}, \emph{28}, 924--933. \url{https://doi.org/10.1038/s41591-022-01772-9}.
+\bibitem{riley} Riley RD et al. Evaluation of clinical prediction models (part 2): how to undertake an external validation study. BMJ. 2024;384:e074820. \url{https://doi.org/10.1136/bmj-2023-074820}
+\bibitem{cal} Van Calster B et al. Calibration: the Achilles heel of predictive analytics. BMC Med. 2019;17:230. \url{https://doi.org/10.1186/s12916-019-1466-7}
+\bibitem{dep} Broad DepMap. DepMap 24Q2 Public. 2024. \url{https://doi.org/10.25452/figshare.plus.25880521.v1}
+\bibitem{brats} Baid, U.; Ghodasara, S.; Mohan, S.; et al. The RSNA-ASNR-MICCAI BraTS 2021 Benchmark on Brain Tumor Segmentation and Radiogenomic Classification. \emph{arXiv} \textbf{2021}, arXiv:2107.02314. \url{https://arxiv.org/abs/2107.02314}.
+\bibitem{jain} Jain, R.K. Transport of molecules in the tumor interstitium: A review. \emph{Cancer Res.} \textbf{1987}, \emph{47}, 3039--3051. \url{https://pubmed.ncbi.nlm.nih.gov/3555767/}.
+\bibitem{pdb} RCSB Protein Data Bank. Microtubule structures with paclitaxel. \url{https://www.rcsb.org/structure/6WVR}; \url{https://www.rcsb.org/structure/5SYF}.
+\bibitem{jones} Jones, S.E.; Erban, J.; Overmoyer, B.; et al. Randomized phase III study of docetaxel compared with paclitaxel in metastatic breast cancer. \emph{J. Clin. Oncol.} \textbf{2005}, \emph{23}, 5542--5551. \url{https://doi.org/10.1200/JCO.2005.02.027}.
+\bibitem{recist} Eisenhauer, E.A.; Therasse, P.; Bogaerts, J.; et al. New response evaluation criteria in solid tumours: Revised RECIST guideline (version 1.1). \emph{Eur. J. Cancer} \textbf{2009}, \emph{45}, 228--247. \url{https://doi.org/10.1016/j.ejca.2008.10.026}.
+\bibitem{rano} Wen, P.Y.; van den Bent, M.; Youssef, G.; et al. RANO 2.0: Update to the Response Assessment in Neuro-Oncology Criteria for High- and Low-Grade Gliomas in Adults. \emph{J. Clin. Oncol.} \textbf{2023}, \emph{41}, 5187--5199. \url{https://doi.org/10.1200/JCO.23.01059}.
+\bibitem{kuenzi} Kuenzi BM et al. Predicting drug response and synergy using a deep learning model of human cancer cells. Cancer Cell. 2020;38:672--684.e6. \url{https://doi.org/10.1016/j.ccell.2020.09.014}
+\bibitem{qin} Fedorov A et al. An annotated test-retest collection of prostate multiparametric MRI. Sci Data. 2018;5:180281. \url{https://doi.org/10.1038/sdata.2018.281}
+\bibitem{maz} Mazurowski MA. Radiogenomics: what it is and why it is important. J Am Coll Radiol. 2015;12:862--866. \url{https://doi.org/10.1016/j.jacr.2015.04.019}
+\bibitem{pinn} Grossmann TG et al. Can physics-informed neural networks beat the finite element method? IMA J Appl Math. 2024. \url{https://doi.org/10.1093/imamat/hxae011}
+\bibitem{spatial} Andersson A et al. Spatial deconvolution of HER2-positive breast cancer delineates tumor-associated cell type interactions. Nat Commun. 2021. \url{https://doi.org/10.1038/s41467-021-26271-2}
+\bibitem{twin} Wu C et al. MRI-based digital twins to improve treatment response of breast cancer by optimizing neoadjuvant chemotherapy regimens. NPJ Digit Med. 2025. \url{https://doi.org/10.1038/s41746-025-01579-1}
+\end{thebibliography}
+\end{document}

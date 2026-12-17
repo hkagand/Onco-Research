@@ -1,0 +1,22 @@
+name: onco-research
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ONCO_DATABASE: sqlite
+      ONCO_LITERATURE_DB: /var/lib/onco/literature.sqlite
+      ONCO_OLLAMA_URL: "${ONCO_OLLAMA_URL:-http://127.0.0.1:11434}"
+      ONCO_MODEL: "${ONCO_MODEL:-qwen3:4b}"
+    volumes:
+      - literature:/var/lib/onco
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/Onco_Research_Pilot.html', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+
+volumes:
+  literature:

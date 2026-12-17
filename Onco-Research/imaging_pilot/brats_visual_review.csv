@@ -1,0 +1,10 @@
+case,slice_display,axes,reference_mask_pixels,orientation_review,boundary_review
+BraTS2021_01017,69/155,LPS,3,pending,pending
+BraTS2021_01017,104/155,LPS,2530,pending,pending
+BraTS2021_01017,136/155,LPS,17,pending,pending
+BraTS2021_01018,36/155,LPS,18,pending,pending
+BraTS2021_01018,73/155,LPS,2644,pending,pending
+BraTS2021_01018,117/155,LPS,27,pending,pending
+BraTS2021_01019,52/155,LPS,17,pending,pending
+BraTS2021_01019,88/155,LPS,2956,pending,pending
+BraTS2021_01019,136/155,LPS,12,pending,pending

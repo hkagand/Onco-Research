@@ -1,0 +1,13 @@
+model,metric,value,lower95,upper95,sn38_lines,paclitaxel_lines,donors,bootstrap_draws,seed
+drug_mean,auroc,0.5,0.5,0.5,40,1,41,6338,6073
+drug_mean,balanced_accuracy,0.5,0.5,0.5,40,1,41,6338,6073
+drug_mean,sn38_recall,0.0,0.0,0.0,40,1,41,6338,6073
+drug_mean,paclitaxel_recall,1.0,1.0,1.0,40,1,41,6338,6073
+ridge,auroc,0.2,0.07692307692307693,0.325,40,1,41,6338,6073
+ridge,balanced_accuracy,0.525,0.5,0.5625,40,1,41,6338,6073
+ridge,sn38_recall,0.05,0.0,0.125,40,1,41,6338,6073
+ridge,paclitaxel_recall,1.0,1.0,1.0,40,1,41,6338,6073
+mlp,auroc,0.95,0.875,1.0,40,1,41,6338,6073
+mlp,balanced_accuracy,0.65,0.5810810810810811,0.725,40,1,41,6338,6073
+mlp,sn38_recall,0.3,0.16216216216216217,0.45,40,1,41,6338,6073
+mlp,paclitaxel_recall,1.0,1.0,1.0,40,1,41,6338,6073

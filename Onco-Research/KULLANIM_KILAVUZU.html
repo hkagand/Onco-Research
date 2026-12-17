@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onco Research kullanım kılavuzu</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f6fc; color: #16263d; font: 17px/1.6 system-ui, sans-serif; }
+main { max-width: 820px; margin: auto; padding: 24px 16px 56px; }
+header { background: linear-gradient(115deg,#e2e8fb,#e3f1ec); color: #162e54; border-radius: 18px; padding: clamp(20px, 5vw, 38px); }
+h1, h2, h3 { line-height: 1.2; }
+h1 { margin: 12px 0; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.04em; }
+h2 { margin-top: 0; font-size: 1.5rem; }
+header p { margin-bottom: 0; color: #354d66; }
+header a { color: #244e88; }
+a { color: #086958; text-underline-offset: .18em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #498b70; outline-offset: 4px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 18px 4px; }
+section { padding: clamp(16px, 4vw, 28px); background: white; border: 1px solid #d1dfd9; border-radius: 14px; margin-bottom: 14px; }
+li + li { margin-top: .4em; }
+ol, ul { padding-left: 1.45rem; }
+.note { background: #edf5f0; border-left: 4px solid #468778; padding: 10px 14px; border-radius: 6px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; font-weight: 650; }
+code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="Onco_Research_Pilot.html">← Uygulamaya dön</a>
+<h1>Onco Research kullanım kılavuzu</h1>
+<p>Soldaki aşamalarla vakayı aç, MR ve RNA dosyalarını incele, kanıtı hekim özetinden kontrol et.</p>
+</header>
+<nav aria-label="Kılavuz bölümleri">
+<a href="#basla">Örnekle başla</a>
+<a href="#dosya">Dosya yükle</a>
+<a href="#simulasyon">Simülasyonu dene</a>
+<a href="#sonuc">Sonuçları oku</a>
+<a href="#yardim">Sorun gider</a>
+</nav>
+
+<section id="basla">
+<h2>Önce örnek görüntüyü aç</h2>
+<ol>
+<li>Solda <strong>Araştırma araçları → Örnek MR serileri</strong> yolunu izle. <strong>Sentetik örnek</strong> seçiliyken <strong>Görüntü ve işaretlemeyi aç</strong> düğmesine bas.</li>
+<li><strong>Kesit</strong> kaydırıcısıyla görüntü içinde ilerle. Yeşil alan, örnek maskenin işaretlediği bölgedir.</li>
+<li><strong>Maskeden ölçülen tümör</strong> alanındaki hacme ve boyutlara bak. Örnekte yaklaşık <strong>7,59 mL</strong> ve <strong>27 × 21 × 30 mm</strong> görürsün.</li>
+</ol>
+<p><strong>Tümörü 3B görünümde aç</strong> seçeneğiyle maskeyi döndürebilirsin. Yeşil alan fazla koyuysa <strong>Maske saydamlığı</strong> ayarını değiştir.</p>
+</section>
+
+<section id="dosya">
+<h2>Kendi araştırma dosyalarını aç</h2>
+<p>Bir <strong>maske</strong>, incelenecek bölgenin görüntü üzerinde işaretlendiği ikinci dosyadır. Uygulama 3B NIfTI-1 dosyalarını (<code>.nii</code> ve <code>.nii.gz</code>) kabul eder. Hastane verisini kurumca onaylanmış araştırma ortamında, kimliksizleştirilmiş olarak işle.</p>
+<ol>
+<li><strong>3B görüntü</strong> alanından MR dosyasını seç.</li>
+<li><strong>İkili tümör maskesi</strong> alanından aynı MR serisine ait maskeyi seç. Maskede <strong>1</strong> işaretli bölgeyi, <strong>0</strong> geri kalan alanı gösterir.</li>
+<li><strong>Maske görüntüyle uyumlu</strong> mesajını gördüğünde birkaç kesitte yeşil alanı kontrol et. <strong>Hacim ölçüldü</strong> mesajı, maskeden hesaplanan değeri gösterir.</li>
+</ol>
+<p class="note">Hazır masken yoksa, desteklenen beyin FLAIR görüntüsünde otomatik taslağı veya diğer serilerde işaretleme aracını incele. Hacim ve taşınım, kabul edilmiş maskeden hesaplanır. Uyum mesajı fiziksel hizayı gösterir. İşaretli lezyonu uzman değerlendirir.</p>
+</section>
+
+<section id="simulasyon">
+<h2>Yayılım simülasyonunu dene</h2>
+<ol>
+<li>Örnek görüntüyü ve maskeyi aç veya uygun bir araştırma maskesi yükle.</li>
+<li>Soldan <strong>Taşınım</strong> ekranını aç ve <strong>Yayılımı simüle et</strong> düğmesini kullan. İlk denemede hazır ayarları kullanabilirsin.</li>
+<li>Sonuç cümlesi, seçilen iki senaryodan hangisinde tümör içindeki ortalama madde düzeyinin daha yüksek hesaplandığını söyler. Renkli harita ve sayılar için <strong>Ölçüm tablosu ve kesit haritası</strong> bölümünü aç.</li>
+</ol>
+<p>Senaryo A ve B, aynı maske üzerindeki iki farklı geçirgenlik varsayımıdır. Hesaplanan fark bu ayarlara bağlıdır. Hastada ilacın etkisi, güvenliliği veya dozu bu ekrandan belirlenemez.</p>
+</section>
+
+<section id="sonuc">
+<h2>Ekrandaki sonuçları oku</h2>
+<ul>
+<li><strong>Hacim</strong>, maskenin işaretlediği alanın kapladığı üç boyutlu miktardır. <strong>En × boy × derinlik</strong>, işaretli alanı çevreleyen kutunun görüntü eksenlerindeki boyutudur.</li>
+<li><strong>Araştırma sonuçları</strong>, hücre hattı deneylerinin özetini gösterir. Ayrıntılı model kıyasları <strong>Model eğitimi ve doğrulama tabloları</strong> bölümündedir.</li>
+<li><strong>Vaka bilgileri → Örnek vakayı dene</strong> ile çalışmalara bağlı yaklaşım kartlarını görebilirsin. <strong>Hekim özeti</strong> MR, maske, RNA ve klinik bağlamın bu oturumdaki durumunu gösterir.</li>
+<li><strong>Takip MR’ında ölçülen hacim değişimi</strong> için tarihleri gir, takip maskesini yükle ve aynı lezyonun karşılaştırılabilir biçimde işaretlendiğini onayla. Sonuç, iki maskenin gözlenen hacim farkıdır.</li>
+</ul>
+<details>
+<summary>AUC kısaltması ne anlama geliyor?</summary>
+<p>AUC, bir grafikte eğrinin altında kalan alandır. Hücre hattı deneyinde farklı dozlarda ölçülen canlılığı özetler. Yayılım ekranında ise modelin simülasyon süresi boyunca hesapladığı madde düzeyini özetler. Bu iki sayının ölçtüğü şey farklıdır.</p>
+</details>
+</section>
+
+<section id="yardim">
+<h2>Takıldığında ne yapabilirsin?</h2>
+<details open>
+<summary>“127.0.0.1 bağlantıyı reddetti”</summary>
+<p>Yerel sunucuyu yeniden başlat ve terminalin gösterdiği yeni adresi aç. GitHub dosyalarında <code>python3 research_server.py</code> komutunu kullan. Paketli Apple Silicon sürümünde <code>Vaka_Asistanini_Ac.command</code> dosyasını aç. Hızlı önizleme için ZIP’ten çıkan <code>START.html</code> dosyasını tarayıcıda açabilirsin.</p>
+</details>
+<details>
+<summary>“Maske ve görüntü eşleşmiyor”</summary>
+<p>Maskenin bu MR serisine ait olduğunu ve dosyaların aynı fiziksel konum bilgisiyle kaydedildiğini kaynak görüntüleyicide kontrol et. Arayüz bu durumda kesitleri ayrı gösterir.</p>
+</details>
+<details>
+<summary>Dosya açılıyor ama hacim görünmüyor</summary>
+<p>Maskenin boş olmadığını, 0 ve 1 değerleri içerdiğini ve dosyanın fiziksel ölçü bilgisini taşıdığını kontrol et. Uygulama dosyanın yanındaki durum açıklamasında hangi kontrolün eksik olduğunu gösterir.</p>
+</details>
+</section>
+</main>
+</body>
+</html>

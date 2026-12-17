@@ -1,0 +1,51 @@
+\section{Hasta verisine geçiş ve araştırma sürümünün durumu}
+
+\subsection{Patolojik tam yanıt tahmini}
+GEO GSE163882'de 222 tedavi öncesi RNA-seq örneği yanıt etiketiyle
+birebir eşleşti. 80 örnekte patolojik tam yanıt (pCR), 142 örnekte
+rezidüel hastalık vardı. Beş dış ve üç iç katlı değerlendirmede klinik
+modelin AUROC'su 0,718, RNA-seq eklenen modelinki 0,707 idi.
+Gen seçimi, ölçekleme ve ayarlama eğitim katlarında yapıldı.
+
+GSE123845 dış testi için ortak alanlar yaş, ER, PR ve HER2 olarak
+belirlendi. İki model dört ortak alanla yeniden eğitildi. 110
+değerlendirilebilir dış hastada AUROC, klinik model için 0,657 ve
+RNA-seq eklenen model için 0,731 idi. Fark 0,074 idi
+(\%95 güven aralığı $-0{,}027$ ile $0{,}175$).
+Gözlenen pCR oranı \%38,2 iken modellerin ortalama tahminleri sırasıyla
+\%43,9 ve \%47,6 idi. Kalibrasyon eğimleri 1,01 ve 0,54 olarak
+ölçüldü. Katsayılar ve ön işleme ayarları sabit JSON dosyasından
+yeniden uygulanarak tahminlerin eşleştiği doğrulandı. Üçüncü kohortta
+aynı model henüz sınanmadı.
+
+\subsection{Karşılaştırmalı tedavi sorusu}
+GSE164458, randomize BrighTNess çalışmasının 482 RNA-seq örneğini
+içeriyordu. Patolojik tam yanıt oranları kontrol, karboplatin eklenen
+ve karboplatin ile veliparib eklenen kollarda sırasıyla \%32,5,
+\%56,6 ve \%53,6 idi. Bu oranlar RNA-seq alt kohortuna aittir.
+
+Karboplatin eklenen kol ve kontrol kolundaki 245 hastada MKI67
+etkileşim odds oranı 1,15 idi (\%95 güven aralığı 0,66--2,01).
+Ayrı bir keşif deneyinde sabit modelden 48 ortak genle elde edilen
+RNA-seq imzası, beş test katının hiçbirinde sabit kol farkı referansını
+geçemedi. Dönüştürülmüş yanıt farkı hedefindeki hata (MSE) sırasıyla
+0,9508 ve 0,9422 idi. Tek skor ve 1:1 atama varsayımıyla 10 yüzde
+puanlık bir etkileşimi \%80 güçle sınamak için yaklaşık 732
+değerlendirilebilir hasta gerektiği hesaplandı. Bu, bir planlama
+senaryosudur.
+
+\subsection{Bağımsız test için gereken veri}
+CALGB 40603 ve GeparSixto, bağımsız randomize adaylardır. Birleşik analiz DOI \href{https://doi.org/10.1200/OA-26-00101}{10.1200/OA-26-00101}.
+Yayımlanmış RNA-seq analizlerindeki toplam 613 hasta, önceki
+varsayımlarla 10 yüzde puanlık etkileşim için yaklaşık \%73 güç veren
+iyimser bir planlama senaryosudur. CALGB'nin açık GEO tablolarında
+389 RNA-seq kaydı bulundu. Hasta düzeyinde randomize kol ve pCR
+eşleştirmesi için yetkili fenotip tablosu gerekir. Erişim talebi
+taslağı ve toplu veri denetimi proje deposundadır. Başvuru
+gönderilmedi. Hasta için üç ilaçlık bir sıralama doğrulanmadı.
+
+Görüntüleme tarafında açık klinik prostat MR serisinin radyolog
+maske etiketi uygulama ve NiBabel ile aynı hacmi verdi (67,537 mL).
+BraTS beyin tümörü vakasında alt etiketler ve hatalı yönlü maske
+kontrol edildi. Ham beyin MR DICOM serisinin aynı seriye ait uzman
+maskesiyle uçtan uca sınanması ve görsel uzman incelemesi açık.

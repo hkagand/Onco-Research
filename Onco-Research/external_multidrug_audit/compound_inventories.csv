@@ -1,0 +1,614 @@
+source,compound
+CTRPv2,16-beta-bromoandrosterone
+CTRPv2,"1S,3R-RSL-3"
+CTRPv2,3-Cl-AHPC
+CTRPv2,968
+CTRPv2,A-804598
+CTRPv2,AA-COCF3
+CTRPv2,ABT-199
+CTRPv2,ABT-737
+CTRPv2,AC55649
+CTRPv2,AGK-2
+CTRPv2,AM-580
+CTRPv2,AT-406
+CTRPv2,AT13387
+CTRPv2,AT7867
+CTRPv2,AZ-3146
+CTRPv2,AZD1480
+CTRPv2,AZD4547
+CTRPv2,AZD6482
+CTRPv2,AZD7545
+CTRPv2,AZD7762
+CTRPv2,AZD8055
+CTRPv2,B02
+CTRPv2,BCL-LZH-4
+CTRPv2,BEC
+CTRPv2,BI-2536
+CTRPv2,BIBR-1532
+CTRPv2,BIRB-796
+CTRPv2,BIX-01294
+CTRPv2,BMS-195614
+CTRPv2,BMS-270394
+CTRPv2,BMS-345541
+CTRPv2,BMS-536924
+CTRPv2,BMS-754807
+CTRPv2,BRD-A02303741
+CTRPv2,BRD-A02303741:carboplatin (1:1 mol/mol)
+CTRPv2,BRD-A02303741:navitoclax (2:1 mol/mol)
+CTRPv2,BRD-A05715709
+CTRPv2,BRD-A71883111
+CTRPv2,BRD-A86708339
+CTRPv2,BRD-A94377914
+CTRPv2,BRD-K01737880
+CTRPv2,BRD-K02251932
+CTRPv2,BRD-K02492147
+CTRPv2,BRD-K03536150
+CTRPv2,BRD-K03911514
+CTRPv2,BRD-K04800985
+CTRPv2,BRD-K07442505
+CTRPv2,BRD-K09344309
+CTRPv2,BRD-K09587429
+CTRPv2,BRD-K11533227
+CTRPv2,BRD-K13185470
+CTRPv2,BRD-K13999467
+CTRPv2,BRD-K14844214
+CTRPv2,BRD-K16130065
+CTRPv2,BRD-K16147474
+CTRPv2,BRD-K17060750
+CTRPv2,BRD-K19103580
+CTRPv2,BRD-K20514654
+CTRPv2,BRD-K24690302
+CTRPv2,BRD-K26531177
+CTRPv2,BRD-K27188169
+CTRPv2,BRD-K27188169:navitoclax (2:1 mol/mol)
+CTRPv2,BRD-K27224038
+CTRPv2,BRD-K27986637
+CTRPv2,BRD-K28456706
+CTRPv2,BRD-K29086754
+CTRPv2,BRD-K29313308
+CTRPv2,BRD-K30019337
+CTRPv2,BRD-K30748066
+CTRPv2,BRD-K33199242
+CTRPv2,BRD-K33514849
+CTRPv2,BRD-K34099515
+CTRPv2,BRD-K34222889
+CTRPv2,BRD-K34485477
+CTRPv2,BRD-K35604418
+CTRPv2,BRD-K37390332
+CTRPv2,BRD-K41334119
+CTRPv2,BRD-K41597374
+CTRPv2,BRD-K42260513
+CTRPv2,BRD-K44224150
+CTRPv2,BRD-K45681478
+CTRPv2,BRD-K48334597
+CTRPv2,BRD-K48477130
+CTRPv2,BRD-K49290616
+CTRPv2,BRD-K50799972
+CTRPv2,BRD-K51490254
+CTRPv2,BRD-K51831558
+CTRPv2,BRD-K52037352
+CTRPv2,BRD-K55116708
+CTRPv2,BRD-K55473186
+CTRPv2,BRD-K58730230
+CTRPv2,BRD-K61166597
+CTRPv2,BRD-K63431240
+CTRPv2,BRD-K64610608
+CTRPv2,BRD-K66453893
+CTRPv2,BRD-K66532283
+CTRPv2,BRD-K70511574
+CTRPv2,BRD-K71781559
+CTRPv2,BRD-K71935468
+CTRPv2,BRD-K75293299
+CTRPv2,BRD-K78574327
+CTRPv2,BRD-K79669418
+CTRPv2,BRD-K80183349
+CTRPv2,BRD-K84807411
+CTRPv2,BRD-K85133207
+CTRPv2,BRD-K86535717
+CTRPv2,BRD-K88742110
+CTRPv2,BRD-K90370028
+CTRPv2,BRD-K92856060
+CTRPv2,BRD-K94991378
+CTRPv2,BRD-K96431673
+CTRPv2,BRD-K96970199
+CTRPv2,BRD-K97651142
+CTRPv2,BRD-K99006945
+CTRPv2,BRD-K99584050
+CTRPv2,BRD-M00053801
+CTRPv2,BRD1812
+CTRPv2,BRD1835
+CTRPv2,BRD4132
+CTRPv2,BRD6340
+CTRPv2,BRD8899
+CTRPv2,BRD8958
+CTRPv2,BRD9647
+CTRPv2,BRD9876
+CTRPv2,BRD9876:MK-1775 (4:1 mol/mol)
+CTRPv2,BYL-719
+CTRPv2,Bax channel blocker
+CTRPv2,C6-ceramide
+CTRPv2,CAL-101
+CTRPv2,CAY10576
+CTRPv2,CAY10594
+CTRPv2,CAY10618
+CTRPv2,CBB-1007
+CTRPv2,CCT036477
+CTRPv2,CD-1530
+CTRPv2,CD-437
+CTRPv2,CHIR-99021
+CTRPv2,CHM-1
+CTRPv2,CI-976
+CTRPv2,CID-5951923
+CTRPv2,CIL41
+CTRPv2,CIL55
+CTRPv2,CIL55A
+CTRPv2,CIL56
+CTRPv2,CIL70
+CTRPv2,COL-3
+CTRPv2,CR-1-31B
+CTRPv2,Ch-55
+CTRPv2,Compound 1541A
+CTRPv2,Compound 23 citrate
+CTRPv2,Compound 7d-cis
+CTRPv2,DBeQ
+CTRPv2,ELCPK
+CTRPv2,ETP-46464
+CTRPv2,EX-527
+CTRPv2,FGIN-1-27
+CTRPv2,FQI-1
+CTRPv2,FQI-2
+CTRPv2,FSC231
+CTRPv2,GANT-61
+CTRPv2,GDC-0879
+CTRPv2,GDC-0941
+CTRPv2,GMX-1778
+CTRPv2,GSK-3 inhibitor IX
+CTRPv2,GSK-J4
+CTRPv2,GSK1059615
+CTRPv2,GSK2636771
+CTRPv2,GSK4112
+CTRPv2,GSK461364
+CTRPv2,GSK525762A
+CTRPv2,GW-405833
+CTRPv2,GW-843682X
+CTRPv2,HBX-41108
+CTRPv2,HC-067047
+CTRPv2,HLI 373
+CTRPv2,I-BET151
+CTRPv2,IC-87114
+CTRPv2,IPR-456
+CTRPv2,ISOX
+CTRPv2,ISOX:bortezomib (250:1 mol/mol)
+CTRPv2,IU1
+CTRPv2,JQ-1
+CTRPv2,JQ-1:MK-0752 (1:1 mol/mol)
+CTRPv2,JQ-1:UNC0638 (2:1 mol/mol)
+CTRPv2,JQ-1:carboplatin (1:1 mol/mol)
+CTRPv2,JQ-1:navitoclax (2:1 mol/mol)
+CTRPv2,JQ-1:vorinostat (2:1 mol/mol)
+CTRPv2,JW-480
+CTRPv2,JW-55
+CTRPv2,JW-74
+CTRPv2,KH-CB19
+CTRPv2,KHS101
+CTRPv2,KPT185
+CTRPv2,KU 0060648
+CTRPv2,KU-0063794
+CTRPv2,KU-55933
+CTRPv2,KU-60019
+CTRPv2,KW-2449
+CTRPv2,KX2-391
+CTRPv2,Ki8751
+CTRPv2,Ko-143
+CTRPv2,L-685458
+CTRPv2,LBH-589
+CTRPv2,LE-135
+CTRPv2,LRRK2-IN-1
+CTRPv2,LY-2157299
+CTRPv2,LY-2183240
+CTRPv2,MG-132
+CTRPv2,MGCD-265
+CTRPv2,MI-1
+CTRPv2,MI-2
+CTRPv2,MK-0752
+CTRPv2,MK-1775
+CTRPv2,MK-2206
+CTRPv2,ML006
+CTRPv2,ML029
+CTRPv2,ML031
+CTRPv2,ML050
+CTRPv2,ML083
+CTRPv2,ML162
+CTRPv2,ML203
+CTRPv2,ML210
+CTRPv2,ML239
+CTRPv2,ML258
+CTRPv2,ML311
+CTRPv2,ML312
+CTRPv2,ML320
+CTRPv2,ML334 diastereomer
+CTRPv2,MLN2238
+CTRPv2,MLN2480
+CTRPv2,MST-312
+CTRPv2,Mdivi-1
+CTRPv2,Merck60
+CTRPv2,N9-isopropylolomoucine
+CTRPv2,NPC-26
+CTRPv2,NSC 74859
+CTRPv2,NSC19630
+CTRPv2,NSC23766
+CTRPv2,NSC30930
+CTRPv2,NSC48300
+CTRPv2,NSC632839
+CTRPv2,NSC95397
+CTRPv2,NVP-231
+CTRPv2,NVP-ADW742
+CTRPv2,NVP-BEZ235
+CTRPv2,NVP-BSK805
+CTRPv2,NVP-TAE684
+CTRPv2,O-6-benzylguanine
+CTRPv2,OSI-027
+CTRPv2,OSI-930
+CTRPv2,PAC-1
+CTRPv2,PD 153035
+CTRPv2,PD318088
+CTRPv2,PDMP
+CTRPv2,PF-184
+CTRPv2,PF-3758309
+CTRPv2,PF-4800567 hydrochloride
+CTRPv2,PF-543
+CTRPv2,PF-573228
+CTRPv2,PF-750
+CTRPv2,PHA-793887
+CTRPv2,PI-103
+CTRPv2,PIK-93
+CTRPv2,PL-DI
+CTRPv2,PLX-4032
+CTRPv2,PLX-4720
+CTRPv2,PRIMA-1
+CTRPv2,PRIMA-1-Met
+CTRPv2,PRL-3 inhibitor I
+CTRPv2,PX-12
+CTRPv2,PYR-41
+CTRPv2,Platin
+CTRPv2,QS-11
+CTRPv2,QW-BI-011
+CTRPv2,R428
+CTRPv2,RAF265
+CTRPv2,RG-108
+CTRPv2,RITA
+CTRPv2,RO4929097
+CTRPv2,Repligen 136
+CTRPv2,SB-225002
+CTRPv2,SB-431542
+CTRPv2,SB-525334
+CTRPv2,SB-743921
+CTRPv2,SCH-529074
+CTRPv2,SCH-79797
+CTRPv2,SGX-523
+CTRPv2,SID 26681509
+CTRPv2,SJ-172550
+CTRPv2,SKI-II
+CTRPv2,SMER-3
+CTRPv2,SN-38
+CTRPv2,SNS-032
+CTRPv2,SNX-2112
+CTRPv2,SNX-2112:bortezomib (250:1 mol/mol)
+CTRPv2,SR-II-138A
+CTRPv2,SR1001
+CTRPv2,SR8278
+CTRPv2,SRT-1720
+CTRPv2,STF-31
+CTRPv2,SU11274
+CTRPv2,SZ4TA2
+CTRPv2,StemRegenin 1
+CTRPv2,TG-100-115
+CTRPv2,TG-101348
+CTRPv2,TGX-221
+CTRPv2,TPCA-1
+CTRPv2,TW-37
+CTRPv2,UNC0321
+CTRPv2,UNC0638
+CTRPv2,UNC0638:navitoclax (1:1 mol/mol)
+CTRPv2,VAF-347
+CTRPv2,VER-155008
+CTRPv2,VU0155056
+CTRPv2,VX-680
+CTRPv2,WAY-362450
+CTRPv2,WP1130
+CTRPv2,WZ4002
+CTRPv2,WZ8040
+CTRPv2,XL765
+CTRPv2,YK 4-279
+CTRPv2,YL54
+CTRPv2,YM-155
+CTRPv2,ZSTK474
+CTRPv2,abiraterone
+CTRPv2,afatinib
+CTRPv2,alisertib
+CTRPv2,alisertib:navitoclax (2:1 mol/mol)
+CTRPv2,alvocidib
+CTRPv2,apicidin
+CTRPv2,austocystin D
+CTRPv2,avicin D
+CTRPv2,avrainvillamide
+CTRPv2,axitinib
+CTRPv2,azacitidine
+CTRPv2,bafilomycin A1
+CTRPv2,barasertib
+CTRPv2,bardoxolone methyl
+CTRPv2,belinostat
+CTRPv2,bendamustine
+CTRPv2,betulinic acid
+CTRPv2,bexarotene
+CTRPv2,birinapant
+CTRPv2,blebbistatin
+CTRPv2,bleomycin A2
+CTRPv2,bortezomib
+CTRPv2,bosutinib
+CTRPv2,brefeldin A
+CTRPv2,brivanib
+CTRPv2,cabozantinib
+CTRPv2,canertinib
+CTRPv2,carboplatin
+CTRPv2,carboplatin:UNC0638 (2:1 mol/mol)
+CTRPv2,carboplatin:etoposide (40:17 mol/mol)
+CTRPv2,cediranib
+CTRPv2,ceranib-2
+CTRPv2,cerulenin
+CTRPv2,chlorambucil
+CTRPv2,ciclopirox
+CTRPv2,ciclosporin
+CTRPv2,cimetidine
+CTRPv2,clofarabine
+CTRPv2,compound 1B
+CTRPv2,crizotinib
+CTRPv2,crizotinib:PLX-4032 (2:1 mol/mol)
+CTRPv2,cucurbitacin I
+CTRPv2,curcumin
+CTRPv2,cyanoquinoline 11
+CTRPv2,cyclophosphamide
+CTRPv2,cytarabine hydrochloride
+CTRPv2,cytochalasin B
+CTRPv2,dabrafenib
+CTRPv2,dacarbazine
+CTRPv2,daporinad
+CTRPv2,darinaparsin
+CTRPv2,dasatinib
+CTRPv2,decitabine
+CTRPv2,decitabine:carboplatin (1:1 mol/mol)
+CTRPv2,decitabine:navitoclax (2:1 mol/mol)
+CTRPv2,dexamethasone
+CTRPv2,dinaciclib
+CTRPv2,docetaxel
+CTRPv2,docetaxel:tanespimycin (2:1 mol/mol)
+CTRPv2,doxorubicin
+CTRPv2,doxorubicin:navitoclax (2:1 mol/mol)
+CTRPv2,elocalcitol
+CTRPv2,entinostat
+CTRPv2,epigallocatechin-3-monogallate
+CTRPv2,erastin
+CTRPv2,erismodegib
+CTRPv2,erlotinib
+CTRPv2,erlotinib:PLX-4032 (2:1 mol/mol)
+CTRPv2,etomoxir
+CTRPv2,etoposide
+CTRPv2,fingolimod
+CTRPv2,fluorouracil
+CTRPv2,fluvastatin
+CTRPv2,foretinib
+CTRPv2,fulvestrant
+CTRPv2,fumonisin B1
+CTRPv2,gefitinib
+CTRPv2,gemcitabine
+CTRPv2,gossypol
+CTRPv2,hyperforin
+CTRPv2,ibrutinib
+CTRPv2,ifosfamide
+CTRPv2,imatinib
+CTRPv2,importazole
+CTRPv2,indisulam
+CTRPv2,isoevodiamine
+CTRPv2,isoliquiritigenin
+CTRPv2,isonicotinohydroxamic acid
+CTRPv2,istradefylline
+CTRPv2,itraconazole
+CTRPv2,lapatinib
+CTRPv2,lenvatinib
+CTRPv2,leptomycin B
+CTRPv2,linifanib
+CTRPv2,linsitinib
+CTRPv2,lomeguatrib
+CTRPv2,lovastatin
+CTRPv2,manumycin A
+CTRPv2,marinopyrrole A
+CTRPv2,masitinib
+CTRPv2,methotrexate
+CTRPv2,methylstat
+CTRPv2,mitomycin
+CTRPv2,momelotinib
+CTRPv2,myricetin
+CTRPv2,myriocin
+CTRPv2,nakiterpiosin
+CTRPv2,narciclasine
+CTRPv2,navitoclax
+CTRPv2,navitoclax:MST-312 (1:1 mol/mol)
+CTRPv2,navitoclax:PLX-4032 (1:1 mol/mol)
+CTRPv2,navitoclax:birinapant (1:1 mol/mol)
+CTRPv2,navitoclax:gemcitabine (1:1 mol/mol)
+CTRPv2,navitoclax:piperlongumine (1:1 mol/mol)
+CTRPv2,navitoclax:pluripotin (1:1 mol/mol)
+CTRPv2,navitoclax:sorafenib (1:1 mol/mol)
+CTRPv2,necrostatin-1
+CTRPv2,necrostatin-7
+CTRPv2,necrosulfonamide
+CTRPv2,nelarabine
+CTRPv2,neopeltolide
+CTRPv2,neratinib
+CTRPv2,neuronal differentiation inducer III
+CTRPv2,niclosamide
+CTRPv2,nilotinib
+CTRPv2,nintedanib
+CTRPv2,nutlin-3
+CTRPv2,obatoclax
+CTRPv2,olaparib
+CTRPv2,oligomycin A
+CTRPv2,omacetaxine mepesuccinate
+CTRPv2,ouabain
+CTRPv2,oxaliplatin
+CTRPv2,paclitaxel
+CTRPv2,palmostatin B
+CTRPv2,pandacostat
+CTRPv2,parbendazole
+CTRPv2,parthenolide
+CTRPv2,pazopanib
+CTRPv2,pevonedistat
+CTRPv2,phloretin
+CTRPv2,pifithrin-alpha
+CTRPv2,pifithrin-mu
+CTRPv2,piperlongumine
+CTRPv2,piperlongumine:MST-312 (1:1 mol/mol)
+CTRPv2,pitstop2
+CTRPv2,pluripotin
+CTRPv2,procarbazine
+CTRPv2,prochlorperazine
+CTRPv2,purmorphamine
+CTRPv2,pyrazolanthrone
+CTRPv2,quizartinib
+CTRPv2,regorafenib
+CTRPv2,rigosertib
+CTRPv2,ruxolitinib
+CTRPv2,salermide
+CTRPv2,salermide:PLX-4032 (12:1 mol/mol)
+CTRPv2,saracatinib
+CTRPv2,selumetinib
+CTRPv2,selumetinib:BRD-A02303741 (4:1 mol/mol)
+CTRPv2,selumetinib:GDC-0941 (4:1 mol/mol)
+CTRPv2,selumetinib:JQ-1 (4:1 mol/mol)
+CTRPv2,selumetinib:MK-2206 (8:1 mol/mol)
+CTRPv2,selumetinib:PLX-4032 (8:1 mol/mol)
+CTRPv2,selumetinib:UNC0638 (4:1 mol/mol)
+CTRPv2,selumetinib:decitabine (4:1 mol/mol)
+CTRPv2,selumetinib:navitoclax (8:1 mol/mol)
+CTRPv2,selumetinib:piperlongumine (8:1 mol/mol)
+CTRPv2,selumetinib:tretinoin (2:1 mol/mol)
+CTRPv2,selumetinib:vorinostat (8:1 mol/mol)
+CTRPv2,semagacestat
+CTRPv2,serdemetan
+CTRPv2,serdemetan:SCH-529074 (1:1 mol/mol)
+CTRPv2,sildenafil
+CTRPv2,silmitasertib
+CTRPv2,simvastatin
+CTRPv2,sirolimus
+CTRPv2,sirolimus:bortezomib (250:1 mol/mol)
+CTRPv2,sitagliptin
+CTRPv2,skepinone-L
+CTRPv2,sorafenib
+CTRPv2,sotrastaurin
+CTRPv2,spautin-1
+CTRPv2,staurosporine
+CTRPv2,sunitinib
+CTRPv2,tacedinaline
+CTRPv2,tacrolimus
+CTRPv2,tamatinib
+CTRPv2,tamoxifen
+CTRPv2,tandutinib
+CTRPv2,tanespimycin
+CTRPv2,tanespimycin:bortezomib (250:1 mol/mol)
+CTRPv2,tanespimycin:gemcitabine (1:1 mol/mol)
+CTRPv2,temozolomide
+CTRPv2,temsirolimus
+CTRPv2,teniposide
+CTRPv2,thalidomide
+CTRPv2,tigecycline
+CTRPv2,tipifarnib-P1
+CTRPv2,tipifarnib-P2
+CTRPv2,tivantinib
+CTRPv2,tivozanib
+CTRPv2,topotecan
+CTRPv2,tosedostat
+CTRPv2,trametinib
+CTRPv2,tretinoin
+CTRPv2,tretinoin:carboplatin (2:1 mol/mol)
+CTRPv2,tretinoin:navitoclax (4:1 mol/mol)
+CTRPv2,triazolothiadiazine
+CTRPv2,trifluoperazine
+CTRPv2,triptolide
+CTRPv2,tubastatin A
+CTRPv2,valdecoxib
+CTRPv2,vandetanib
+CTRPv2,veliparib
+CTRPv2,vincristine
+CTRPv2,vorapaxar
+CTRPv2,vorinostat
+CTRPv2,vorinostat:carboplatin (1:1 mol/mol)
+CTRPv2,vorinostat:navitoclax (4:1 mol/mol)
+CTRPv2,zebularine
+CCLE 2015,17-AAG
+CCLE 2015,AEW541
+CCLE 2015,AZD0530
+CCLE 2015,AZD6244
+CCLE 2015,Erlotinib
+CCLE 2015,Irinotecan
+CCLE 2015,L-685458
+CCLE 2015,LBW242
+CCLE 2015,Lapatinib
+CCLE 2015,Nilotinib
+CCLE 2015,Nutlin-3
+CCLE 2015,PD-0325901
+CCLE 2015,PD-0332991
+CCLE 2015,PF2341066
+CCLE 2015,PHA-665752
+CCLE 2015,PLX4720
+CCLE 2015,Paclitaxel
+CCLE 2015,Panobinostat
+CCLE 2015,RAF265
+CCLE 2015,Sorafenib
+CCLE 2015,TAE684
+CCLE 2015,TKI258
+CCLE 2015,Topotecan
+CCLE 2015,ZD-6474
+gCSI,5-Fluorouracil
+gCSI,AZ-628
+gCSI,AZD7762
+gCSI,AZD8055
+gCSI,Azacitidine
+gCSI,Bortezomib
+gCSI,Bosutinib
+gCSI,Chir-99021
+gCSI,Cisplatin
+gCSI,Crizotinib
+gCSI,Dabrafenib
+gCSI,Dasatinib
+gCSI,Docetaxel
+gCSI,Erastin
+gCSI,Erlotinib
+gCSI,Etoposide
+gCSI,G02663201
+gCSI,GSK2636771
+gCSI,Gefitinib
+gCSI,Gemcitabine
+gCSI,Ibrutinib
+gCSI,Idelalisib
+gCSI,JQ1 compound
+gCSI,Lapatinib
+gCSI,Lenalidomide
+gCSI,MI-2
+gCSI,MK-2206
+gCSI,MLN2480
+gCSI,Methotrexate
+gCSI,NU-7441
+gCSI,Narciclasine
+gCSI,Nilotinib
+gCSI,Oligomycin A
+gCSI,PF-4708671
+gCSI,PLX4720
+gCSI,Paclitaxel
+gCSI,Palbociclib
+gCSI,Pictilisib
+gCSI,TGX221
+gCSI,Tanespimycin
+gCSI,Tivantinib
+gCSI,Vincaleukoblastine
+gCSI,Vincristine
+gCSI,Vorinostat

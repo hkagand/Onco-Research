@@ -1,0 +1,57 @@
+{
+  "contrast": "B versus C",
+  "alpha_two_sided": 0.05,
+  "evaluable_fraction": 0.9,
+  "pcr_rates": {
+    "B": 0.5655737704918032,
+    "C": 0.3252032520325203
+  },
+  "current_n": 245,
+  "current_standard_error": 0.06162831894527717,
+  "detectable_slope": {
+    "0.8": 0.1726567759213524,
+    "0.9": 0.19976911947280315
+  },
+  "scenarios": [
+    {
+      "risk_difference_slope": 0.05,
+      "current_power": 0.12814226855402888,
+      "evaluable_n_80": 2922,
+      "recruit_n_80": 3248,
+      "evaluable_n_90": 3910,
+      "recruit_n_90": 4346
+    },
+    {
+      "risk_difference_slope": 0.075,
+      "current_power": 0.22948776526898496,
+      "evaluable_n_80": 1300,
+      "recruit_n_80": 1446,
+      "evaluable_n_90": 1738,
+      "recruit_n_90": 1932
+    },
+    {
+      "risk_difference_slope": 0.1,
+      "current_power": 0.3681029206107498,
+      "evaluable_n_80": 732,
+      "recruit_n_80": 814,
+      "evaluable_n_90": 978,
+      "recruit_n_90": 1088
+    },
+    {
+      "risk_difference_slope": 0.15,
+      "current_power": 0.6822491982223674,
+      "evaluable_n_80": 326,
+      "recruit_n_80": 364,
+      "evaluable_n_90": 436,
+      "recruit_n_90": 486
+    },
+    {
+      "risk_difference_slope": 0.2,
+      "current_power": 0.9006558972880536,
+      "evaluable_n_80": 184,
+      "recruit_n_80": 206,
+      "evaluable_n_90": 246,
+      "recruit_n_90": 274
+    }
+  ]
+}

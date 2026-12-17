@@ -1,0 +1,47 @@
+\section{Uygulama mimarisi}
+
+\subsection{Görüntü ve geometri}
+Onco Research araştırma ekranı tarayıcıda çalışır. NIfTI-1 görüntüsü ve ikili maske yerel olarak okunur. Maske ve görüntünün fiziksel grid uyumu kontrol edilir. Arayüz kesit, örtüşme ve döndürülebilir yüzey görünümünü sunar. Boyut, hacim ve yüzey hesapları maskenin örnekleme aralıklarından ve uygun olduğunda fiziksel dönüşümünden yararlanır. Kullanılan maske dışarıdan sağlanır. Bu sürümde otomatik tümör segmentasyonu için eğitilmiş bir görüntü modeli sunulmaz. Görüntü modülü klinik doğrulama, kayıt sistemi entegrasyonu veya hastaya özgü güvenlik testi içermemektedir.
+
+\subsection{Taşınım modeli}
+Prototip, maske içinde difüzyon ve birinci dereceden kayıp terimini simüle eder.
+\[
+ \frac{\partial C}{\partial t}=D\nabla^2 C-kC,
+ \qquad J=P(C_{\text{dış}}-C_{\text{yüzey}}).
+\]
+Burada \(D\) difüzyon, \(k\) kayıp, \(P\) sınır geçirgenliği ve \(J\) içe yönlü akıdır. Voksel merkezine aktarım için sınır geçirgenliği ve yarım voksel difüzyon direnci birlikte kullanılır. Bir sınır yüzü için katsayı \([h(1/P+h/(2D))]^{-1}\) biçimindedir. Zaman AUC'si trapezle toplanır. Kütle dengesi, son miktar ile birikimli giriş ve kayıp arasındaki kalanı denetler. Ekranda ortalama maruziyet, dış yüzeyden en az iki komşuluk uzaktaki iç bölge ortalaması ve voksel AUC dağılımının onuncu yüzdeliği gösterilir. Bu yüzdelik, ölçüm belirsizliği veya klinik yanıt olasılığı değildir.
+
+Moleküler bölüm paklitaksel dahil taksan yapılarını kaynak kayıtlarıyla gösterir. Yapı, geçirgenlik veya etkiyi tek başına belirlemez. Prototipteki taşınım senaryoları verilen parametrik koşulları değerlendirir. Redükte doz--yanıt AUC'sinin birimi, log-doz penceresi boyunca göreli canlılıktır. 3B zaman AUC'si ise normalize konsantrasyon çarpı saattir. Bu iki AUC'nin birlikte yorumlanması için konsantrasyon ölçeklemesi, süre ve doz programı, doku ve hücre içi maruziyet, bağlanma ve etki ilişkisi üzerinden doğrulanmış PK/PD modeli gerekir.
+
+\subsection{Yeniden üretim akışı}
+\begin{longtable}{@{}p{.40\textwidth}p{.55\textwidth}@{}}
+\toprule
+Kod veya klasör & İşlev ve araştırma kararı \\
+\midrule
+\endhead
+\texttt{prepare\_paclitaxel.py} & Belirli GDSC2 sürümünden paklitaksel ve ortak başlangıç doz aralığını çıkarır. Belirsiz kimlikleri süzer. \\
+\texttt{prepare\_expression.py} & Gerekli hücre hatlarının RNA-seq satırlarını kimlikle seçer ve CSV genişliğini kontrol eder. \\
+\texttt{train.R}, \texttt{model\_functions.R} & Başlangıç bölmesi, doku referansları, ridge ve MLP eğitimi. \\
+\texttt{validate\_auc.R} & Tekrarlı donör gruplu dış katlar, iç ceza seçimi ve dokuya göre performans. \\
+\texttt{freeze\_ridge.R} & GDSC2 modelini 472 hatla sabitler ve gen sırası, ölçek, doku ortalaması ve katsayıları kaydeder. \\
+\texttt{prepare\_ctrp.py}, \texttt{evaluate\_ctrp.R} & CTRPv2 deney eşleştirmesi, ayrı dış test kapsamı ve donör bazlı karşılaştırma. \\
+\texttt{common\_auc.py}, \texttt{evaluate\_common\_auc.R} & Ham eğrilerden log-doz kısmi AUC, ortak pencerede sayısal dış değerlendirme. \\
+\texttt{prepare\_calibration.py}, \texttt{calibrate\_auc.R} & Kalibrasyon ve değerlendirme donörlerini ayırır, iki doğrusal düzeltme üretir. \\
+\texttt{audit\_ccle.py}, \texttt{lock\_calibrated\_model.R} & Üçüncü tarama kapsam denetimi ve nihai sabit araştırma modeli. \\
+\texttt{predict\_auc.R}, \texttt{verify\_release.py} & DepMap uyumlu hücre hattı tahmini ve paket bütünlüğü denetimleri. \\
+\bottomrule
+\end{longtable}
+
+Paket R 4.5.2 ve Python 3.13.5 ile yürütüldü. Temel eğitim ve değerlendirme R'nin temel işlevleriyle, veri dönüşümleri Python standart kütüphanesiyle çalışır. Modelin ham ve kalibre ölçekleri ayrı kolonlara yazılır. Eksik, tekrarlı veya sayısal olmayan özellik panellerine tahmin verilmez. Klinik veri veya tanımlayıcı hasta bilgisi kullanılmaz. Büyük kaynak dosyalar kod deposundan ayrı tutulur ve sürümler ile hash kayıtları kaynak izlenebilirliğini destekler.
+
+\section{Klinik geçiş için doğrulama tasarımı}
+\subsection{Önce klinik soru ve kohort}
+Klinik çalışma için önce tek hastalık bağlamı, tedavi hattı, tam rejim, örnekleme zamanı ve sonlanım belirlenmelidir. Örnek tasarım, tedavi öncesi RNA-seq ve paklitaksel içeren tek tanımlı rejim almış hastalarda önceden kararlaştırılmış bir yanıt ölçütünü değerlendirmektir. Birden fazla ilaç içeren rejimin yanıtı rejime aittir. Paklitaksele özgü yararı izole etmek için uygun karşılaştırmalı veri gerekir.
+
+Kohortta en az tedavi öncesi örnek tarihi, doku ve tümör saflığı bilgisi, RNA-seq platformu ve işleme sürümü, tedavi öncesi klinik değişkenler, tedavi rejimi ve başlangıç tarihi ile sonlanım ve takip kaydı bulunmalıdır. Hedef popülasyon ve veri kullanma yetkisi kurum ve proje sahipleriyle belirlenir. Eksik veriler, çalışma dışı bırakma ve modelin belirsiz olduğu durumlar önceden tanımlanır.
+
+\subsection{Analiz ve prospektif değerlendirme}
+Hücre hattı katsayılarının hasta tümöründe doğrudan aynı performansı vereceği varsayılmamalıdır. Klinik geliştirme, tümör ve hücre hattı arasındaki ekspresyon farkını incelemeli, klinik hedef için model ve basit klinik referansları karşılaştırmalı, hasta düzeyinde ve mümkünse merkez/zaman düzeyinde bağımsız bölme yapmalıdır. Ayrı kohortta ayırt etme, kalibrasyon eğrisi, etkin örnek büyüklüğü, güven aralıkları ve alt grup performansı raporlanır \cite{tripod,externalclin}. Bir rejime verilen yanıt tahmininden tedavi seçim faydasına geçmek için karşılaştırmalı kohort veya ileriye dönük tasarım ve klinik iş akışına etkisinin ölçülmesi gerekir. Bu adımlar mevcut hücre hattı paketine ait tamamlanmış bulgular değildir.
+
+\section{Araştırma sürümünün kararı}
+Bu sürüm, paklitaksel duyarlılığına ilişkin hücre hattı ölçeğinde çalıştırılabilir ve denetlenebilir bir araştırma hattı kurar. En güçlü bulgu, ridge ile öğrenilen RNA-seq sinyalinin bağımsız CTRPv2 taramasında doku kökeni referansından daha iyi sıralama yapmasıdır. Sayısal AUC, ortak doz aralığına dönüldüğünde bile tarama ölçeğinden etkilenmiştir. CTRPv2'ye göre kalibrasyon, ayrı hatlarda hatayı düşürmüştür. Geliştirme kararı, bu tahmini CTRPv2 ölçeğinde bir araştırma çıktısı olarak sunmak ve ayrı tarama ile klinik doğrulamayı yeni veri gerektiren çalışmalar olarak izlemektir.

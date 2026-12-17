@@ -1,0 +1,83 @@
+\section{Yöntem ve değerlendirme tasarımı}
+
+\subsection{Karar soruları}
+Temel soru şudur: Belirli bir ilaç olan paklitaksel için, tedavi öncesi RNA-seq ekspresyonu yeni hücre hatlarının deneysel yanıtını tahmin etmeye katkı sağlar mı? Bu soru dört ayrı değerlendirme gerektirir.
+\begin{enumerate}
+\item \textbf{İç genelleme:} Eğitim taramasında yeni donörde hata ne kadar ve doku kökenine göre ek bilgi var mı?
+\item \textbf{Bağımsız taramada sıralama:} Ayrı bir laboratuvar taramasında duyarlı ve dirençli hatların göreli sırası korunuyor mu?
+\item \textbf{Bağımsız taramada sayısal uyum:} Doz penceresi ve entegrasyon tanımı sabitlendiğinde ölçülen ve tahmin edilen AUC değerleri ne kadar yakın?
+\item \textbf{Kalibrasyon aktarımı:} CTRPv2 için öğrenilen düzeltme, daha önce kullanılmamış üçüncü bir ölçüm protokolünde de işe yarıyor mu?
+\end{enumerate}
+
+İlaç duyarlılığında doku dağılımının önemini GDSC literatürü vurgular \cite{iorio}. Hücre hattı taramaları arasında genelleme, giriş ve yanıt dağılımlarındaki kaymalara karşı doğrudan sınanmalıdır \cite{sharifi}. Bu nedenle bir modelin karmaşıklığı yerine doku referansına ek katkısı ve bağımsız taramadaki başarısı değerlendirilir.
+
+\subsection{Paklitaksel seçimi}
+Paklitaksel, Onco Research'ün önceki molekül ve taşınım ekranında yer alıyordu. GDSC2 dosyasında \texttt{DRUG\_ID=1080} ve CTRPv2'de \texttt{master\_cpd\_id=26956} olarak denetlendi. Sabit tek bileşik, farklı moleküllerin doz ölçeklerini veya farmakolojik etkilerini aynı hedefte karıştırmadan ilk veri hattını test etmeye olanak verdi. Model, bileşikler arası tedavi sıralaması üretmez.
+
+\section{Veri kaynakları ve birleştirme}
+
+\begin{tabularx}{\textwidth}{@{}p{.21\textwidth}YY@{}}
+\toprule
+Kaynak & Kullanılan bileşen & Çalışmadaki rolü \\
+\midrule
+GDSC2 27 Ekim 2023 & Uydurulmuş doz--yanıt XLSX ve ham kuyu kayıtları & Eğitim yanıtı, deney aralığı ve ortak AUC hesabı \\
+DepMap Public 24Q2 & Protein kodlayan RNA-seq ve \texttt{Model.csv} & Girdi, sabit kimlik, donör ve doku bilgisi \\
+CTRPv2 & Eğri, bileşik, deney, hücre hattı ve doz kayıtları & Dış sıralama testi, ortak doz ve kalibrasyon \\
+CCLE 2015 & Paklitaksel dozları ve aktivite kayıtları & Üçüncü tarama için kapsam denetimi \\
+gCSI 2019 & Genentech PharmacoSet & Üçüncü tarama adayı \\
+\bottomrule
+\end{tabularx}
+
+Kaynak sürümleri ve yayın bağlamı GDSC2, DepMap, CTRPv2, CCLE ve gCSI kayıtlarına dayanır \cite{gdscsource,depmap,ctrp,ccle,gcsi}. Ekspresyon matrisi gen başına protein kodlayan log-dönüşümlü TPM değerlerini içerir. DepMap sürümündeki giriş ölçeğini korumak için ikinci bir log dönüşümü yapılmadı. Gen sütunları, dosyada verilen ad ve Entrez tanımlayıcısını birlikte taşır. Dosya sırası bir özellik kimliği olarak kullanılmadı.
+
+GDSC2 hücre hattı \texttt{SANGER\_MODEL\_ID} değeri DepMap \texttt{SangerModelID} ile birleştirildi. Tam bir hücre hattı eşleşmesi için \texttt{ModelID} ile RNA-seq satırının da bulunması gerekti. Birden fazla DepMap kimliğine işaret eden ilişkilere otomatik atama yapılmadı. CTRPv2'de deney kimliği önce bileşik ve hücre hattı tablolarına bağlandı, sonra CCLE adı ve doku kökeni kullanıldı. Bunlar yeterli olmadığında yalnız benzersiz normalize hücre hattı adı kabul edildi. Tam ad ve doku eşleşmeleriyle ayrıca duyarlılık analizi yapıldı. Aynı hücre hattında birden fazla CTRPv2 eğrisi varsa medyan kullanıldı.
+
+\subsection{Kapsama kaybı}
+Paklitaksel için 958 benzersiz GDSC2 hattı belirlendi. En yaygın deney aralığı olan 0,00001--0,01~\uM{} 632 hattı içeriyordu. Kimlik eşleşmesi 630 hatta benzersizdi. Bunların 158'inde kullanılan RNA-seq matrisi bulunmadı ve 472 hat nihai eğitim kohortuna girdi. Bu azalma, tümör kökenleri arasında orantılı değildi. Örneğin küçük hücreli dışı akciğer kanserinde 57/65, Ewing sarkomunda 4/19 hat eşleşti. Bu farklar, genel performans ölçütlerinin az temsil edilen gruplara doğrudan taşınmasını sınırlar. Kohort üyeliği ve kayıp nedeni eşleşme denetimi dosyasında korunur.
+
+\section{Hedef değişken, modelleme ve sızıntı denetimi}
+
+\subsection{Hedef seçimi}
+IC50, ilgili deneyde yarı maksimum inhibisyona karşılık gelen konsantrasyonun tahminidir. GDSC2 tablosundaki \texttt{LN\_IC50} bunun doğal logaritmasıdır. 958 paklitaksel kaydının 588'inde eğri tahmini, test edilen en yüksek konsantrasyonun üzerindeydi. Bu nedenle ana eğitim hedefi, daha fazla ölçüm bilgisini kullanan deneysel AUC olarak seçildi. \texttt{LN\_IC50} ikincil karşılaştırma olarak muhafaza edildi. AUC, konsantrasyon aralığı ve entegrasyon yöntemine bağlı olduğu için taramalar arası karşılaştırmada ayrıca ortak aralık tanımlandı.
+
+\subsection{Karşılaştırılan modeller}
+\begin{description}
+\item[Genel ortalama] Eğitim grubunun ortalama AUC değeri. Ölçüm ve test seti bilgisi kullanmadan sabit bir referans oluşturur.
+\item[Doku kökeni] Eğitim grubunun doku koşullu ortalama AUC değeri. Eğitimde bulunmayan doku için genel ortalama kullanılır.
+\item[Ridge] Eğitimde en değişken en çok 256 gen standartlaştırılır. Ridge, yüksek boyutlu ve ilişkili gen değişkenlerinde katsayıları düzenler.
+\item[Sinir ağı] 24 ve 8 birim içeren iki tanh gizli katmanla doğrusal olmayan bir karşılaştırma kurulur. Ağırlıklar geri yayılım ve L-BFGS-B ile öğrenilir. Ağırlık cezası, az örnekli veriyle aşırı uyumu sınırlamak için kullanılır.
+\item[Doku ve RNA-seq] Doku ortalamasından kalan artık, ridge veya sinir ağıyla tahmin edilir. Son tahmin doku ortalamasını ve tahmin edilen artığı toplar.
+\end{description}
+
+Ridge amaç fonksiyonu, standartlaştırılmış \(p\) gen için aşağıdaki biçimdedir. Sabit terim cezalandırılmaz.
+\begin{equation}
+ \widehat{\beta}=\arg\min_{\beta_0,\beta}
+ \left[\frac{1}{n}\sum_{i=1}^{n}(y_i-\beta_0-x_i^\top\beta)^2+
+ \lambda\sum_{j=1}^{p}\beta_j^2\right].
+\end{equation}
+Gen varyansı, merkez ve ölçek yalnız ilgili eğitim bölümüyle hesaplanır. Ceza katsayısı doğrulama MAE'siyle seçilir. Bu adımların dış test etiketleriyle yeniden yapılması, test setine sızıntıya yol açardı.
+
+\subsection{Bölmeler ve belirsizlik}
+İlk eğitim 284 eğitim, 94 doğrulama ve 94 test hattı içerdi. Tekrarlı değerlendirmede önceden kodlanan 1729, 2819 ve 4133 tohumlarıyla üç tekrar ve beş dış kat kullanıldı. Donör kimliği ortak hatlar aynı katta kalır. Kimlik eksikse hücre hattı kimliği kullanılır. Her dış eğitim katında ayrı bir iç doğrulama bölümü ceza seçimini yapar ve model daha sonra dış eğitim katının tamamıyla yeniden eğitilir. Tekrarlarda aynı veri kullanıldığından, üç tekrarın min--maks aralığı güven aralığı olarak değerlendirilmez.
+
+MAE mutlak hatayı, RMSE büyük hatalara daha fazla duyarlı olan karesel kaybı ve Spearman sıralama uyumunu verir. Ortalama sapma \(\operatorname{mean}(\hat y-y)\) olarak tanımlanır. Pozitif değer tahminlerin ölçümden yüksek olduğunu gösterir. Eşleştirilmiş bootstrap, aynı test donörleri üzerinde iki modelin farkını hesaplar. Bu aralık sabit eğitilmiş modeller koşulunda test donörlerinin örnekleme değişkenliğini yansıtır. Model eğitiminin veya kalibrasyon parametrelerinin tekrar örnekleme belirsizliği bu hesaba dahil değildir.
+
+\subsection{Dış sıralama testi}
+Tekrarlı doğrulama seçimlerinden en sık kullanılan cezalar sabitlendi. Eşitlikte daha büyük ceza tercih edildi. Her iki ridge sürümü için seçilen değer 1'di. Model, GDSC2'deki 472 hatla yeniden uyduruldu. CTRPv2 etiketleri bu işlemde kullanılmadı. Eğitimdeki aynı hat veya bilinen aynı donör ana dış testten çıkarıldı. Bilinmeyen donör ve eğitim örtüşmesi ayrı kapsam olarak raporlanır. Taramalar farklı doz pencereleri kullandığından ilk dış testin ana ölçütü Spearman korelasyonudur.
+
+\subsection{Ortak doz aralığındaki kısmi AUC}
+Önceki 0,00001--0,01~\uM{} eğitim aralığının tamamı CTRPv2 dış test hatlarında gözlenmedi. Ham kayıtlar değerlendirildiğinde 0,002--0,010~\uM{} aralığı her iki tarafta da kullanılabilir bulundu. Bir eğrinin iki sınırı çevreleyen ölçümleri ve aralıkta en az iki ölçülmüş dozu olması gerekti. GDSC2 ham kuyu yoğunlukları aynı plakanın boş ve DMSO referanslarıyla normalize edildi \cite{gdscraw}.
+\begin{equation}
+ v_{\mathrm{GDSC2}}(c)=\frac{I_{\text{ilaç}}(c)-\overline I_{\mathrm{blank}}}
+ {\overline I_{\mathrm{DMSO}}-\overline I_{\mathrm{blank}}}.
+\end{equation}
+CTRPv2'de DMSO'ya göre normalize edilmiş log2 ölçümler doğrusal ölçeğe geri dönüştürüldü. Konsantrasyon logaritması üzerinde doğrusal interpolasyon ve trapez integrasyonu kullanıldı.
+\begin{equation}
+ \operatorname{pAUC}_{[a,b]}=
+ \frac{1}{\log(b/a)}\int_{\log a}^{\log b}v(e^z)\,dz,
+ \qquad a=0{,}002,\quad b=0{,}010.
+\end{equation}
+Aralık dışında ekstrapolasyon veya 0--1'e kırpma yapılmadı. Birden fazla plaka veya deney eğrisi hat başına medyanla özetlendi. Eşit aralık ve eşit integrasyon, laboratuvarlar arasındaki kültür, canlılık ölçümü veya stok farklarını ortadan kaldırmaz.
+
+\subsection{Kalibrasyon}
+Ortak doz analizinin eğitimle örtüşen CTRPv2 hatları arasından 354 hat, hedef taramaya özgü düzeltmeyi öğrenmek için ayrıldı. Ana analizde \(d=\overline{y-\hat y}\) kalibrasyon grubundan elde edildi ve sabit ridge tahminine eklendi. İkincil analiz \(y=\alpha+\gamma\hat y+\epsilon\) biçiminde hem ölçeği hem merkezi düzenledi. CTRPv2 kalibrasyon grubunun medyanı, RNA-seq olmadan hedef taramaya uyarlanan güçlü referans olarak kullanıldı. 391 hattın sonuçları önceki değerlendirmede görülmüştü. Bu grup düzeltme katsayılarına girmedi, ancak sonuç çalışmanın geriye dönük olduğu dikkate alınarak yorumlandı. Üçüncü taramaya taşınacak model ana analizdeki sabit sapma düzeltmesidir.

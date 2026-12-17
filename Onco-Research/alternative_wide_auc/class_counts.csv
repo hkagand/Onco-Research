@@ -1,0 +1,13 @@
+anchor,alternative,scope,donors,anchor_lower,alternative_lower,ties,both_classes_ge_93
+AZD7762,Gemcitabine,GDSC2_training,109,36,73,0,0
+AZD7762,Gemcitabine,CTRPv2_outside_training,654,220,434,0,1
+AZD7762,Gemcitabine,CTRPv2_outside_all_previous,43,18,25,0,0
+AZD7762,Dasatinib,GDSC2_training,108,84,24,0,0
+AZD7762,Dasatinib,CTRPv2_outside_training,653,198,455,0,1
+AZD7762,Dasatinib,CTRPv2_outside_all_previous,38,19,19,0,0
+AZD7762,Crizotinib,GDSC2_training,124,71,53,0,0
+AZD7762,Crizotinib,CTRPv2_outside_training,630,448,182,0,1
+AZD7762,Crizotinib,CTRPv2_outside_all_previous,38,36,2,0,0
+AZD7762,Tanespimycin,GDSC2_training,232,162,70,0,0
+AZD7762,Tanespimycin,CTRPv2_outside_training,573,389,184,0,1
+AZD7762,Tanespimycin,CTRPv2_outside_all_previous,26,22,4,0,0

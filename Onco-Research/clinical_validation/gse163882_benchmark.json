@@ -1,0 +1,115 @@
+{
+  "accession": "GSE163882",
+  "source_sha256": {
+    "metadata": "2f4ac77047e853b5ee25c3c2c53231cce3f3809612210393b63271999d0e060a",
+    "expression": "b3b6eee8efb07449e4007ba0f476f67b640488d1064b0bff22eea63a5a43fd18"
+  },
+  "n": 222,
+  "pcr": 80,
+  "sklearn": "1.9.1",
+  "validation": "5 outer / 3 inner stratified folds, sample-level",
+  "scores": {
+    "prevalence": {
+      "auroc": 0.4957746478873239,
+      "average_precision": 0.3584384384384384,
+      "brier": 0.23050967965466032
+    },
+    "clinical": {
+      "auroc": 0.7182658450704226,
+      "average_precision": 0.5459669819454555,
+      "brier": 0.2049184174527305
+    },
+    "clinical_plus_rnaseq": {
+      "auroc": 0.7073943661971831,
+      "average_precision": 0.539298430671526,
+      "brier": 0.20615681033531696
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_n": 177,
+      "test_n": 45,
+      "clinical": {
+        "C": 0.1,
+        "auroc": 0.8383620689655172,
+        "average_precision": 0.7357235906066923,
+        "brier": 0.1752395189525923
+      },
+      "clinical_plus_rnaseq": {
+        "C": 0.01,
+        "auroc": 0.7349137931034483,
+        "average_precision": 0.6231267474611408,
+        "brier": 0.19164836962989962
+      }
+    },
+    {
+      "fold": 2,
+      "train_n": 177,
+      "test_n": 45,
+      "clinical": {
+        "C": 0.1,
+        "auroc": 0.7887931034482758,
+        "average_precision": 0.6006966520723637,
+        "brier": 0.18879720666285504
+      },
+      "clinical_plus_rnaseq": {
+        "C": 0.01,
+        "auroc": 0.7780172413793103,
+        "average_precision": 0.6848281152738873,
+        "brier": 0.17814755802870622
+      }
+    },
+    {
+      "fold": 3,
+      "train_n": 178,
+      "test_n": 44,
+      "clinical": {
+        "C": 0.01,
+        "auroc": 0.6886160714285714,
+        "average_precision": 0.5011538213646534,
+        "brier": 0.217507191728734
+      },
+      "clinical_plus_rnaseq": {
+        "C": 0.1,
+        "auroc": 0.6875,
+        "average_precision": 0.5266577856523509,
+        "brier": 0.22290461326942584
+      }
+    },
+    {
+      "fold": 4,
+      "train_n": 178,
+      "test_n": 44,
+      "clinical": {
+        "C": 0.1,
+        "auroc": 0.6294642857142858,
+        "average_precision": 0.4902726590687274,
+        "brier": 0.2314401670150434
+      },
+      "clinical_plus_rnaseq": {
+        "C": 0.1,
+        "auroc": 0.6674107142857143,
+        "average_precision": 0.48616068864040474,
+        "brier": 0.23092430143798762
+      }
+    },
+    {
+      "fold": 5,
+      "train_n": 178,
+      "test_n": 44,
+      "clinical": {
+        "C": 0.01,
+        "auroc": 0.765625,
+        "average_precision": 0.6909074915965333,
+        "brier": 0.21264891447920078
+      },
+      "clinical_plus_rnaseq": {
+        "C": 0.01,
+        "auroc": 0.6919642857142858,
+        "average_precision": 0.5917436411699183,
+        "brier": 0.2081255205153845
+      }
+    }
+  ]
+}

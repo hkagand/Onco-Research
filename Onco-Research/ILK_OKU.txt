@@ -1,0 +1,3 @@
+START.html dosyasını aç. “Örnek vakayı dene” ile üç tedavi senaryosunu hemen gör.
+Kendi vakan için türü ve rapor bilgilerini seç, “Seçenekleri getir” düğmesine bas. Hasta diliyle göster düğmesi sade görüşme özetini açar. Desteklenen çalışma eşleşmesi yoksa sistem bunu bildirir.
+MR, maske ve matematiksel hesaplar “Dosyalar ve araştırma araçları” altında yer alır. Serbest soru asistanı kurulumu ASISTAN.md dosyasındadır.

@@ -1,0 +1,30 @@
+{
+  "source": "https://plus.figshare.com/ndownloader/files/46490878",
+  "scale": "log2(TPM+1)",
+  "genes": {
+    "TUBB": {
+      "n": 1517,
+      "quartiles": [
+        9.074,
+        9.755,
+        10.259
+      ]
+    },
+    "TOP1": {
+      "n": 1517,
+      "quartiles": [
+        5.58,
+        5.977,
+        6.397
+      ]
+    },
+    "HDAC1": {
+      "n": 1517,
+      "quartiles": [
+        6.365,
+        6.875,
+        7.319
+      ]
+    }
+  }
+}

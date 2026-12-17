@@ -1,0 +1,11 @@
+services:
+  app:
+    environment:
+      ONCO_OLLAMA_URL: http://ollama:11434
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:

@@ -1,0 +1,9 @@
+design: retrospective bridge calibration; previously reported CTRPv2 evaluation set
+R: 4.5.2
+bootstrap_seed: 2801
+     calibration/bridge_labels.csv       ../common_auc_expression.csv 
+"5602bc1b48a942c9eea3095af1594e8f" "d463aeadd69ce3f9be70259d40469c53" 
+   common_auc_test/predictions.csv  common_auc_curves/gdsc_labels.csv 
+"c6717b5804b2d96be63f609948430f2e" "f2a8a37478ef737a04aec60a7fc9a1a6" 
+external_test/ctrp_predictions.csv                   frozen_ridge.rds 
+"01a19cb6f2f2f689becc2cec320ca3f7" "aa9c4f72a1b3bc0b022de1d4bcb5c641" 

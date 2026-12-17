@@ -1,0 +1,86 @@
+\section{Bulgular}
+
+\subsection{Sentetik pilot ve ilk gerçek veri koşusu}
+İlk paket sentetik bir veriyle veri girişi, bölme, eğitim ve metrik üretimini sınadı. Sentetik sayılar gerçek ilaç duyarlılığı kanıtı olarak kullanılmadı. Gerçek GDSC2/DepMap koşusunda 94 bağımsız test hattında AUC için doku kökeni MAE 0,03884, ridge MAE 0,04002 ve sinir ağı MAE 0,04206 oldu. Ridge 0,346 Spearman elde etti, doku kökeni için sonuç 0,291 ve sinir ağı için 0,289 oldu. İkincil log-IC50 testinde MAE değerleri sırasıyla 1,267, 1,287 ve 1,338 idi. Ridge log-IC50 sıralamasında 0,580 Spearman ile doku kökeni (0,457) ve sinir ağını (0,479) geçti. Bu ilk bölme, model seçim kararı için tek başına kullanılmadı.
+
+\subsection{Tekrarlı iç doğrulama}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & MAE & RMSE & Spearman \\
+\midrule
+Genel ortalama & 0,04412 & 0,05300 & --- \\
+Doku kökeni & 0,04179 & 0,05137 & 0,263 \\
+RNA-seq + ridge & 0,04064 & 0,04976 & 0,326 \\
+RNA-seq + sinir ağı & 0,04192 & 0,05350 & 0,315 \\
+Doku + RNA-seq + ridge & 0,04069 & 0,05037 & 0,321 \\
+Doku + RNA-seq + sinir ağı & 0,04293 & 0,05398 & 0,301 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Her tekrar 472 dış kat tahmini üretti. Doku üzerine RNA-seq ridge eklenmesi üç tekrarın tümünde yararlıydı ve ortalama MAE azalışı yaklaşık yüzde 2,6 idi. Sinir ağı eklenmesinde üç tekrarın tümünde MAE arttı. Ridge ve doku artığı ridge birbirine çok yakın sonuç verdi. Gözlenen farklar, büyük bir mimariyi öne çıkarmak için yeterli kanıt sağlamadı. Daha sonraki dış testlerde yalnız ridge ailesi ve doku referansı taşındı.
+
+\subsection{CTRPv2 dış sıralama testi}
+CTRPv2'de 781 hücre hattı eşleşti, 765'inde RNA-seq bulundu. 367 hat eğitimdeki hat veya donörle örtüştü. 398 hat ve 395 donör ana dış teste girdi. Aşağıda göreli AUC sıralamasına dayanan karşılaştırma verilmiştir.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Model & Spearman & Referansa fark & Yüzde 95 aralık \\
+\midrule
+Doku kökeni & 0,375 & --- & --- \\
+RNA-seq + ridge & 0,499 & +0,124 & 0,049--0,203 \\
+Doku + RNA-seq + ridge & 0,437 & +0,063 & 0,018--0,108 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Yalnız CCLE adı ve doku üzerinden eşleşen 382 hatla sıralama sonucu korundu. Bu duyarlılık analizinde doku kökeni 0,382, ridge 0,514 ve doku artığı ridge 0,453 sonucunu verdi. Bu bulgu deneyler arasında taşınabilen bir sıralama sinyalini destekler. Ortak sayısal AUC uyumu için ayrı test gerekir.
+
+\subsection{Ortak aralıkta sayısal doğruluk}
+538 GDSC2 plakasından 472 eğitim hattı, 402 CTRPv2 eğrisinden 391 dış test hattı çıktı. Aynı log-doz aralığında aşağıdaki sonuçlar ölçüldü.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & MAE & RMSE & Sapma & Spearman \\
+\midrule
+GDSC2 genel ortalaması & 0,288 & 0,363 & +0,246 & --- \\
+Doku kökeni & 0,303 & 0,374 & +0,265 & 0,318 \\
+RNA-seq + ridge & 0,292 & 0,353 & +0,263 & 0,456 \\
+Doku + RNA-seq + ridge & 0,312 & 0,380 & +0,277 & 0,378 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Ridge, doku kökeni MAE'sini 0,0112 azalttı, ancak GDSC2 genel ortalamasının 0,288 MAE değerini geçemedi. Ortalama +0,263 sapma ve yeterli sıralama korelasyonunun birlikte görülmesi, modelin sayısal çıktı ölçeğinin hedef taramaya kaydığını gösterdi.
+
+\subsection{CTRPv2 kalibrasyon sonucu}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & MAE & RMSE & Sapma & Spearman \\
+\midrule
+GDSC2 genel ortalaması & 0,288 & 0,363 & +0,246 & --- \\
+CTRPv2 kalibrasyon medyanı & 0,221 & 0,267 & $-0,019$ & --- \\
+Kalibrasyonsuz ridge & 0,292 & 0,353 & +0,263 & 0,456 \\
+Ridge + ortalama sapma düzeltmesi & 0,196 & 0,238 & $-0,035$ & 0,456 \\
+Ridge + sabit ve eğim & 0,190 & 0,233 & $-0,023$ & 0,456 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Ana düzeltme $-0{,}2978634$ idi. Sabit ve eğim modelinde sabit $-0{,}944613$, eğim 1,745657 idi. Ana modelin sabit medyan referansına göre eşleştirilmiş MAE farkı $-0{,}02466$ ve yüzde 95 aralığı $[-0{,}03266;-0{,}01668]$ idi. Kalibrasyonsuz ridge'e göre fark $-0{,}09593$ ve aralık $[-0{,}12018;-0{,}07239]$ idi. Sabit düzeltmenin Spearman sıralamasını değiştirmemesi beklenir. İkincil modelin eğimi pozitif olduğundan onun sıralaması da değişmedi. Bu sonuç, CTRPv2 içinde ayrı kalibrasyon grubunun işlevini destekler.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/calibration.pdf}
+\caption{Aynı 391 CTRPv2 hücre hattında ham ve sabit sapma düzeltmeli ridge tahminlerinin ölçülen kısmi AUC ile karşılaştırması. Kesikli çizgi tahmin ve ölçümün eşit olduğu referansı gösterir.}
+\end{figure}
+
+\subsection{CCLE üçüncü tarama denetimi}
+503 paklitaksel kaydından 488'i DepMap ile benzersiz eşleşti. Bunların 455'i önceki GDSC2 veya CTRPv2 hat ya da donörleriyle örtüştü. Geriye kalan 33 hattan 27'sinde RNA-seq bulundu. CCLE'deki en düşük doz 0,0025~\uM{} idi; sabit modelin alt sınırı 0,002~\uM{} dozunda ölçüm yoktu. Bu nedenle tam pencereyi kapsayan 0 kayıt ve üçüncü sayısal test için 0 uygun kayıt vardı. Pencereyi daraltmak veya alt ucu ekstrapole etmek, sabit AUC hedefini değiştireceği için bu deneyde yapılmadı.
+
+\section{Sonuçların sınırları}
+\begin{itemize}
+\item RNA-seq modeli yalnız paklitaksel için değerlendirildi. Başka ilaçlara, kombinasyonlara ve bağışıklık sistemiyle etkileşen tedavilere aktarım ölçülmedi.
+\item Kullanılan RNA-seq, bağımsız tarama yapılan hatların DepMap'teki ekspresyonudur. Dış yanıt verisi bağımsızdır. RNA-seq protokolü veya klinik dokuya geçiş bu deneyle doğrulanmadı.
+\item Donör kimliği ve hücre adının doğruluğu eşleşme metadata'sına bağlıdır. Kapsama farklılıkları ve nadir dokular için geniş belirsizlik klinik genellemeyi sınırlar.
+\item Başlangıç AUC'si ve sonradan türetilen kısmi AUC farklı araştırma hedefleridir. Bir aralıktaki MAE diğerine doğrudan bağlanmaz.
+\item Üçüncü bir ölçüm alanına kalibrasyon aktarımı ve klinik tedavi yararı ayrı sorulardır. Hücre hattı verileri doğrudan hasta başına tedavi veya doz kararı üretmez.
+\end{itemize}

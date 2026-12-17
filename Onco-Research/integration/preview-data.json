@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "mode": "synthetic_demo",
+  "case": {"id": "DEMO-001", "source": "Sentetik NIfTI", "mask_compatible": true, "volume_ml": 7.59},
+  "research_evidence": {
+    "source": "GSE123845",
+    "cohort_size": 110,
+    "clinical_auroc": 0.657,
+    "clinical_plus_rnaseq_auroc": 0.731,
+    "delta_auroc_95ci": [-0.027, 0.175]
+  },
+  "treatment_ranking_available": false
+}

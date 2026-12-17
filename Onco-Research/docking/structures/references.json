@@ -1,0 +1,66 @@
+[
+  {
+    "id": "6WVR",
+    "gene": "TUBB",
+    "name": "Paklitaksel · β-tübülin",
+    "context": "Sığır tübülinine ait deneysel referans. TUBB, insan RNA panelindeki ilgili hedef ailesinin bir göstergesidir.",
+    "variant": null,
+    "resolution": null
+  },
+  {
+    "id": "1K4T",
+    "gene": "TOP1",
+    "name": "Topotekan · TOP1–DNA",
+    "context": "İnsan topoizomeraz I, DNA ve topotekan kompleksi.",
+    "variant": null,
+    "resolution": null
+  },
+  {
+    "id": "4LXZ",
+    "gene": "HDAC2",
+    "name": "Vorinostat · HDAC2",
+    "context": "İnsan HDAC2 ve vorinostat kompleksi.",
+    "variant": null,
+    "resolution": null
+  },
+  {
+    "id": "6JX0",
+    "gene": "EGFR",
+    "name": "Osimertinib · EGFR T790M",
+    "context": "EGFR kinaz bölgesi. MET790 varyantı ve CYS797 kovalent bağlanma noktası çözümlenmiş.",
+    "variant": "t790m",
+    "resolution": 2.53
+  },
+  {
+    "id": "6JXT",
+    "gene": "EGFR",
+    "name": "Osimertinib · EGFR referansı",
+    "context": "EGFR kinaz bölgesi. CYS797 kovalent bağlanma noktası çözümlenmiş.",
+    "variant": null,
+    "resolution": 2.307
+  },
+  {
+    "id": "4HJO",
+    "gene": "EGFR",
+    "name": "Erlotinib · EGFR referansı",
+    "context": "İnaktif EGFR kinaz bölgesine ait deneysel kompleks.",
+    "variant": null,
+    "resolution": 2.75
+  },
+  {
+    "id": "3OG7",
+    "gene": "BRAF",
+    "name": "Vemurafenib · BRAF V600E",
+    "context": "Deneysel BRAF V600E kompleksi. Bu zincirde 600. kalıntının atom koordinatları çözümlenmemiş.",
+    "variant": "v600e",
+    "resolution": 2.45
+  },
+  {
+    "id": "4XV2",
+    "gene": "BRAF",
+    "name": "Dabrafenib · BRAF V600E",
+    "context": "Deneysel BRAF V600E kinaz bölgesi. Bu zincirde 600. kalıntının atom koordinatları çözümlenmemiş.",
+    "variant": "v600e",
+    "resolution": 2.5
+  }
+]

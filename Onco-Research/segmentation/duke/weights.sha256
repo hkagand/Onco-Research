@@ -1,0 +1,3 @@
+43709c4a21cbf5fc556fad78d93d82ea8dfe487532ecbd9887afa56e01147338  segmentation/duke/model_breast.pth
+b955ab6dff0bab4b13a77b9f2c073417fdefd971749744d66db8aa5211440957  segmentation/duke/model_tumor_1st.pth
+ee8bf76cb1e7a6ce303717f4d5511ba40ebe7ad99f7e039cd57511fd0e782e2f  segmentation/duke/model_tumor_2nd.pth

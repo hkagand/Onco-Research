@@ -1,0 +1,45 @@
+{
+  "n": 245,
+  "included_genes": 48,
+  "contrast": "B versus C",
+  "baseline_r_loss": 0.23141921161984458,
+  "signature_r_loss": 0.23278901410066408,
+  "delta_r_loss": 0.0013698024808195457,
+  "folds": [
+    {
+      "n": 49,
+      "baseline_r_loss": 0.22359198014814727,
+      "signature_r_loss": 0.2235161611979875,
+      "slope": 0.003258059461240435
+    },
+    {
+      "n": 49,
+      "baseline_r_loss": 0.22543097281770597,
+      "signature_r_loss": 0.22920653787565692,
+      "slope": -0.02245557369749596
+    },
+    {
+      "n": 49,
+      "baseline_r_loss": 0.22776091399662363,
+      "signature_r_loss": 0.2278591800381007,
+      "slope": 0.005913362652356361
+    },
+    {
+      "n": 49,
+      "baseline_r_loss": 0.2372813370983014,
+      "signature_r_loss": 0.23869787605047638,
+      "slope": 0.021758102922842786
+    },
+    {
+      "n": 49,
+      "baseline_r_loss": 0.2430308540384444,
+      "signature_r_loss": 0.24466531534109895,
+      "slope": 0.02070976498515034
+    }
+  ],
+  "source_sha256": {
+    "metadata": "8e80fd0c211f8eedfe6aad4538b11f02b93a17992b64f3a3ab5d0a4f1ba57d24",
+    "expression": "7209cd0e5528e1fdb1fb6ffe69f91d7ff7e666df6a9453664a6a78dc6f8bd9e8",
+    "frozen": "01fb95220c27d3159f7be73dc8681a48ce46b9e94faf6c2927da644495bcd564"
+  }
+}

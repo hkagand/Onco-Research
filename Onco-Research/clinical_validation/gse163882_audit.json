@@ -1,0 +1,27 @@
+{
+  "accession": "GSE163882",
+  "paired_samples": 222,
+  "expression_rows": 60279,
+  "response_counts": {
+    "pCR": 80,
+    "RD": 142
+  },
+  "triple_negative_response_counts": {
+    "pCR": 38,
+    "RD": 52
+  },
+  "structured_sample_characteristics": [
+    "age",
+    "breast cancer stage",
+    "estrogen receptor status",
+    "her2 receptor status",
+    "progesterone receptor status",
+    "response to nac",
+    "tissue",
+    "tumor grage"
+  ],
+  "sha256": {
+    "metadata": "2f4ac77047e853b5ee25c3c2c53231cce3f3809612210393b63271999d0e060a",
+    "expression": "b3b6eee8efb07449e4007ba0f476f67b640488d1064b0bff22eea63a5a43fd18"
+  }
+}

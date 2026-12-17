@@ -1,0 +1,105 @@
+{
+  "source_files": {
+    "BraTS2021_01018_flair.nii.gz": "aba7b34a464b7868614f8d379f58fc11a36c565c8a2131ab48cd80c5b727b682",
+    "BraTS2021_01018_seg.nii.gz": "df1b7f3f119fdb9cc82238df5b65fbd68b7deb28009d5e20815782a727be5f8a"
+  },
+  "nibabel": "5.5.0",
+  "shape": [
+    240,
+    240,
+    155
+  ],
+  "orientation": [
+    "L",
+    "P",
+    "S"
+  ],
+  "original_labels": {
+    "0": 8797237,
+    "1": 36212,
+    "2": 60047,
+    "4": 34504
+  },
+  "binary_mask_rule": "all positive labels",
+  "reference": {
+    "voxels": 130763,
+    "volume_ml": 130.763,
+    "extent_mm": [
+      61.0,
+      91.0,
+      82.0
+    ]
+  },
+  "app": {
+    "slice_indices": [
+      154,
+      35,
+      72,
+      116
+    ],
+    "slice_counts": [
+      0,
+      18,
+      2644,
+      27
+    ],
+    "aligned": true,
+    "image_affine": [
+      [
+        -1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        239
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "mask_affine": [
+      [
+        -1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        239
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "image_shape": [
+      240,
+      240,
+      155
+    ],
+    "mask_shape": [
+      240,
+      240,
+      155
+    ],
+    "voxels": 130763,
+    "volume_ml": 130.763,
+    "extent_mm": [
+      61,
+      91,
+      82
+    ]
+  }
+}

@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onco Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1718;color:#ecf4ef;font:16px system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:48px 24px}header{border-bottom:1px solid #344947;margin-bottom:28px;padding-bottom:24px}h1{font-size:clamp(38px,7vw,72px);letter-spacing:-.06em;margin:0}h2{margin:0 0 16px}p,small{color:#b3c7bf;line-height:1.6}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}section{background:#142324;border:1px solid #344947;border-radius:16px;padding:22px;margin-bottom:18px}canvas{display:block;width:100%;height:min(490px,60vw);background:#080f10;object-fit:contain;image-rendering:pixelated;border-radius:8px}button{border:0;border-radius:8px;background:#a8efd3;color:#102620;padding:11px 16px;font-weight:700;cursor:pointer}label{display:block;margin:14px 0}input{max-width:100%;accent-color:#a8efd3}input[type=range]{width:100%}dl{display:grid;grid-template-columns:1fr auto;gap:12px;margin:0}dd{margin:0;color:#a8efd3;text-align:right}#status{min-height:2em}table{width:100%;text-align:left;border-collapse:collapse}th,td{padding:9px 4px;border-bottom:1px solid #344947}a{color:#a8efd3}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.parameters,.structures{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.parameters input{display:block;margin-top:6px;width:100%;padding:7px}.structures article{background:#203333;border-radius:10px;padding:12px}.structures img{width:100%;max-width:240px;border-radius:8px}.parameters button{align-self:end}[hidden]{display:none!important}#surface{height:auto;aspect-ratio:580/360;image-rendering:auto}.project-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 24px}.project-nav a{padding:4px 0}.study-note{font-size:.95rem;margin-bottom:12px}td,th{overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="research_ui.css?v=8">
+<link rel="stylesheet" href="ui_fonts/inter.css">
+<link rel="stylesheet" href="workspace_shell.css?v=7">
+<div class="onco-shell">
+  <aside id="workspaceSidebar" aria-label="Onco Research menüsü">
+    <a class="workspace-brand" href="#home"><span class="workspace-mark" aria-hidden="true"></span><span>Onco <b>Research</b><small>Araştırma çalışma alanı</small></span></a>
+    <nav aria-label="Vaka aşamaları">
+      <div class="rail-caption"><span>Aşama</span><span>Vaka akışı</span></div>
+      <ol class="workspace-steps">
+        <li><a href="#home"><span class="rail-index" aria-hidden="true">01</span><span>Vaka bilgileri<small id="railCaseStatus">Klinik bağlam</small></span></a></li>
+        <li><a href="#myfiles"><span class="rail-index" aria-hidden="true">02</span><span>MR ve maske<small id="railImagingStatus">Dosya bekleniyor</small></span></a></li>
+        <li><a href="#rnaWorkspace"><span class="rail-index" aria-hidden="true">03</span><span>RNA profili<small id="railRNAStatus">Dosya bekleniyor</small></span></a></li>
+        <li><a href="#compoundWorkspace"><span class="rail-index" aria-hidden="true">04</span><span>Hekim özeti<small>İlaç karşılaştırması</small></span></a></li>
+        <li><a href="#transport-workspace"><span class="rail-index" aria-hidden="true">05</span><span>Taşınım<small>Yayılım ve kalibrasyon</small></span></a></li>
+        <li><a href="#proteinWorkspace"><span class="rail-index" aria-hidden="true">06</span><span>Protein 3B<small>Bağlanma cepleri</small></span></a></li>
+        <li><a href="#caseOutcome"><span class="rail-index" aria-hidden="true">07</span><span>Vaka sonucu<small>Bulgular ve seçenekler</small></span></a></li>
+      </ol>
+    </nav>
+    <nav aria-label="Kaynaklar ve araçlar" class="workspace-secondary">
+      <a href="#assistantWorkspace">Araştırma asistanı</a>
+      <details id="railResearch">
+        <summary>Araştırma araçları</summary>
+        <a href="#tools">Araştırma dizini</a>
+        <a href="#brain">Örnek MR serileri</a>
+        <a href="#followupWorkspace">Takip hacmi</a>
+        <a href="#clinicalPanel">Vaka notları</a>
+        <a href="#patient-validation">Hasta verisi</a>
+        <a href="#model-evidence">Model doğrulama</a>
+        <a href="#structure-evidence">Docking deneyleri</a>
+      </details>
+      <a href="KULLANIM_KILAVUZU.html">Kullanım kılavuzu</a>
+    </nav>
+  </aside>
+  <main id="workspaceMain" data-view="home">
+    <div id="simpleNav">
+      <button type="button" id="workspaceMenu" aria-controls="workspaceSidebar" aria-expanded="false"><span aria-hidden="true">≡</span> Aşamalar</button>
+      <div class="workspace-breadcrumb"><a href="#home">Onco Research</a><span aria-hidden="true">/</span><span id="workspacePage">Vaka bilgileri</span></div>
+      <a class="workspace-help" href="KULLANIM_KILAVUZU.html">Kılavuz</a>
+    </div>
+<section id="simpleHome">
+<div id="compactEntry">
+<header class="case-intro">
+<h1>Vaka incelemesi</h1>
+<p>MR, RNA profili ve klinik bilgilerle ilaç seçeneklerinin dayanağını incele.</p>
+</header>
+<div id="compactForm">
+<div class="case-fields">
+<h2>Klinik bilgiler</h2>
+<label>Vaka türü<select id="visitContext"><option value="molecular" selected>Moleküler raporlu vaka</option><option value="tnbc">Ameliyat öncesi evre II–III üçlü negatif meme kanseri</option><option value="other">Ekibin belirlediği seçenekler</option></select></label>
+<div id="molecularFields"><label>Hastalık<select id="molDisease"></select></label><label>Moleküler bulgu<select id="molVariant"></select></label><label>Tedavi basamağı<select id="molSetting"></select></label></div>
+</div>
+<section id="case-intake" aria-label="Vaka dosyaları">
+<h2>Vaka dosyaları</h2>
+<a class="case-input" href="#myfiles">MR görüntüsünü yükle <small>.nii, .nii.gz, .dcm veya DICOM ZIP</small></a>
+<label class="case-input">RNA-seq profili <small>CSV veya TSV · log₂(TPM+1)</small><input id="caseRnaFile" type="file" accept=".csv,.tsv"></label>
+<p id="fileState" role="status"></p>
+<label id="linkFilesLabel" hidden><input type="checkbox" id="linkFiles"> Açık hasta dosyaları bu vakaya ait.</label>
+</section>
+<div class="case-actions"><button id="compactRun" type="button">Vakayı incele</button> <button class="quiet" id="compactExample" type="button">Örnek vakayı dene</button></div>
+</div></div>
+<div id="compactResults" hidden><p id="compactCase"></p><p id="caseFindings"></p><div id="goalAnswer" aria-live="polite"></div><h2 id="compactHeading"></h2><div id="visitCards"></div>
+<button id="goalReview" type="button">Asistanla tedavi hedeflerini incele</button><p id="visitHint" role="status"></p><p><a href="#compoundWorkspace">Hekim özeti · ilaçları karşılaştır</a> · <a href="#caseOutcome">Vaka sonucunu aç</a></p><button id="visitPreview" type="button" hidden>Hasta diliyle göster</button> <button id="compactEdit" class="quiet" type="button">Vakayı düzenle</button>
+<details id="compactSearch"><summary>Çalışma kaynaklarını ara</summary><a id="molPub" target="_blank" rel="noopener">PubMed</a> · <a id="molTrials" target="_blank" rel="noopener">ClinicalTrials.gov</a> <button id="molFetch">Kayıtları getir</button><p id="molStatus"></p><div id="molResults"></div></details></div>
+<div id="visitSummary" hidden><h2>Doktorunuzla görüşebileceğiniz seçenekler</h2><div id="visitPatient"></div><button id="visitBack" type="button">Geri dön</button> <button id="visitPrint" type="button">Yazdır</button></div>
+<details id="visitEvidence"><summary>Dosyalar ve araştırma araçları</summary><p id="visitInputs"></p><a href="#myfiles">MR ve maske aç</a> · <a href="#brain">Örnek görüntü</a> · <a href="#tools">Tüm hesaplar</a></details>
+<details id="askResearch"><summary>Araştırma asistanına sor</summary><div id="askChoices"></div>
+<div id="drugResearchMount"><details id="drugWorkspace"><summary>RNA ile dört ilacı karşılaştır</summary>
+<p>Bir araştırma örneğinde paklitaksel, SN-38, daktinomisin ve romidepsin sonuçlarını karşılaştır. Gerçek DepMap örneğiyle hemen deneyebilirsin.</p>
+<button id="drugDemo" type="button">Gerçek hücre hattıyla hesapla</button>
+<label>Yükleyeceğim RNA örneği <select id="drugType"><option value="patient">Hasta tümörü</option><option value="line">Araştırma hücre hattı</option></select></label>
+<label>Tek örnek RNA dosyası (.csv veya .tsv) <input id="drugFile" type="file" accept=".csv,.tsv"></label>
+<small>İki sütun: gene,log2_tpm1. Ham sayım yerine log₂(TPM+1) kullan. <a href="rna_ornek.csv" download>Örnek dosyayı indir</a>.</small>
+<div id="drugOutput" aria-live="polite"></div>
+<details><summary>Modelin sınandığı veri ve başarısı</summary><p>427 hücre hattında tekrarlı, donöre göre ayrılmış GDSC2 karşılaştırmasında ilaç çiftlerini doğru sıralama oranı Ridge ile %80,3, yalnız ilaç ortalamalarıyla %80,6 idi. Ayrı CTRPv2 paklitaksel–SN-38 testinde Ridge 344 hattın %23,5’inde doğru sıraladı. Bu sonuç kişiye özel ilaç seçimini desteklemiyor.</p>
+<a href="multidrug_benchmark/summary.csv">GDSC2 sonuç tablosu</a> · <a href="two_drug_external/metrics.csv">CTRPv2 dış testi</a> · <a href="https://depmap.org/portal/">DepMap</a> · <a href="https://www.cancerrxgene.org/">GDSC</a></details></details></div>
+<label for="askText">Kendi sorun</label><input id="askText" maxlength="1000" placeholder="RNA eklenince tahmin iyileşti mi?">
+<button id="askGo" type="button">Yerel modele sor</button>
+<p id="askMode"></p><div id="askAnswer" aria-live="polite"></div>
+</details></section>
+<section id="rnaWorkspace" aria-labelledby="rnaHeading">
+<header class="panel-intro"><h1 id="rnaHeading">RNA profili</h1><p>Tek örnek RNA-seq dosyasını aç ve hedef gen ifadesini incele.</p></header>
+<div id="rnaMount"></div><p><a href="#proteinWorkspace">Protein yapılarını aç</a></p>
+</section>
+<section id="assistantWorkspace" aria-labelledby="assistantHeading">
+<header class="panel-intro"><h1 id="assistantHeading">Araştırma asistanı</h1><p>Açık vaka ölçümlerini ve kaynakları sorgula.</p></header>
+</section>
+<section id="caseOutcome" aria-labelledby="outcomeHeading">
+<header class="panel-intro"><h1 id="outcomeHeading">Vaka sonucu</h1>
+<p>Bu oturumda girilen bilgiler ve vakaya bağlanan dosyalar.</p></header>
+<p id="outcomeStatus" role="status"></p>
+<div class="outcome-overview">
+<article><h2>Klinik bilgiler</h2><p id="outcomeClinical"></p><a href="#home">Vaka bilgilerine git</a></article>
+<article><h2>MR ve hacim</h2><p id="outcomeImaging"></p><a href="#myfiles">MR ve maskeyi incele</a></article>
+<article><h2>Moleküler bulgular</h2><p id="outcomeRNA"></p><a href="#rnaWorkspace">RNA profiline git</a></article>
+</div>
+<section class="outcome-block" aria-labelledby="outcomeTimelineHeading">
+<h2 id="outcomeTimelineHeading">İlaç MR’da zamanla nereye ulaşıyor?</h2>
+<p id="outcomeTimeStatus"></p>
+<a href="#compoundWorkspace">İlaçları seç ve simülasyonu çalıştır</a>
+<div id="outcomeTimeControls" hidden>
+<div class="timeline-controls">
+<label>İlaç <select id="timeCompound"></select></label>
+<label>Sınır geçirgenliği <select id="timeSide"><option value="0">Alt senaryo</option><option value="1" selected>Üst senaryo</option></select></label>
+<label>Harita <select id="timeLayer"><option value="free">Serbest ilaç</option><option value="occupied">Hedef doluluğu</option></select></label>
+</div>
+<label>Simülasyon saati <output id="timeNow" for="timeStep"></output><input id="timeStep" type="range" min="0" value="0"></label>
+<canvas id="timeChart" width="760" height="222" role="img" aria-label="Tümör genelindeki ve içindeki serbest ilaç ile hedef doluluğu eğrileri"></canvas>
+<p id="timeStats"></p>
+<p id="timeBinding"></p>
+<p id="timeProtein"></p>
+<button type="button" id="timeShowMap">Kesit ve 3B haritayı aç</button>
+<div id="outcomeMap" hidden></div>
+</div>
+</section>
+<details class="outcome-block" id="outcomeEvidence">
+<summary>Araştırma bulguları</summary>
+<div id="outcomeEvidenceItems"></div>
+<div class="outcomeLiterature">
+<label>Araştırma konusu <select id="outcomeTopic"><option value="segmentation">MR tümör bölütleme</option><option value="transport">İlaç taşınımı</option><option value="variants">Protein varyantı ve bağlanma</option><option value="RNA">RNA ve ilaç yanıtı</option></select></label>
+<button id="outcomeFindPapers" type="button">Kaynakları getir</button>
+<p id="outcomeLiteratureStatus" role="status"></p>
+<ul id="outcomeLiteratureList"></ul>
+</div>
+</details>
+<section class="outcome-block" aria-labelledby="outcomeDecisionHeading">
+<h2 id="outcomeDecisionHeading">Karar ve öneri</h2>
+<p id="outcomeDecision"></p>
+<h3 id="outcomeOptionsHeading">Görüşülecek seçenekler</h3>
+<p id="outcomeOptionsStatus"></p>
+<ul id="outcomeOptions" hidden></ul>
+<p id="outcomeNext"></p>
+<a href="#clinicalPanel">Ekibin seçeneklerini kaydet</a>
+</section>
+</section>
+<section id="readerHead"><a href="#home">← Başlangıca dön</a><h1 id="readerTitle"></h1><p id="readerHint"></p><div id="brainChooser"><label>MR örneği <select id="brainCase"><option value="synthetic">Sentetik örnek</option><option value="prostate">Prostat · QIN T2 (organ maskesi)</option><option value="01017">Beyin · BraTS 01017</option><option value="01018">Beyin · BraTS 01018</option><option value="01019">Beyin · BraTS 01019</option></select></label> <button type="button" id="brainLoad">Görüntü ve işaretlemeyi aç</button><p id="brainStatus" role="status"></p></div></section>
+<section id="readerEvidence">
+<h2>Hangi hücreler ilaca daha duyarlıydı?</h2><p>Laboratuvarda büyütülen kanser hücrelerinin hangi genleri kullandığına baktık. Bu bilgi, başka bir laboratuvarda test edilen 398 hücre hattını paklitaksele duyarlılıklarına göre daha iyi sıralamamıza yardım etti.</p>
+<h2>Hastalarda da işe yaradı mı?</h2><p>110 hastanın 42’sinde tedaviden sonra patolojik tam yanıt görüldü. Gen bilgisini eklemek yanıt verenleri ayırt etmeye yardımcı görünse de model, tam yanıt ihtimalini ortalamada fazla yüksek tahmin etti.</p>
+<h2>Buradan bana uygun ilaç çıkar mı?</h2><p>Henüz bunu gösteremedik. 245 kişinin verisinde genlerden elde ettiğimiz puan, tedaviye karboplatin eklenmesinden kimin daha çok fayda göreceğini güvenilir biçimde ayırt edemedi.</p>
+<a href="#patient-validation">Hasta araştırmasının sayılarını incele</a> · <a href="#model-evidence">Hangi modeli neden seçtik?</a> · <a href="#structure-evidence">Bağlanmayı nasıl kontrol ettik?</a>
+</section>
+<header class="workspace-heading">
+<h1>Onco Research</h1>
+<p>Tümör görüntüsünü incele, ilaç yayılımını araştır ve hücre hattı sonuçlarına bak.</p>
+<p><strong>Araştırma sürümü.</strong> Hasta için ilaç sıralaması veya doz önerisi üretmez.</p>
+</header>
+<nav class="project-nav" aria-label="Çalışma alanı">
+<a href="#geometry">Görüntü ve maske</a>
+<a href="#transport-workspace">Yayılım simülasyonu</a>
+<a href="#research-overview">Araştırma sonuçları</a>
+<a href="KULLANIM_KILAVUZU.html">Kullanım kılavuzu</a>
+</nav>
+<div class="grid" id="geometry"><section><h2>MR ve işaretli bölge</h2><label id="overlayControls" hidden>Maske saydamlığı <input id="overlayOpacity" type="range" min="0" max="100" value="55"></label><p id="overlayNote" role="status"></p><label id="separateView" hidden>Gösterilen dosya <select id="viewSource"><option value="mask">İşaretleme</option><option value="image">3B görüntü</option></select></label><canvas id="scan" aria-label="MR kesiti ve işaretli bölge"></canvas><label>Kesit <output id="position"></output><input id="slice" type="range" min="0" max="0"></label><section id="shapePanel"><label><input type="checkbox" id="showBox" checked> Çevreleyen pembe kutuyu göster</label><p id="boxReport"></p>
+<div id="candidatePanel" hidden><h3>MR bölge incelemesi</h3>
+<div id="candidateControls"><div id="flairCandidateControls" hidden><label><input id="flairConfirm" type="checkbox"> Bu, kafatası çıkarılmış ve yaklaşık 1 mm izotropik beyin FLAIR serisi.</label>
+<button id="autoCandidate" type="button">FLAIR üzerinde otomatik aday bul</button><p>Deneysel model görüntüde aday bölgeleri işaretler. Tek BraTS denemesinde uzman maskesinin yaklaşık %53’ünü kapsadı. Bir aday, radyolojik değerlendirme gerektirir.</p></div>
+<div id="breastCandidateControls" hidden><p>Ana görüntü kontrast öncesi faz olmalı. Kontrast sonrası fazı aşağıdan ekleyin.</p><label>Erken kontrast sonrası MR (.nii veya .nii.gz) <input id="breastPost" type="file" accept=".nii,.gz"></label><button type="button" id="runBreastCandidate">Meme DCE taslağı oluştur</button><p>İki faz aynı hastaya, aynı çekime ve aynı konuma ait olmalı. <a href="https://pubmed.ncbi.nlm.nih.gov/30130181/">Zhang ve ark. 3B araştırma modeli</a>.</p></div>
+<details><summary>Elle işaretle</summary><button id="seedCandidate" type="button">Bir noktadan bölgeyi genişlet</button>
+<details><summary>Noktadan büyütme ayarları</summary><label>Arama yarıçapı <select id="seedRadius"><option>10</option><option selected>20</option><option>35</option></select> mm</label><label>Sinyal toleransı <select id="seedBand"><option value=".05">Dar</option><option value=".15" selected>Orta</option><option value=".3">Geniş</option></select></label></details></details></div>
+<p id="candidateStatus" role="status"></p>
+<div id="flairRegions" hidden><label>İncelenecek bölge <select id="flairRegionChoice"></select></label><small id="flairRegionCount"></small></div><button id="acceptCandidate" hidden>İnceledim, bu maskeyi kullan</button> <button id="acceptAndSpread" type="button" hidden>Onayla ve 3B yayılımı hesapla</button> <button id="discardCandidate" hidden>Taslağı sil</button> <button id="removeCandidate" hidden>Kabul edilen maskeyi kaldır</button> <button id="saveCandidate" type="button" class="quiet" hidden>Maskeyi indir</button></div>
+<details id="manualBounds" hidden><summary>Elle sınır kutusu çiz</summary><p>Elle kutu çizmek için ilk kesitte bir köşe, son kesitte karşı köşe seç. Kesit çubuğuyla iki düzeyi seç.</p><button type="button" id="startBounds">İki köşe seç</button><p role="status" id="boundsHint"></p></details>
+<button type="button" id="showSpread">Kesitte yayılımı göster</button><p id="spreadHint" role="status"></p><div id="coverageControls" hidden><h3>Simülasyonda eşik üzerindeki bölge</h3><p>Turuncu eşik ve üzeri, lacivert eşik altı.</p>
+<label>Geçiş koşulu <select id="coverScenario"><option value="0">A</option><option value="1">B</option></select></label>
+<button id="spreadJump" type="button">Turuncu alanın en geniş kesitine git</button>
+<button id="spreadThreshold" class="quiet" type="button">Eşiği değiştir</button>
+<p id="coverReport" role="status"></p></div></section>
+<small>Yeşil alan, maskede işaretlenen dokudur. Bir organ maskesi seçildiğinde ölçülen hacim organa aittir. Maske tek başına da açılabilir.</small><details id="surfaceDetails"><summary>Bölgeyi ve yayılımı büyük 3B görünümde aç</summary>
+<canvas id="surface" width="960" height="620" aria-label="Döndürülebilir 3B bölge ve yayılım"></canvas>
+<div class="parameters">
+<label>Katman <select id="surfaceMode"><option value="shape">Bölge sınırı</option><option value="0" disabled>Yayılım A</option><option value="1" disabled>Yayılım B</option></select></label>
+<label>Döndür <input id="rotation" type="range" min="0" max="360" value="35"></label>
+<label>Eğ <input id="surfacePitch" type="range" min="-90" max="90" value="24"></label>
+<label>Yakınlaştır <input id="surfaceZoom" type="range" min="60" max="200" value="100"></label>
+<label>İç kesiti aç <input id="surfaceCut" type="range" min="0" max="100" value="100"></label>
+<label>Gösterim eşiği (% başlangıç dış konsantrasyonu) <input type="range" id="coverThreshold" min="1" max="100" value="10"> <output id="coverLevel">%10</output></label>
+</div><p id="surfaceNote" role="status"></p></details></section>
+<div class="case-details"><section id="case-files"><h2>Görüntü dosyaları</h2><button id="flairDemo" type="button">Maskesiz BraTS örneğini dene</button><button id="demo" hidden>Sentetik örneği aç</button><label>3B MR serisi <input id="image" type="file" accept=".nii,.nii.gz,.dcm,.ima,.zip,application/dicom"></label>
+<label>Görüntü protokolü <select id="intakeProtocol"><option value="">Diğer / bilinmiyor</option><option value="flair">Beyin FLAIR · kafatası çıkarılmış · yaklaşık 1 mm izotropik</option><option value="breast">Meme DCE-MR · kontrast öncesi ve erken sonrası</option></select></label>
+<small>Hazırlanmış beyin FLAIR veya iki fazlı meme DCE-MR ile otomatik taslak oluştur. DICOM ZIP tek bir seri içermeli.</small>
+<p><a href="#home">Vaka dosyalarına dön</a></p><label><input type="checkbox" id="mergeLabels"> Birden çok etiket içeren işaretleme için pozitif etiketleri tek bölge say</label><label>İşaretleme dosyası (maske) <input id="mask" type="file" accept=".nii,.gz"></label><small>İsteğe bağlı maskeyi 3B .nii veya .nii.gz dosyası olarak açın.</small><p id="status" role="status"></p>
+<ul id="imagingChecks" class="imaging-checks" aria-label="Dosya kontrolleri" aria-live="polite">
+<li id="imageCheck">Görüntü bekleniyor.</li>
+<li id="maskCheck">Maske bekleniyor.</li>
+<li id="alignmentCheck">Uyum kontrolü için iki dosya gerekli.</li>
+<li id="measurementCheck">Hacim için maske gerekli.</li>
+</ul></section>
+<section><h2>İşaretli alanın büyüklüğü</h2><p class="readerOnly">Hacim, işaretli bölgenin üç boyutta kapladığı yerdir. Tek başına hangi ilacın işe yarayacağını göstermez.</p>
+<dl class="measurements"><div><dt>Hacim</dt><dd id="volume">—</dd></div>
+<div><dt>En × boy × derinlik</dt><dd id="extent">—</dd></div></dl>
+<p id="measurementNote" role="status"></p>
+<section id="linkedCase">
+<h3>Bu görüntüden nereye kadar gidebiliriz?</h3>
+<p>İşaretli şekli kullanarak iki durumu dene: Madde dokuya daha zor ya da daha kolay girerse, hedef proteindeki bağlanma yerlerinin ne kadarı dolar?</p>
+<button type="button" id="runLinkedCase">Yayılımı ve bağlanmayı birlikte hesapla</button>
+<p id="flowReport" role="status"></p><p id="linkedMessage" role="status"></p>
+<div id="linkedResult" hidden><p id="linkedSource"></p><ol>
+<li id="linkedShape"></li><li id="linkedField"></li><li id="linkedBinding"></li></ol>
+<p><strong>Bu sonuç ne söylüyor?</strong> Oranlar, seçilen koşullarda hedefin ne kadarının dolabileceğini gösterir. Hücrenin ölüp ölmeyeceği ve hastanın tedaviden fayda görüp görmeyeceği bu ölçümden çıkarılamaz.</p>
+<p><a href="#redocking">Paklitakselin deneysel ve tahmini duruşlarını gör</a>. Bu karşılaştırma, bağlanma puanını neden bu hesabın bağlanma sabiti olarak kullanmadığımızı gösterir.</p><p><a href="#findings">RNA ve tedavi yanıtı çalışmalarında ne bulundu?</a> Bu görüntüye eşlenmiş bir RNA ölçümü hesaba girmedi.</p>
+</div>
+<details><summary>Hesapta hangi varsayımlar var?</summary><p>Yayılım süresi ve dokuya geçiş ayarları mevcut yayılım formundan alınır. Bu örnek bağlanma hesabında başlangıç serbest dış konsantrasyonu ve bağlanma sabiti (Kd) 1 µM olarak varsayılır. Bu iki sayı hastadan veya protein yapısından ölçülmedi. Her konumdaki serbest konsantrasyon varsayımıyla doluluk hesaplanır, ardından bölgenin ortalaması alınır.</p><a href="#transport-workspace">Yayılım ayarlarını incele</a> · <a href="#binding-scenario">Farklı bağlanma değerleriyle dene</a></details>
+</section><details><summary>Koordinat ve maske ayrıntıları</summary>
+<dl><dt>Maske boyutu (voksel)</dt><dd id="voxelExtent">—</dd>
+<dt>Fiziksel merkez (RAS)</dt><dd id="center">—</dd></dl></details>
+</section></div></div>
+<details class="workspace-group" id="compoundWorkspace"><summary>Hekim özeti</summary>
+<section aria-labelledby="compoundHeading">
+<h1 id="compoundHeading">Hekim özeti</h1>
+<dl class="clinical-check" aria-label="Vaka dosyalarının durumu">
+<div><dt>Vaka bağlamı</dt><dd id="reviewClinical">Vaka bilgisi bekleniyor</dd></div>
+<div><dt>MR ve tümör sınırı</dt><dd id="reviewImaging">Görüntü bekleniyor</dd></div>
+<div><dt>RNA profili</dt><dd id="reviewRNA">Dosya bekleniyor</dd></div>
+</dl>
+<details id="clinicalReviewDetails"><summary>Tedavi kararı öncesi klinik kontrol</summary>
+<p>Patoloji ve evre, tedavi amacı ve basamağı, önceki tedaviler, ECOG performans durumu, organ fonksiyonu ve toksisite riski klinik ekipçe değerlendirilir. Görüntüdeki alan, patolojiyle birlikte yorumlanır.</p>
+<p>Bu ekrandaki hacim, yayılım senaryosu ve çalışma sonuçları araştırma incelemesini destekler. Hastaya özel tedavi sırası, doz ve küçülme olasılığı için eşleştirilmiş klinik doğrulama gerekir.</p>
+<a href="#home">Vaka bilgilerine dön</a> · <a href="#clinicalPanel">Klinik notları aç</a>
+</details>
+<h2>İlaç karşılaştırması</h2>
+<p id="compoundMaskState"></p>
+<form id="compoundForm">
+<label for="compoundStudy">Yayımlanmış klinik çalışma</label>
+<select id="compoundStudy"><option value="">Çalışma seçilmedi</option></select>
+<p id="compoundStudyInfo"></p>
+<div class="parameters"><label>İlaç 1 <select class="compoundChoice" required></select></label><label>İlaç 2 <select class="compoundChoice"></select></label><label>İlaç 3 <select class="compoundChoice"></select></label></div>
+<div class="compoundActions"><button type="submit">İlaçları karşılaştır</button>
+<button class="quiet" id="compoundStudyDemo" type="submit" formnovalidate>Örnek çalışmayı aç</button></div>
+<details id="compoundAdvanced"><summary>Taşınım ayarları</summary>
+<label>Simülasyon süresi (saat) <input id="compoundHours" type="number" min=".1" max="24" step="any" value="8" required></label>
+<p>Geçirgenlik P, doku sınırından geçişi tanımlar. Varsayılan aralık ortak senaryodur. Ölçüm varsa bileşiğe özgü değerleri aşağıya girin.</p>
+<details id="compoundParameters"><summary>İlaca özgü ölçülmüş parametreler</summary>
+<p>Her bileşik için aynı doku ve formülasyon bağlamına ait difüzyon, etkin sınır geçirgenliği ve ölçüm kaynağını girin.</p>
+<label><input id="useMeasuredCompound" type="checkbox"> Ölçülmüş parametreleri kullan</label>
+<div id="compoundMeasuredFields" hidden></div></details>
+<details><summary>Hedefe bağlanma kinetiği</summary>
+<p>Yalnızca geri dönüşümlü etkileşimler için eşleşen ilaç, hedef ve deney koşullarına ait değerleri girin. Boş bırakılırsa serbest ilaç yayılımı hesaplanır.</p>
+<div id="compoundKineticFields"></div></details>
+<button class="quiet" id="compoundDemo" type="submit">Sentetik bölgeyle dene</button></details>
+
+</form>
+<p id="compoundStatus" role="status"></p>
+<div id="compoundResults" aria-live="polite"></div>
+<p id="compoundClinicalStatus" hidden></p>
+<p><a href="#caseOutcome">Vaka sonucuna git</a></p>
+<details id="followupWorkspace"><summary>Takip MR’ında ölçülen hacim değişimi</summary>
+<p>Bir başlangıç maskesi açın. Aynı lezyonun, aynı sınır tanımıyla işaretlenmiş takip maskesini seçin.</p>
+<form id="followupForm">
+<div class="parameters"><label>Başlangıç MR tarihi <input id="baselineDate" type="date" required></label>
+<label>Takip MR tarihi <input id="followupDate" type="date" required></label></div>
+<label>Takip maskesi (.nii veya .nii.gz) <input id="followupMask" type="file" accept=".nii,.gz" required></label>
+<label><input id="followupConfirm" type="checkbox" required> İki maske aynı hastanın aynı lezyonunu, karşılaştırılabilir çekim ve işaretleme ile gösteriyor.</label>
+<button type="submit">Hacim değişimini ölç</button>
+</form>
+<p id="followupResult" role="status"></p>
+<details><summary>Hacim ve klinik yanıt</summary><p>Hacim farkı maskelerden ölçülür. Klinik yanıt sınıfı için hastalığa uygun ölçütler ve klinik bağlam gerekir.</p><p><a href="https://doi.org/10.1016/j.ejca.2008.10.026">RECIST 1.1</a> · <a href="https://doi.org/10.1200/JCO.23.01059">RANO 2.0</a></p></details>
+</details>
+<details><summary>Bu senaryo neyi hesaplıyor?</summary>
+<p>Açık maskede, ortak koşullarda iki sınır geçirgenliği denenir. Eşit yoğunluklu küre yaklaşımıyla göreli difüzyon 500 g/mol referansına göre ölçeklenir. Gösterim eşiği başlangıç dış konsantrasyonunun %10’udur. TPSA ve XLogP tanımlayıcı olarak gösterilir. Doku geçirgenliği, protein bağlanması, metabolit ve hasta maruziyeti için ayrı ölçümler gerekir.</p>
+<p><a href="https://goldbook.iupac.org/terms/view/12260">Stokes–Einstein bağıntısı</a> · <a href="#transport-workspace">Süre ve doku varsayımları</a></p></details>
+</section></details>
+<details class="workspace-group" id="proteinWorkspace"><summary>Protein ve ilaç bağlanması · 3B</summary>
+<section>
+<div class="parameters"><label>Deneysel kompleks <select id="proteinChoice"></select></label>
+<label><input type="checkbox" id="proteinDocking" checked> Kayıtlı docking pozunu göster</label></div>
+<p id="proteinRNA"></p>
+<details id="sequenceEvidence"><summary>Hastanın doğrulanmış protein dizisini karşılaştır</summary>
+<label>Protein <select id="proteinGene"><option>EGFR</option><option>BRAF</option></select></label>
+<label>Amino asit dizisi <textarea id="proteinSequence" rows="4" maxlength="6000"></textarea></label>
+<button type="button" id="compareProtein">Diziyi karşılaştır</button>
+<button type="button" class="quiet" id="exampleProtein">EGFR T790M örneğini aç</button>
+<p id="sequenceStatus" role="status"></p><p id="sequenceSources"></p>
+<label>Diziye ait tahmini yapı (.pdb) <input id="predictedProteinFile" type="file" accept=".pdb"></label>
+<p id="predictedProteinStatus" role="status"></p>
+<button id="togglePredictedProtein" type="button" class="quiet" hidden>Tahmini yapıyı göster</button>
+</details><p><button type="button" class="quiet" id="lookupProtein">Deneysel yapı kayıtlarını getir</button></p>
+<ul id="proteinReferences" hidden></ul>
+<div id="proteinViewer" role="img" aria-label="Döndürülebilir protein ve ilaç kompleksi"></div>
+<button id="proteinPocket" type="button">Bağlanma cebine yaklaş</button> <button id="proteinWhole" type="button">Tüm kompleksi göster</button> <button type="button" id="showProteinVariant" hidden>Varyant ve bağlanma noktası</button>
+<p id="proteinNote" role="status"></p>
+<details id="proteinReferenceDetails"><summary>Yakın atomlar ve yapı dosyaları</summary><p id="proteinContacts"></p>
+<p><a id="proteinSource" target="_blank" rel="noopener">RCSB kaydı</a> · <a id="proteinPDB" download>PyMOL için PDB</a> · <a href="#redocking">Paklitaksel poz karşılaştırması</a></p></details>
+<details id="microtubuleAffinity"><summary>Mikrotübüle bağlanma · aynı deneyde dört ilaç</summary>
+<p>Canlı HeLa hücrelerindeki yarışmalı bağlanma deneyinde ölçülen görünür K<sub>i</sub> değerleri. Bu deneyde daha düşük K<sub>i</sub>, daha yüksek görünür afiniteye karşılık gelir.</p>
+<table><thead><tr><th>İlaç</th><th>Hücresel K<sub>i</sub> (nM)</th></tr></thead><tbody>
+<tr><td>Kabazitaksel</td><td>6 ± 2</td></tr><tr><td>İksabepilon</td><td>10 ± 2</td></tr>
+<tr><td>Dosetaksel</td><td>16 ± 6</td></tr><tr><td>Paklitaksel</td><td>22 ± 2</td></tr></tbody></table>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/36281300/">Deney koşulları ve Şekil 5C</a></p>
+</details>
+<p>RNA ifadesi hedef genle eşleşir. Kişiye özgü protein dizisini ve bağlanmayı incelemek için varyant, izoform veya protein ölçümü gerekir.</p>
+</section></details>
+<details class="workspace-group" id="transport-workspace"><summary>Tümör içinde yayılımı simüle et</summary>
+<section id="transport"><h2>İki yayılım senaryosunu karşılaştır</h2>
+<p>Aynı tümör maskesinde, maddenin dokuya daha kolay veya daha zor geçtiği iki varsayımsal durumu karşılaştır.</p>
+<p>Basınç farkı başlangıçta sıfırdır. Akış senaryosu için parametrelerden bir eksen seçip bir basınç farkı gir. Negatif değer akış yönünü tersine çevirir. Bu değerler MR’dan ölçülmez.</p><details><summary>Denklemler</summary><p>∂C/∂t = D∇²C − v·∇C − kC. Darcy akısı q = K Δp/L, gözenek hızı v = q/φ. Basınç farkı seçilen görüntü ekseninin düşük indeksli ucundan yüksek indeksli ucuna doğrudur. İç yüzlerde taşınım giriş yönündeki konsantrasyondan hesaplanır. Sıvı girişinde dış konsantrasyon, çıkışında iç konsantrasyon kullanılır. Tümör sınırında içeri yönlü akı J = P(C<sub>dış</sub> − C<sub>yüzey</sub>). Voksel merkezine aktarım katsayısı 1 / [h(1/P + h/(2D))]. AUC = ∫ C(t)dt, trapez yöntemiyle hesaplanır. Kütle dengesi hatası = | son miktar − net sınır girişi + birikimli kayıp |.</p><p>İç bölge, dış yüzeyden en az iki voksel komşuluğu uzaktaki hücrelerdir.</p></details>
+<details><summary>Araştırma parametreleri ve kaynakları</summary><p>Varsayılan sayılar Faz 1 sentetik karşılaştırmasındandır. Hekim vaka görüntüsünü ve varsa doğrulanmış tümör maskesini sağlar. Difüzyon, geçirgenlik ve kayıp katsayılarını araştırma ekibi, ilaca ve dokuya özgü ölçüm veya kaynaklı bir kalibrasyonla belirler. Mevcut dış konsantrasyon eğrisi varsayımsaldır.</p></details><form id="transportForm"><details><summary>Varsayımsal parametreleri düzenle</summary><div class="parameters">
+<label>Difüzyon (mm²/sa)<input name="diffusion" type="number" min=".001" max="2" step="any" value=".12" required></label>
+<label>Doku kaybı (1/sa)<input name="loss" type="number" min=".001" max="5" step="any" value=".05" required></label>
+<label>Dış konsantrasyon azalma sabiti (1/sa)<input name="clearance" type="number" min=".001" max="5" step="any" value=".2" required></label>
+<label>Süre (sa)<input name="hours" type="number" min=".1" max="24" step="any" value="8" required></label>
+<label>Akış yönü (görüntü ekseni)<select name="flowAxis"><option value="0">1. eksen</option><option value="1">2. eksen</option><option value="2">3. eksen</option></select></label>
+<label>Uçlar arası basınç farkı (Pa)<input name="pressureDrop" type="number" min="-5000" max="5000" value="0" step="any" required></label>
+<label>Hidrolik iletkenlik (mm²/Pa/sa)<input name="conductivity" type="number" value=".001" min="0" max="1" step="any" required></label>
+<label>Sıvının kapladığı hacim payı (φ)<input name="porosity" type="number" value=".25" min=".001" max="1" step="any" required></label>
+<label>Senaryo A geçirgenliği (mm/sa)<input name="low" type="number" min=".001" max="5" step="any" value=".03" required></label>
+<label>Senaryo B geçirgenliği (mm/sa)<input name="high" type="number" min=".001" max="5" step="any" value=".3" required></label>
+</div></details><p><button>Yayılımı simüle et</button></p></form>
+<p id="transportStatus" role="status"></p>
+<div id="transportBrief" hidden><p></p></div>
+<details><summary>Ölçüm tablosu ve kesit haritası</summary>
+<div style="overflow-x:auto"><table><thead><tr><th>Geçirgenlik (mm/sa)</th><th>Ortalama AUC (norm.·sa)</th><th>İç bölge AUC (norm.·sa)</th><th>Son ortalama (norm.)</th><th>Kütle dengesi hatası</th><th>P10 AUC (norm.·sa)</th><th>Akışla giriş (norm.·mL)</th><th>Akışla çıkış (norm.·mL)</th></tr></thead><tbody id="transportResult"></tbody></table></div><div id="exposurePanel" hidden>
+<h3>Kesitte tümör içi maruziyet</h3>
+<div class="parameters">
+<label>Senaryo <select id="exposureScenario"><option value="0">A</option><option value="1">B</option></select></label>
+<label>Tümör kesiti <output id="exposurePosition"></output><input id="exposureSlice" type="range" min="0" value="0"></label>
+</div>
+<canvas id="exposureCanvas" aria-label="Tümör içi normalize AUC haritası"></canvas>
+<p id="exposureLegend"></p>
+<small>İki senaryo aynı renk ölçeğini kullanır. P10, tümör voksel dağılımının 10. yüzdelik AUC değeridir. Klinik etki eşiği veya güven aralığı değildir.</small>
+</div></details>
+</section>
+<details><summary>Ölçümle geçirgenlik kalibrasyonu</summary><section><h2>Geçirgenlik kalibrasyonu</h2>
+<p>Model, ölçülen tümör ortalama konsantrasyonuna uyan etkin yüzey geçirgenliğini arar. Ölçüm ve dış konsantrasyon aynı referans konsantrasyona bölünmüş olmalı. Süre, difüzyon, doku kaybı ve dış eğri yukarıdaki deney ayarlarından alınır ve uyum sırasında sabit tutulur. Varsa farklı saatteki ölçümü kontrol alanına girin. Bu ölçüm P uyumuna katılmaz.</p>
+<div class="parameters">
+<label>Süre sonunda ölçülen normalize tümör ortalaması <input id="observedMean" type="number" min="0" step="any"></label>
+<label>Ölçüm belirsizliği (±) <input id="observedError" type="number" min="0" step="any"></label>
+<label>Kontrol ölçümünün saati (varsa) <input id="validationHours" type="number" min=".1" max="24" step="any"></label>
+<label>Kontrol ölçümünün normalize ortalaması (varsa) <input id="validationMean" type="number" min="0" step="any"></label>
+</div>
+<p><button id="fitPermeability" type="button">Ölçümle kalibre et</button> <button id="testPermeability" type="button">Sentetik kalibrasyonu dene</button></p>
+<p id="fitResult" role="status"></p>
+</section></details></details>
+
+<section class="research-summary" id="research-overview">
+<h2>Araştırma bize ne gösterdi?</h2>
+<ul>
+<li><strong>Tek ilaç:</strong> RNA-seq, başka bir hücre hattı taramasında paklitaksele görece duyarlı hatları ayırmaya yardımcı oldu.</li>
+<li><strong>Birden çok ilaç:</strong> Modeller ilaçları sıralamada ilaç başına basit eğitim ortalamasını tutarlı biçimde geçemedi.</li>
+<li><strong>Görüntü:</strong> Maske tümörün boyutunu ölçmeye yarıyor. Yayılım sonucu girilen varsayımlara bağlı.</li>
+</ul>
+</section>
+<details class="workspace-group" id="patient-validation">
+<summary>Hasta verisinde neleri sınadık?</summary>
+<section>
+<h2>Hasta verisiyle araştırma sonuçları</h2>
+<ul>
+<li><strong>Görüntü:</strong> Açık BraTS vakalarında tümör maskesi konumu doğrulandı. Gerçek beyin MR DICOM serisi ile eşleşen uzman maskesinin uçtan uca incelemesi bekliyor.</li>
+<li><strong>Tedaviye yanıt:</strong> Bağımsız 110 hastada RNA-seq eklenince yanıtı ayırma puanı 0,657’den 0,731’e çıktı. Farkın güven aralığı sıfırı içerdi ve yanıt olasılıklarının uyumu zayıfladı.</li>
+<li><strong>Tedaviler arasındaki fark:</strong> BrighTNess’te 245 hastada 48 genli imza, sabit tedavi farkı referansını geçemedi. Hasta bazında ilk üç ilaç sıralaması doğrulanmadı.</li>
+</ul>
+<p><strong>Bekleyen çalışma:</strong> CALGB 40603 veya GeparSixto’da tedavi ataması, hasta yanıtı ve RNA-seq örneği arasındaki bağlantıya yetkili erişim.</p>
+<p><a href="clinical_validation/DIS_KOHORT_ERISIM.md">Dış kohort erişim ve analiz planı</a></p>
+</section>
+</details>
+<details class="workspace-group"><summary>Örnek vaka ve kaynaklı kanıt kartları</summary>
+<section id="case-flow"><h2>Bütünleşik vaka akışı</h2>
+<p>Sentetik MR, tümör maskesi ve örnek moleküler skorlar aynı vaka üzerinde çalışır. Kartlardaki rejimler kurgusaldır.</p>
+<button type="button" id="loadUnifiedCase">Sentetik vakayı yükle</button>
+<form id="unifiedCaseForm">
+<fieldset id="unifiedInputs" disabled><legend>Sentetik vaka girdileri</legend>
+<div class="parameters">
+<label>Patoloji bağlamı <select id="demoPathology"><option value="">Seçilmedi</option><option value="A">Sentetik tümör A</option><option value="B">Sentetik tümör B</option></select></label>
+<label>Tedavi basamağı <select id="demoLine"><option value="">Seçilmedi</option><option value="1">Birinci basamak</option><option value="2">İkinci basamak</option></select></label>
+<label>RNA-seq imza A skoru (0–1) <input id="demoExpressionA" type="number" min="0" max="1" step="0.01"></label>
+<label>RNA-seq imza B skoru (0–1) <input id="demoExpressionB" type="number" min="0" max="1" step="0.01"></label>
+</div>
+<button type="submit">Aday kartlarını göster</button>
+</fieldset></form>
+<p id="unifiedStatus" role="status" aria-live="polite">Başlamak için sentetik vakayı yükle.</p>
+<div class="structures" id="unifiedCandidates"></div>
+</section>
+<section id="ovarian-evidence"><h2>İlk basamak over kanseri · kanıt kartları</h2>
+<p>Primer cerrahi sonrası yüksek dereceli seröz over kanseri için seçilmiş araştırma kanıtları. MR ve RNA-seq bu kartların seçiminde kullanılmaz. Hasta için uygunluk ve doz hesaplanmaz.</p>
+<button type="button" id="loadOvarianExample">Örnek vakayı MR ve maskeyle yükle</button>
+<form id="ovarianEvidenceForm">
+<div class="parameters">
+<label>Patoloji <select id="reviewHistology"><option value="">Bilinmiyor</option><option value="high-grade-serous">Yüksek dereceli seröz over kanseri</option><option value="other">Başka patoloji</option></select></label>
+<label>FIGO evresi <select id="reviewStage"><option value="">Bilinmiyor</option><option value="III">III</option><option value="IV">IV</option><option value="other">Başka evre</option></select></label>
+<label>Tedavi bağlamı <select id="reviewSetting"><option value="">Bilinmiyor</option><option value="post-primary-surgery">Primer cerrahi sonrası ilk basamak</option><option value="other">Başka tedavi bağlamı</option></select></label>
+<label>Cerrahi sonrası rezidü <select id="reviewResidual"><option value="">Bilinmiyor</option><option value="present">Var</option><option value="none">Yok</option></select></label>
+<label>Moleküler rapor <select id="reviewMolecular"><option value="">Belirtilmedi</option><option value="available">Rapor mevcut</option><option value="unavailable">Rapor mevcut değil</option></select></label>
+</div>
+<fieldset id="reviewMolecularDetails" hidden><legend>Moleküler bulgu kaydı</legend>
+<div class="parameters">
+<label>Test türü <select id="reviewMolecularTest"><option value="">Belirtilmedi</option><option value="brca">BRCA1/2 dizileme</option><option value="hrd">HRD testi</option><option value="rna">RNA-seq</option><option value="other">Diğer test</option></select></label>
+<label>Örnek türü <select id="reviewMolecularSpecimen"><option value="">Belirtilmedi</option><option value="tumor">Tümör dokusu</option><option value="blood">Kan</option><option value="other">Diğer örnek</option></select></label>
+<label>Raporlanan sonuç <input id="reviewMolecularFinding" type="text" maxlength="160" placeholder="Örnek: BRCA1 varyantı, raporda belirsiz anlamlı"></label>
+<label>Kaynak <select id="reviewMolecularSource"><option value="">Belirtilmedi</option><option value="laboratory">Laboratuvar raporu</option><option value="publication">Araştırma veri seti / yayın</option><option value="synthetic">Sentetik örnek</option></select></label>
+</div>
+<p><small>Yalnız test bulgusunu yaz. İsim, kimlik veya rapor numarası ekleme.</small></p>
+</fieldset>
+<p><a href="#geometry">MR ve maske ekle</a></p>
+<h3>Vaka girdilerinin durumu</h3><dl id="ovarianCaseInputs" aria-live="polite"></dl>
+<button type="submit">Kaynaklı kanıtı göster</button>
+</form>
+<p id="ovarianEvidenceStatus" role="status">Bir bağlam seç veya örnek bağlamı yükle.</p>
+<div class="structures" id="ovarianEvidenceCards"></div>
+</section>
+<section id="clinicalPanel"><h2>Vaka notları ve ekipçe belirlenen şemalar</h2>
+<p>Karşılaştırılacak şemaları onkoloji ekibi belirler. Vaka bilgileri bu oturumda tarayıcı belleğinde tutulur. Kimlik bilgisi girmeyin.</p>
+<div class="parameters">
+<label>Patoloji ve tümör alt tipi <input id="diagnosis" type="text" maxlength="120"></label>
+<label>Biyobelirteçler <input id="biomarkers" type="text" maxlength="120"></label>
+<label>Evre ve anatomik konum <input id="stage" type="text" maxlength="120"></label>
+<label>Tedavi amacı ve basamağı <input id="intent" type="text" maxlength="120"></label>
+<label>Önceki tedaviler <input id="priorTherapy" type="text" maxlength="160"></label>
+<label>Güvenliliği etkileyen bulgular <input id="safetyNotes" type="text" maxlength="160"></label>
+</div>
+<h3>Değerlendirilen şemalar</h3>
+<div class="parameters">
+<label>Şema 1 <input class="regimen" type="text" maxlength="160" placeholder="İlaç, formülasyon, doz ve aralık"></label>
+<label>Şema 2 <input class="regimen" type="text" maxlength="160"></label>
+<label>Şema 3 <input class="regimen" type="text" maxlength="160"></label>
+</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Şema</th><th>Şemaya özgü maruziyet</th><th>Yanıt ve toksisite</th></tr></thead><tbody id="regimenResults"></tbody></table></div>
+<p id="clinicalStatus" role="status">Karşılaştırılacak şema girilmedi.</p>
+<p>Şema karşılaştırması için aynı tümör bağlamına uygun plazma PK verileri, dokuya geçiş parametreleri ve belirsizlik aralıkları gerekir. Klinik fayda ve toksisite için doğrulanmış maruziyet–yanıt verisi gerekir.</p>
+</section>
+</details>
+<details class="workspace-group" id="model-evidence"><summary>RNA hangi durumda tahmini iyileştirdi?</summary><p>Paklitaksel deneyinde farklı yöntemleri aynı hücrelerle karşılaştırdık. En düşük ortalama hatayı veren Ridge modelini seçtik. Başka bir laboratuvarın 398 hücre hattında RNA ile sıralama uyumu 0,499, yalnız doku bilgisiyle 0,375 oldu. Bu sonuç model seçiminde kullanıldı. Beyin MR’ından ilaç yanıtı çıkarmak için eğitilmedi.</p>
+<section id="model-training"><h2>Paklitaksel duyarlılığı</h2><p>GDSC2 ve DepMap 24Q2 · 472 eşleşen hücre hattı · 94 ayrılmış test hattı</p><p>632 doz–yanıt kaydı → 630 benzersiz kimlik eşleşmesi → 472 RNA-seq eşleşmesi → 284 eğitim, 94 doğrulama, 94 test.</p><h3>AUC · ana hedef</h3><table><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>Spearman</th></tr></thead><tbody><tr><th scope="row">Genel ortalama</th><td>0.0434</td><td>0.0525</td><td>—</td></tr><tr><th scope="row">Doku kökeni</th><td>0.0388</td><td>0.0494</td><td>0.2914</td></tr><tr><th scope="row">Ridge</th><td>0.0400</td><td>0.0490</td><td>0.3463</td></tr><tr><th scope="row">İki gizli katmanlı ağ</th><td>0.0421</td><td>0.0542</td><td>0.2888</td></tr></tbody></table><h3>LN_IC50 · ikincil hedef</h3><table><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>Spearman</th></tr></thead><tbody><tr><th scope="row">Genel ortalama</th><td>1.5394</td><td>1.7770</td><td>—</td></tr><tr><th scope="row">Doku kökeni</th><td>1.2665</td><td>1.5653</td><td>0.4569</td></tr><tr><th scope="row">Ridge</th><td>1.2874</td><td>1.5011</td><td>0.5804</td></tr><tr><th scope="row">İki gizli katmanlı ağ</th><td>1.3377</td><td>1.6787</td><td>0.4786</td></tr></tbody></table><p>Bu testte en düşük MAE doku kökeni modelinde, en yüksek Spearman korelasyonu ridge modelinde ölçüldü. Sonuçlar hücre hattı düzeyindedir.</p></section>
+<section id="validation"><h2>Paklitaksel · tekrarlı doğrulama</h2><p>472 hücre hattı · 3 tekrar × 5 donör gruplu kat · ana hedef AUC</p><p>Her tekrar her hücre hattı için bir test tahmini içerir. Gen seçimi, ölçekleme ve model seçimi her dış test katından ayrı yürütüldü.</p><h3>Model performansı</h3><table><thead><tr><th scope="col">Model</th><th scope="col">MAE ↓</th><th scope="col">RMSE ↓</th><th scope="col">Spearman ↑</th></tr></thead><tbody><tr><td>Genel ortalama</td><td>0.0441</td><td>0.0530</td><td>—</td></tr><tr><td>Doku kökeni</td><td>0.0418</td><td>0.0514</td><td>0.2629</td></tr><tr><td>RNA-seq · ridge</td><td>0.0406</td><td>0.0498</td><td>0.3256</td></tr><tr><td>RNA-seq · sinir ağı</td><td>0.0419</td><td>0.0535</td><td>0.3151</td></tr><tr><td>Doku + RNA-seq · ridge</td><td>0.0407</td><td>0.0504</td><td>0.3206</td></tr><tr><td>Doku + RNA-seq · sinir ağı</td><td>0.0429</td><td>0.0540</td><td>0.3015</td></tr></tbody></table><p>Genel ortalama kat içinde sabit olduğundan Spearman gösterilmez.</p><h3>Doku kökenine ek katkı</h3><table><thead><tr><th scope="col">Model</th><th scope="col">Ortalama MAE farkı</th><th scope="col">Tekrar aralığı (min / maks)</th><th scope="col">Daha düşük MAE elde edilen tekrar</th></tr></thead><tbody><tr><td>Doku + RNA-seq · ridge</td><td>-0.0011</td><td>-0.0014 / -0.0006</td><td>3 / 3</td></tr><tr><td>Doku + RNA-seq · sinir ağı</td><td>+0.0011</td><td>+0.0005 / +0.0015</td><td>0 / 3</td></tr></tbody></table><p>Negatif fark RNA-seq eklenen model lehinedir. Tekrarlar aynı kohortu kullanır. Min / maks değerleri tekrarlar arasındaki değişimi gösterir.</p><details><summary>Doku kökenine göre test hatası</summary><p>En az 15 benzersiz hücre hattı olan DepMap doku grupları. Tabloda üç tekrarın ortalama MAE değerleri yer alır.</p><table><thead><tr><th scope="col">Doku</th><th scope="col">Hat</th><th scope="col">Doku</th><th scope="col">Ridge</th><th scope="col">Sinir ağı</th><th scope="col">Doku + ridge</th><th scope="col">Doku + sinir ağı</th></tr></thead><tbody><tr><td>Lung</td><td>99</td><td>0.0438</td><td>0.0409</td><td>0.0423</td><td>0.0413</td><td>0.0432</td></tr><tr><td>Lymphoid</td><td>67</td><td>0.0422</td><td>0.0429</td><td>0.0457</td><td>0.0428</td><td>0.0452</td></tr><tr><td>Esophagus/Stomach</td><td>45</td><td>0.0431</td><td>0.0412</td><td>0.0428</td><td>0.0422</td><td>0.0443</td></tr><tr><td>Bowel</td><td>33</td><td>0.0389</td><td>0.0389</td><td>0.0361</td><td>0.0354</td><td>0.0392</td></tr><tr><td>CNS/Brain</td><td>29</td><td>0.0406</td><td>0.0396</td><td>0.0448</td><td>0.0401</td><td>0.0401</td></tr><tr><td>Myeloid</td><td>21</td><td>0.0541</td><td>0.0513</td><td>0.0513</td><td>0.0538</td><td>0.0546</td></tr><tr><td>Skin</td><td>21</td><td>0.0322</td><td>0.0304</td><td>0.0298</td><td>0.0299</td><td>0.0297</td></tr><tr><td>Head and Neck</td><td>18</td><td>0.0592</td><td>0.0557</td><td>0.0483</td><td>0.0591</td><td>0.0550</td></tr><tr><td>Bladder/Urinary Tract</td><td>15</td><td>0.0407</td><td>0.0357</td><td>0.0401</td><td>0.0379</td><td>0.0434</td></tr><tr><td>Bone</td><td>15</td><td>0.0554</td><td>0.0456</td><td>0.0380</td><td>0.0492</td><td>0.0451</td></tr><tr><td>Kidney</td><td>15</td><td>0.0330</td><td>0.0335</td><td>0.0372</td><td>0.0331</td><td>0.0411</td></tr></tbody></table></details><details><summary>GDSC2 kanser türüne göre RNA-seq kapsaması</summary><table><thead><tr><th scope="col">Kanser türü</th><th scope="col">GDSC2</th><th scope="col">RNA-seq eşleşti</th><th scope="col">RNA-seq eksik</th><th scope="col">Kimlik eksik/belirsiz</th><th scope="col">Kapsama</th></tr></thead><tbody><tr><td>Non-Small Cell Lung Carcinoma</td><td>65</td><td>57</td><td>7</td><td>1</td><td>88%</td></tr><tr><td>Colorectal Carcinoma</td><td>39</td><td>33</td><td>6</td><td>0</td><td>85%</td></tr><tr><td>Small Cell Lung Carcinoma</td><td>34</td><td>28</td><td>6</td><td>0</td><td>82%</td></tr><tr><td>Melanoma</td><td>29</td><td>22</td><td>7</td><td>0</td><td>76%</td></tr><tr><td>Gastric Carcinoma</td><td>23</td><td>20</td><td>3</td><td>0</td><td>87%</td></tr><tr><td>Neuroblastoma</td><td>23</td><td>14</td><td>9</td><td>0</td><td>61%</td></tr><tr><td>B-Cell Non-Hodgkin&#x27;s Lymphoma</td><td>22</td><td>16</td><td>6</td><td>0</td><td>73%</td></tr><tr><td>Glioblastoma</td><td>22</td><td>18</td><td>4</td><td>0</td><td>82%</td></tr><tr><td>Esophageal Squamous Cell Carcinoma</td><td>20</td><td>18</td><td>2</td><td>0</td><td>90%</td></tr><tr><td>Acute Myeloid Leukemia</td><td>19</td><td>13</td><td>6</td><td>0</td><td>68%</td></tr><tr><td>Ewing&#x27;s Sarcoma</td><td>19</td><td>4</td><td>14</td><td>1</td><td>21%</td></tr><tr><td>Oral Cavity Carcinoma</td><td>18</td><td>14</td><td>4</td><td>0</td><td>78%</td></tr><tr><td>Bladder Carcinoma</td><td>17</td><td>15</td><td>2</td><td>0</td><td>88%</td></tr><tr><td>Other Solid Cancers</td><td>17</td><td>11</td><td>6</td><td>0</td><td>65%</td></tr><tr><td>T-Lymphoblastic Leukemia</td><td>17</td><td>10</td><td>7</td><td>0</td><td>59%</td></tr><tr><td>B-Lymphoblastic Leukemia</td><td>16</td><td>9</td><td>7</td><td>0</td><td>56%</td></tr><tr><td>Kidney Carcinoma</td><td>16</td><td>12</td><td>4</td><td>0</td><td>75%</td></tr><tr><td>Mesothelioma</td><td>16</td><td>7</td><td>9</td><td>0</td><td>44%</td></tr><tr><td>Other Sarcomas</td><td>15</td><td>11</td><td>4</td><td>0</td><td>73%</td></tr><tr><td>Hepatocellular Carcinoma</td><td>14</td><td>12</td><td>2</td><td>0</td><td>86%</td></tr><tr><td>Squamous Cell Lung Carcinoma</td><td>14</td><td>12</td><td>2</td><td>0</td><td>86%</td></tr><tr><td>Thyroid Gland Carcinoma</td><td>14</td><td>12</td><td>2</td><td>0</td><td>86%</td></tr><tr><td>Burkitt&#x27;s Lymphoma</td><td>13</td><td>8</td><td>5</td><td>0</td><td>62%</td></tr><tr><td>Plasma Cell Myeloma</td><td>13</td><td>13</td><td>0</td><td>0</td><td>100%</td></tr><tr><td>Cervical Carcinoma</td><td>12</td><td>11</td><td>1</td><td>0</td><td>92%</td></tr><tr><td>Glioma</td><td>11</td><td>7</td><td>4</td><td>0</td><td>64%</td></tr><tr><td>Endometrial Carcinoma</td><td>10</td><td>10</td><td>0</td><td>0</td><td>100%</td></tr><tr><td>Head and Neck Carcinoma</td><td>10</td><td>4</td><td>6</td><td>0</td><td>40%</td></tr><tr><td>Osteosarcoma</td><td>10</td><td>8</td><td>2</td><td>0</td><td>80%</td></tr><tr><td>Esophageal Carcinoma</td><td>9</td><td>7</td><td>2</td><td>0</td><td>78%</td></tr><tr><td>Chronic Myelogenous Leukemia</td><td>8</td><td>8</td><td>0</td><td>0</td><td>100%</td></tr><tr><td>Non-Cancerous</td><td>7</td><td>1</td><td>6</td><td>0</td><td>14%</td></tr><tr><td>Hodgkin&#x27;s Lymphoma</td><td>6</td><td>5</td><td>1</td><td>0</td><td>83%</td></tr><tr><td>T-Cell Non-Hodgkin&#x27;s Lymphoma</td><td>6</td><td>5</td><td>1</td><td>0</td><td>83%</td></tr><tr><td>Other Blood Cancers</td><td>5</td><td>1</td><td>4</td><td>0</td><td>20%</td></tr><tr><td>Prostate Carcinoma</td><td>5</td><td>4</td><td>1</td><td>0</td><td>80%</td></tr><tr><td>Rhabdomyosarcoma</td><td>5</td><td>4</td><td>1</td><td>0</td><td>80%</td></tr><tr><td>Biliary Tract Carcinoma</td><td>4</td><td>2</td><td>2</td><td>0</td><td>50%</td></tr><tr><td>Chondrosarcoma</td><td>4</td><td>2</td><td>2</td><td>0</td><td>50%</td></tr><tr><td>Breast Carcinoma</td><td>3</td><td>3</td><td>0</td><td>0</td><td>100%</td></tr><tr><td>Ovarian Carcinoma</td><td>2</td><td>1</td><td>1</td><td>0</td><td>50%</td></tr></tbody></table></details><p><a href="#external">Paklitaksel CTRPv2 dış doğrulama sonuçları</a>.</p></section>
+<section id="tree-benchmark"><h2>Paklitaksel · ağaç modelleri karşılaştırması</h2><p>472 GDSC2 hattı · 3 × 5 donör gruplu dış kat · AUC</p><table><thead><tr><th scope="col">Model</th><th scope="col">MAE ↓</th><th scope="col">RMSE ↓</th><th scope="col">Spearman ↑</th></tr></thead><tbody><tr><th scope="row">Ridge</th><td>0.0403</td><td>0.0494</td><td>0.3417</td></tr><tr><th scope="row">Random Forest</th><td>0.0411</td><td>0.0500</td><td>0.2974</td></tr><tr><th scope="row">XGBoost</th><td>0.0412</td><td>0.0510</td><td>0.2686</td></tr><tr><th scope="row">Doku kökeni</th><td>0.0418</td><td>0.0514</td><td>0.2629</td></tr></tbody></table><p>Ridge üç tekrarın üçünde de iki ağaç modelinden daha düşük MAE verdi. Bu karşılaştırma GDSC2 içinde yapıldı. Klinik kanıt kartlarının sırasını etkilemez.</p></section>
+<section id="deep-benchmark"><h2>Paklitaksel · derin öğrenme karşılaştırması</h2><p>472 GDSC2 hattı · 3 × 5 ortak dış donör katı · 32 → 16 → 8 birimli MLP</p><table><thead><tr><th scope="col">Model</th><th scope="col">MAE ↓</th><th scope="col">RMSE ↓</th><th scope="col">Spearman ↑</th></tr></thead><tbody><tr><th scope="row">Ridge</th><td>0.0403</td><td>0.0494</td><td>0.3417</td></tr><tr><th scope="row">Üç gizli katmanlı MLP</th><td>0.0422</td><td>0.0526</td><td>0.2379</td></tr><tr><th scope="row">Doku kökeni</th><td>0.0418</td><td>0.0514</td><td>0.2629</td></tr></tbody></table><p>GDSC2 iç karşılaştırmasında Ridge daha düşük hata verdi. Klinik kanıt kartları bu hücre hattı skorlarını kullanmaz.</p></section>
+<section id="multidrug"><h2>Çok ilaçlı hücre hattı deneyi</h2><p>427 hat · paklitaksel, SN-38, daktinomisin ve romidepsin · 0,00001–0,01 µM</p><table><thead><tr><th scope="col">Model</th><th scope="col">AUC MAE ↓</th><th scope="col">İlaç çifti sıralaması ↑</th><th scope="col">En düşük AUC eşleşmesi ↑</th></tr></thead><tbody><tr><th scope="row">İlaç başına eğitim ortalaması</th><td>0.0492</td><td>0.8055</td><td>0.7845</td></tr><tr><th scope="row">Ridge</th><td>0.0451</td><td>0.8033</td><td>0.7900</td></tr><tr><th scope="row">Çok çıktılı MLP</th><td>0.0466</td><td>0.7977</td><td>0.7767</td></tr></tbody></table><p>RNA-seq kullanan iki model AUC hatasını azalttı. Eşleştirilmiş donör bootstrap analizinde ridge, ilaç ortalamasına göre ikili sıralamada −0,22 yüzde puan (%95 aralık −0,81 ile +0,36), ilk ilaç eşleşmesinde +0,55 yüzde puan (−1,17 ile +2,26) fark verdi. MLP’nin ikili sıralama farkı −0,78 yüzde puandı (−1,42 ile −0,13).</p><p><strong>Kapsam:</strong> Dört bileşiğin GDSC2 hücre hattı sonuçları. Docking ve görüntü ölçümleri bu sıralamaya girdi olarak kullanılmadı.</p><p><a href="multidrug_benchmark/paired_uncertainty.csv">Eşleştirilmiş farklar ve belirsizlik (CSV)</a></p>
+<h3>Dış test için veri kapsamı</h3>
+<p>Mevcut CTRPv2, CCLE 2015 ve gCSI verilerinde dört ilacı birlikte kapsayan bir test paneli bulunamadı. CTRPv2’de 691 hat hem paklitaksel hem SN-38 ölçümüne sahipti. Bunların hiçbiri sabit modelin doz penceresini iki ilaç için birden karşılamadı. Daha dar 0,002–0,010 µM penceresinde iki ilaç için 686 hat yalnızca ölçülen doz koşullarını sağladı. RNA-seq ve donör denetiminden sonraki sonuçlar aşağıdadır.</p>
+<p><a href="external_multidrug_audit/coverage.csv">Kaynağa göre bileşik kapsamı (CSV)</a> ·
+<a href="external_multidrug_audit/ctrp_dose_grids.csv">Ölçülmüş CTRPv2 dozları (CSV)</a></p>
+<h3>Paklitaksel ve SN-38 dış testi</h3>
+<p>0,002–0,010 µM aralığında 466 GDSC2 hattı ile eğitim, 342 yeni donörden 344 CTRPv2 hattı ile test.</p>
+<table><thead><tr><th>Model</th><th>AUC MAE</th><th>Sıra doğruluğu</th></tr></thead>
+<tbody><tr><td>GDSC2 ilaç ortalaması</td><td>0,2492</td><td>%21,5</td></tr>
+<tr><td>Ridge</td><td>0,2240</td><td>%23,5</td></tr>
+<tr><td>Çok çıktılı MLP</td><td>0,2409</td><td>%28,5</td></tr></tbody></table>
+<p>Dış testte modellerin sıralama doğruluğu düşük kaldı. İki taramada ölçülen aynı 281 hattın 133’ünde daha düşük AUC veren ilaç değişti. Bu ortak hatlar dış performans hesabına alınmadı.</p>
+<p><a href="two_drug_external/metrics.csv">Dış test metrikleri (CSV)</a> ·
+<a href="two_drug_external/paired_uncertainty.csv">Eşleştirilmiş belirsizlik (CSV)</a> ·
+<a href="two_drug_external/shared_line_diagnostic.csv">Ortak hat kontrolü (CSV)</a></p>
+<h3>Donörleri ayrı tutarak AUC kalibrasyonu</h3>
+<p>281 ortak hattan öğrenilen ilaç başına sabit AUC düzeltmesi 344 ayrı test hattına uygulandı. İlaç ortalaması %78,5, ridge %77,3 ve MLP %70,3 sıralama doğruluğu verdi. Kalibre edilmiş referans her hatta paklitakseli öne koydu. Ridge sayısal AUC hatasını azalttı, ancak sıralama kazanımı gösterilmedi.</p>
+<p><a href="two_drug_calibration/metrics.csv">Kalibrasyon metrikleri (CSV)</a> ·
+<a href="two_drug_calibration/comparisons.csv">Donör bazında fark aralıkları (CSV)</a></p>
+<h3>Hücre hattına özgü ilaç farkını ayırt etme</h3>
+<p>SN-38 ölçümde 74 hatta, paklitaksel 270 hatta daha düşük AUC verdi. Daha küçük grubun yakalanma oranı ayrıca ölçüldü.</p>
+<table><thead><tr><th>Model</th><th>AUROC</th><th>Dengeli doğruluk</th><th>SN-38 yakalama</th></tr></thead>
+<tbody><tr><td>İlaç ortalaması</td><td>0,500</td><td>%50,0</td><td>0/74</td></tr>
+<tr><td>Ridge</td><td>0,595</td><td>%56,1</td><td>14/74</td></tr>
+<tr><td>MLP</td><td>0,586</td><td>%57,6</td><td>26/74</td></tr></tbody></table>
+<p><a href="two_drug_discrimination/metrics.csv">Ayırt etme metrikleri ve belirsizlik (CSV)</a></p>
+<h3>PRISM üçüncü tarama testi</h3>
+<p>HTS002 serisinde her iki ilaç için ölçülmüş dozlar ortak pencereyi karşıladı. GDSC2 ve önceki CTRPv2 donörleri dışlanınca 41 hat kaldı. 40 hatta SN-38, bir hatta paklitaksel daha düşük AUC verdi. Bu dağılımla modelin iki grubu ayırma performansı güvenilir biçimde doğrulanamadı.</p>
+<p><a href="prism_two_drug_audit/coverage.csv">PRISM kapsamı (CSV)</a> · <a href="prism_two_drug_test/frozen_offset/metrics.csv">Keşifsel sonuçlar (CSV)</a></p>
+<h3>Alternatif ilaç çiftlerinin veri kapsamı</h3>
+<p>GDSC2 ve CTRPv2’de 68 eşleşen bileşikten 2.278 çift tarandı. 72 çift, en az 100 GDSC2 aday donörü ve 186 eğitim dışı CTRPv2 aday donörüyle ön elemeden geçti. GDSC2 ham dozları ve yanıt sınıf sayıları henüz doğrulanmadı.</p>
+<p><a href="alternative_pair_audit/shortlist.csv">Ön elemeden geçen çiftler (CSV)</a> · <a href="alternative_pair_audit/pairs.csv">Tüm çiftlerin kapsamı (CSV)</a></p>
+<h3>Öne çıkan dört çiftin ham ölçüm denetimi</h3>
+<p>0,002–0,010 µM penceresinde GDSC2 ham verisinde dört çift için de geçerli eğitim etiketi sayısı sıfırdı. CTRPv2 ölçümlerinde iki ilaç sırası da gözlendi. 0,002–0,020 µM penceresi GDSC2’de plaka düzeyinde adaydır.</p>
+<p><a href="alternative_pair_raw_audit/gdsc_plate_windows.csv">Ham plaka doz kapsamı (CSV)</a> · <a href="alternative_pair_raw_audit/class_counts.csv">Donör bazında iki sıra yönü (CSV)</a></p>
+<h3>Geniş pencerede eşlenik donör kapsamı</h3>
+<p>0,002–0,020 µM aralığında dört çiftte de eğitim etiketi oluştu. AZD7762–tanespimisin 232 GDSC2 eğitim adayı ve 573 donör örtüşmesiz CTRPv2 adayıyla en büyük eğitim grubuna sahip. Önceki iki ilaçlı kohortlar da çıkarılırsa bu çift için 26 CTRPv2 donörü kalıyor.</p>
+<p><a href="alternative_wide_auc/class_counts.csv">Eğitim ve test adaylarında ölçülen sıra yönleri (CSV)</a></p>
+<h3>AZD7762–tanespimisin keşifsel dış testi</h3>
+<p>232 GDSC2 donörüyle eğitim ve donör örtüşmesi olmayan 573 CTRPv2 donöründe değerlendirme yapıldı.</p>
+<table><thead><tr><th>Model</th><th>AUC MAE</th><th>Sıra doğruluğu</th><th>AUROC</th><th>Tanespimisin yakalama</th></tr></thead>
+<tbody><tr><td>İlaç ortalaması</td><td>0,0695</td><td>%67,9</td><td>0,500</td><td>0/184</td></tr>
+<tr><td>Ridge</td><td>0,0742</td><td>%67,7</td><td>0,576</td><td>4/184</td></tr>
+<tr><td>MLP</td><td>0,0733</td><td>%67,9</td><td>0,575</td><td>0/184</td></tr></tbody></table>
+<p>İki modelde de sıfır eşiğindeki sıralama doğruluğu basit referansı geçmedi. Önceki çift çalışmalarında bulunmayan 26 donörün yalnızca dördünde tanespimisin daha düşük AUC verdi.</p>
+<p><a href="azd7762_tanespimycin/full/metrics.csv">Tam test (CSV)</a> · <a href="azd7762_tanespimycin/novel/metrics.csv">Önceki çalışmalara göre yeni donör alt grubu (CSV)</a></p>
+<h3>AUC farkının doğrudan tahmini</h3>
+<p>Aynı 232 eğitim ve 573 test donöründe Ridge AUROC’si 0,576’da kaldı. MLP, ayrı AUC hedeflerinde 0,575, doğrudan fark hedefinde 0,573 AUROC verdi. Tanespimisin lehine 184 ölçümün Ridge ile 4’ü ve MLP ile hiçbiri sıfır eşiğinde yakalandı.</p>
+<p><a href="azd7762_direct_contrast/metrics.csv">Sonuçlar (CSV)</a> · <a href="azd7762_direct_contrast/comparisons.csv">Eşleştirilmiş farklar (CSV)</a></p>
+<h3>Taramalar arası sabit AUC düzeltmesi</h3>
+<p>169 aynı hücre hattından hesaplanan ilaç başına düzeltme, donör örtüşmesi olmayan 573 CTRPv2 hattında uygulandı. Tanespimisin eşleşmesi Ridge için 4/184’ten 18/184’e, MLP için 0/184’ten 3/184’e çıktı. Kalibre edilmiş ilaç ortalaması en düşük AUC hatasını verdi.</p>
+<p><a href="azd7762_calibration/metrics.csv">Kalibrasyon metrikleri (CSV)</a> · <a href="azd7762_calibration/comparisons.csv">Eşleştirilmiş farklar (CSV)</a></p>
+<h3>İkinci ilaç çiftinde PRISM kapsamı</h3>
+<p>Ortak dozları karşılayan PRISM grubunda önceki donörler çıkarılınca tek yeni donör kaldı. Aynı hücre hattında yapılan ölçüm karşılaştırması, PRISM ile GDSC2 arasındaki AUC kaymasının CTRPv2 düzeltmesinden daha büyük olduğunu gösterdi.</p>
+<p><a href="azd7762_prism_audit/coverage.csv">Donör kapsamı (CSV)</a> · <a href="azd7762_prism_audit/matched_offset_diagnostic.csv">Aynı hat ölçüm farkları (CSV)</a></p></section>
+<section id="external"><h2>Paklitaksel · CTRPv2 dış doğrulama</h2><p>GDSC2 modeli 472 hatla sabitlendi. CTRPv2 yanıtları eğitim ve model seçimi dışında tutuldu.</p><table><thead><tr><th scope="col">Test kapsamı</th><th scope="col">Hücre hattı</th><th scope="col">Model</th><th scope="col">Spearman</th></tr></thead><tbody><tr><td>Yeni hat ve donör</td><td>398</td><td>Doku kökeni</td><td>0.375</td></tr><tr><td>Yeni hat ve donör</td><td>398</td><td>RNA-seq + ridge</td><td>0.499</td></tr><tr><td>Yeni hat ve donör</td><td>398</td><td>Doku + RNA-seq + ridge</td><td>0.437</td></tr><tr><td>Yeni hat, donör bilinmiyor</td><td>0</td><td>Doku kökeni</td><td>—</td></tr><tr><td>Yeni hat, donör bilinmiyor</td><td>0</td><td>RNA-seq + ridge</td><td>—</td></tr><tr><td>Yeni hat, donör bilinmiyor</td><td>0</td><td>Doku + RNA-seq + ridge</td><td>—</td></tr><tr><td>GDSC2 eğitiminde örtüşme</td><td>367</td><td>Doku kökeni</td><td>0.391</td></tr><tr><td>GDSC2 eğitiminde örtüşme</td><td>367</td><td>RNA-seq + ridge</td><td>0.581</td></tr><tr><td>GDSC2 eğitiminde örtüşme</td><td>367</td><td>Doku + RNA-seq + ridge</td><td>0.546</td></tr></tbody></table><h3>Yeni hat ve donörlerde doku kökeni modeline göre fark</h3><table><thead><tr><th scope="col">Model</th><th scope="col">Spearman farkı</th><th scope="col">%95 bootstrap alt</th><th scope="col">%95 bootstrap üst</th></tr></thead><tbody><tr><td>RNA-seq + ridge</td><td>0.124</td><td>0.049</td><td>0.203</td></tr><tr><td>Doku + RNA-seq + ridge</td><td>0.063</td><td>0.018</td><td>0.108</td></tr></tbody></table><p>Pozitif fark RNA-seq eklenen model lehinedir. Doz protokolleri farklı olduğu için değerlendirme duyarlılık sıralamasına dayanır.</p></section>
+<section id="common-auc"><h2>Paklitaksel · ortak dozda sayısal AUC</h2><p>0,002–0,010 µM · 472 GDSC2 eğitim hattı · 391 bağımsız CTRPv2 test hattı</p><table><thead><tr><th scope="col">Model</th><th scope="col">MAE ↓</th><th scope="col">RMSE ↓</th><th scope="col">Ortalama sapma</th><th scope="col">Spearman ↑</th></tr></thead><tbody><tr><td>GDSC2 genel ortalaması</td><td>0.288</td><td>0.363</td><td>0.246</td><td>—</td></tr><tr><td>Doku kökeni</td><td>0.303</td><td>0.374</td><td>0.265</td><td>0.318</td></tr><tr><td>RNA-seq + ridge</td><td>0.292</td><td>0.353</td><td>0.263</td><td>0.456</td></tr><tr><td>Doku + RNA-seq + ridge</td><td>0.312</td><td>0.380</td><td>0.277</td><td>0.378</td></tr></tbody></table><p>Pozitif sapma, tahminin ölçümden ortalama ne kadar yüksek olduğunu gösterir. Ridge sıralama sinyalini korudu. Sayısal tahminler CTRPv2’de yukarı kaydı ve ridge ortalama mutlak hatada GDSC2 genel ortalamasını geçemedi.</p></section>
+<section id="auc-calibration"><h2>Paklitaksel · CTRPv2 sayısal AUC kalibrasyonu</h2><p>0,002–0,010 µM · kalibrasyon 354 hat · değerlendirme 391 farklı hat</p><p>Düzeltme, GDSC2 ile örtüşen hatların CTRPv2 ölçümlerinden öğrenildi. Değerlendirme hatları ve donörleri kalibrasyon dışında kaldı.</p><table><thead><tr><th scope="col">Model</th><th scope="col">MAE ↓</th><th scope="col">RMSE ↓</th><th scope="col">Ortalama sapma</th><th scope="col">Spearman ↑</th></tr></thead><tbody><tr><td>GDSC2 genel ortalaması</td><td>0.288</td><td>0.363</td><td>0.246</td><td>—</td></tr><tr><td>CTRPv2 kalibrasyon medyanı</td><td>0.221</td><td>0.267</td><td>-0.019</td><td>—</td></tr><tr><td>Kalibrasyonsuz ridge</td><td>0.292</td><td>0.353</td><td>0.263</td><td>0.456</td></tr><tr><td>Ridge + ortalama sapma düzeltmesi</td><td>0.196</td><td>0.238</td><td>-0.035</td><td>0.456</td></tr><tr><td>Ridge + sabit ve eğim düzeltmesi</td><td>0.190</td><td>0.233</td><td>-0.023</td><td>0.456</td></tr></tbody></table><h3>Aynı test hatlarında MAE farkı</h3><p>Negatif fark kalibre modelde daha düşük hata anlamına gelir.</p><table><thead><tr><th scope="col">Model</th><th scope="col">Karşılaştırma</th><th scope="col">MAE farkı</th><th scope="col">%95 bootstrap aralığı</th></tr></thead><tbody><tr><td>Ridge + ortalama sapma düzeltmesi</td><td>Kalibrasyonsuz ridge</td><td>-0.096</td><td>-0.120 ile -0.072</td></tr><tr><td>Ridge + ortalama sapma düzeltmesi</td><td>CTRPv2 kalibrasyon medyanı</td><td>-0.025</td><td>-0.033 ile -0.017</td></tr><tr><td>Ridge + sabit ve eğim düzeltmesi</td><td>Kalibrasyonsuz ridge</td><td>-0.102</td><td>-0.125 ile -0.079</td></tr><tr><td>Ridge + sabit ve eğim düzeltmesi</td><td>CTRPv2 kalibrasyon medyanı</td><td>-0.030</td><td>-0.044 ile -0.017</td></tr></tbody></table><p>Ana düzeltme, ham ridge tahminine -0.298 ekler. Sabit ve eğim düzeltmesi ikincil analizdir.</p><p>Bu geriye dönük değerlendirmede daha önce kullanılmış CTRPv2 test grubu yeniden analiz edildi. Bağımsız bir üçüncü taramada doğrulama bekliyor.</p></section>
+<section id="third-screen"><h2>Paklitaksel · üçüncü tarama uygunluğu</h2>
+<p>CCLE 2015 · sabit AUC penceresi 0,002–0,010 µM</p>
+<dl><dt>Paklitaksel kaydı</dt><dd>503</dd>
+<dt>DepMap ile benzersiz eşleşme</dt><dd>488</dd>
+<dt>Önceki verilerde olmayan hat ve donör, RNA-seq mevcut</dt><dd>27</dd>
+<dt>Doz penceresinin tamamını kapsayan kayıt</dt><dd>0</dd>
+<dt>Sabit modelle sayısal teste uygun kayıt</dt><dd>0</dd></dl>
+<p>CCLE’de en düşük ölçülen paklitaksel dozu 0,0025 µM. Bu tarama için
+sabit AUC penceresinde sayısal doğrulama sonucu üretilemedi.</p></section>
+<section id="gcsi"><h2>Paklitaksel · gCSI üçüncü tarama</h2>
+<p>550 doz–yanıt eğrisi · 496 örnek etiketi · RNA-seq bulunan 23 yeni hat</p>
+<dl><dt>0,002–0,010 µM penceresini çevreleyen eğri</dt><dd>550</dd>
+<dt>Pencere içinde en az iki doz ölçümü</dt><dd>0</dd>
+<dt>Sabit modelle sayısal teste uygun yeni hat</dt><dd>0</dd></dl>
+<p>gCSI eğrilerinde pencere içinde tek ölçülmüş doz vardı. Sabit analiz koşulları
+korunduğu için bu kaynakta sayısal test puanı hesaplanmadı.</p></section>
+</details>
+<details class="workspace-group" id="structure-evidence"><summary>İlaç proteine nasıl oturuyor ve buna ne kadar güvenebiliriz?</summary><p>Önce paklitakselin tübüline tutunduğu deneysel yapıya baktık. Sonra bilgisayara ilacın duruşunu tahmin ettirip bilinen duruşla karşılaştırdık. 6WVR yapısındaki ilk dokuz aramanın yalnız birinde en yüksek puanlı duruş 2 Å yakınlığa ulaştı. Bu yüzden yüksek puanı bağlanma gücü saymıyoruz. Aşağıda gerçek ve tahmini duruşu üst üste görebilirsin.</p>
+<section><h2>İlaç yapıları ve geçiş kanıtı</h2><p>PubChem taksan yapıları kaynak kayıtlarıyla gösteriliyor.</p><p><strong>Geçiş sıralaması için veri eksik.</strong> Adayları karşılaştırmak için aynı tümör bağlamında, aynı protokol veya ölçüm koşullarında elde edilen ilaca özgü doku geçirgenliği ya da tümör maruziyeti ve bunların belirsizliği gerekir.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3914635/">Katı tümörlerde ilaç taşınımı üzerine literatür</a></p><div class="structures">
+<article><h3>Paklitaksel</h3><img loading="lazy" alt="Paklitaksel 2B molekül yapısı" src="data:image/png;base64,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"><p>C₄₇H₅₁NO₁₄<br><a href="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/36314/PNG" target="_blank" rel="noopener">2B yapı</a> · <a href="https://pubchem.ncbi.nlm.nih.gov/compound/36314" target="_blank" rel="noopener">PubChem CID 36314</a></p></article><article><h3>Dosetaksel</h3><img loading="lazy" alt="Dosetaksel 2B molekül yapısı" src="data:image/png;base64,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"><p>C₄₃H₅₃NO₁₄<br><a href="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/148124/PNG" target="_blank" rel="noopener">2B yapı</a> · <a href="https://pubchem.ncbi.nlm.nih.gov/compound/148124" target="_blank" rel="noopener">PubChem CID 148124</a></p></article><article><h3>Kabazitaksel</h3><img loading="lazy" alt="Kabazitaksel 2B molekül yapısı" src="data:image/png;base64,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"><p>C₄₅H₅₇NO₁₄<br><a href="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/9854073/PNG" target="_blank" rel="noopener">2B yapı</a> · <a href="https://pubchem.ncbi.nlm.nih.gov/compound/9854073" target="_blank" rel="noopener">PubChem CID 9854073</a></p></article></div></section>
+<section id="binding-scenario"><h2>Protein yapısı ve hedef doluluğu · araştırma senaryosu</h2>
+<p><a href="https://www.rcsb.org/structure/6WVR">RCSB PDB 6WVR’de paklitaksel–mikrotübül kompleksini 3B incele</a>. Bu deneysel yapı sığır tübülinine aittir. Vaka moleküler kaydı hastaya özgü protein dizisi veya yapı üretmez.</p>
+<p>Bu hesap, taşınım modelinin sonundaki normalize alanı varsayılan başlangıç serbest dış konsantrasyonuyla ölçekler. Vokseldeki değer serbest hedef-bölgesi konsantrasyonu olarak varsayılır. Tek tip bağlanma yeri ve anlık denge için doluluk <strong>C<sub>serbest</sub> / (C<sub>serbest</sub> + K<sub>d</sub>)</strong> olarak hesaplanır.</p>
+<form id="occupancyForm">
+<div class="parameters">
+<label>Taşınım senaryosu <select name="scenario"><option value="0">Düşük geçirgenlik</option><option value="1">Yüksek geçirgenlik</option></select></label>
+<label>Başlangıç serbest dış konsantrasyonu · alt (µM) <input name="free" type="number" min="0" step="any" required></label>
+<label>Başlangıç serbest dış konsantrasyonu · üst (µM, isteğe bağlı) <input name="freeUpper" type="number" min="0" step="any"></label>
+<label>K<sub>d</sub> · alt (µM) <input name="kd" type="number" min="0" step="any" required></label>
+<label>K<sub>d</sub> · üst (µM, isteğe bağlı) <input name="kdUpper" type="number" min="0" step="any"></label>
+</div><button type="submit">Senaryo doluluğunu hesapla</button>
+</form>
+<p><small>Üst sınır boşsa alt değer sabit alınır. Aralık, girilen varsayımların uçlarını gösterir.</small></p>
+<details><summary>Paklitaksel için ölçüm kaynakları</summary>
+<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2111958/">Polimerleşmiş tübüline bağlanma</a> · in vitro deneyde görünür bağlanma sabiti.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4176609/">İnsan meme tümörü biyopsisinde paklitaksel</a> · toplam doku ölçümü. Modelin başlangıç serbest dış konsantrasyonu alanına karşılık gelmez.</li></ul>
+</details>
+<p id="occupancyResult" role="status">Hesaplamak için taşınımı çalıştır ve senaryo parametrelerini gir.</p>
+<small>Geometri, difüzyon ve geçirgenlik taşınım alanını etkiler. Hücre içine geçiş, hedef miktarı, bağlanmanın taşınıma geri etkisi ve hücre öldürme bu hesapta modellenmez.</small>
+</section>
+<section id="redocking"><h2>Paklitaksel · deneysel pozla docking karşılaştırması</h2>
+<p>6WVR, zincir B · bilinen bağlanma cebi · 62 ağır atom · AutoDock Vina 1.2.7</p>
+<table><thead><tr><th scope="col">Arama</th><th scope="col">Tohum 144</th><th scope="col">Tohum 391</th>
+<th scope="col">Tohum 703</th><th scope="col">Tüm pozlar içindeki en küçük RMSD</th></tr></thead><tbody><tr><th scope="row">Kısa arama · konformer 771</th><td>4.165</td><td>6.897</td><td>7.798</td><td>4.165</td></tr><tr><th scope="row">Genişletilmiş · konformer 771</th><td>1.997</td><td>7.343</td><td>6.810</td><td>1.997</td></tr><tr><th scope="row">Daha kapsamlı · konformer 1772</th><td>8.138</td><td>4.288</td><td>5.364</td><td>4.288</td></tr></tbody></table>
+<p>Tohum sütunları en yüksek skorlu pozun deneysel yapıya olan uzaklığını Å biriminde gösterir. 2 Å eşiğini dokuz aramanın yalnızca biri karşıladı.</p>
+<canvas id="dockingOverlay" width="700" height="360" aria-label="Deneysel paklitaksel ve en yüksek Vina skorlu pozun aynı koordinat çerçevesindeki örtüşmesi"></canvas>
+<label>Örtüşmeyi döndür <input id="dockingRotation" type="range" min="0" max="360" value="35"></label>
+<p>Yeşil düz çizgiler deneysel ligand. Pembe kesikli çizgiler tüm koşular içindeki en iyi Vina skorlu poz (RMSD 4,288 Å). Pozlar yeniden hizalanmadı.</p>
+<p><a href="docking/results/experimental_6WVR_B.sdf">Deneysel poz (SDF)</a> ·
+<a href="docking/results/top_scored_pose.sdf">En iyi skorlu poz (SDF)</a> ·
+<a href="docking/results/closest_pose.sdf">Deneye en yakın poz (SDF)</a></p>
+<small>Deneysel pozdan başlatılan yerel kontrol bağımsız aramaya dahil değildir. Docking skoru hedef doluluğuna veya klinik etkiye çevrilmez.</small></section>
+<section id="controlled-redocking"><h2>Docking · konformer ve puanlama kontrolü</h2>
+<p>Aynı cep, aynı arama bütçesi ve aynı üç Vina tohumu. Başlangıç konformeri ve puanlama yöntemi ayrı deneylerde değiştirildi.</p>
+<table><thead><tr><th scope="col">Arama</th><th scope="col">En iyi skorlu poz ≤2 Å</th><th scope="col">Üç tohumun ilk poz RMSD’si (Å)</th></tr></thead><tbody><tr><th scope="row">Vina · konformer 771</th><td>1/3</td><td>1.997 / 7.343 / 6.810</td></tr><tr><th scope="row">Vina · konformer 1772</th><td>0/3</td><td>8.877 / 9.330 / 6.459</td></tr><tr><th scope="row">Vinardo · konformer 771</th><td>0/3</td><td>7.146 / 7.375 / 6.195</td></tr></tbody></table>
+<p>İki Vina konformerinin 54 sabit pozu yeniden puanlandığında, Vina ve Vinardo aynı 1,997 Å pozu ilk sıraya koydu. İkinci konformer 2 Å yakınlığında poz üretmedi.</p>
+<p><a href="docking/controlled_results/fixed_scores.csv">Sabit poz puanları (CSV)</a> ·
+<a href="docking/controlled_results/summary.csv">Yeniden sıralama özeti (CSV)</a></p>
+<small>Sonuçlar 6WVR yapısındaki bilinen cep ve bu ayarlar için geçerlidir.</small></section>
+<section id="ensemble-redocking"><h2>Docking · çok konformerli arama</h2>
+<p>Aynı 6WVR cebi, altı eşleşmiş arama tohumu ve aynı nominal toplam arama tavanı.</p>
+<table><thead><tr><th scope="col">Arama</th><th scope="col">Üretilen poz</th><th scope="col">İlk poz ≤2 Å</th>
+<th scope="col">İlk 9 pozda ≤2 Å</th><th scope="col">İlk poz medyan RMSD (Å)</th>
+<th scope="col">Tüm adaylarda en düşük RMSD (Å)</th></tr></thead><tbody><tr><th scope="row">Tek konformer</th><td>54</td><td>0/6</td><td>0/6</td><td>3.619</td><td>3.099</td></tr><tr><th scope="row">Dört konformer</th><td>215</td><td>0/6</td><td>0/6</td><td>5.362</td><td>3.265</td></tr></tbody></table>
+<p>Dört başlangıç konformeri daha çok poz üretti. Aday havuzunun tamamında da 2 Å eşiğini karşılayan poz bulunmadı.</p>
+<p><a href="docking/ensemble_results/summary.csv">Tohum bazında sonuçlar (CSV)</a> ·
+<a href="docking/ensemble_results/poses.csv">Tüm pozların metrikleri (CSV)</a></p></section>
+<section id="receptor-redocking">
+<h2>Paklitaksel için iki deneysel yapı</h2>
+<p>Aynı başlangıç konformeri ve altı eşleşmiş arama tohumu kullanıldı. Her yapı kendi deneysel pozuyla karşılaştırıldı.</p>
+<table><thead><tr><th>Yapı</th><th>İlk poz ≤ 2 Å</th><th>Herhangi bir poz ≤ 2 Å</th><th>En düşük RMSD</th></tr></thead>
+<tbody><tr><td>6WVR</td><td>0/6</td><td>0/6</td><td>3,10 Å</td></tr>
+<tr><td>5SYF</td><td>1/6</td><td>1/6</td><td>1,28 Å</td></tr></tbody></table>
+<p>5SYF’de tek tekrar yakın poz buldu. Tür, zincir çevresi ve arama kutusu boyutu da iki yapı arasında değişti.</p>
+<p><a href="docking/receptor_results/summary.csv">Tohum sonuçları (CSV)</a> ·
+<a href="docking/receptor_results/poses.csv">Poz metrikleri (CSV)</a></p>
+<h3>Ortak arama kutusu kontrolü</h3>
+<p>Bağlanma cebindeki 53 eşleşen C-alfa atomuyla hizalamadan sonra iki yapı için aynı kutu kullanıldı. 6WVR 0/6 sonucu birebir tekrarladı. 5SYF 1/6 aramada 1,62 Å RMSD ile yakın poz buldu. Başarılı tekrar, önceki deneydeki 4021 yerine 6073 oldu.</p>
+<p><a href="docking/common_box_results/summary.csv">Ortak kutu sonuçları (CSV)</a> ·
+<a href="docking/common_box_results/alignment.json">Hizalama ayrıntıları (JSON)</a></p>
+<h3>Kutu merkezi ve boyutuna duyarlılık</h3>
+<p>5SYF koordinatları sabitken kutu merkezi ile boyutu ayrı ayrı değiştirildi.</p>
+<table><thead><tr><th>Merkez / boyut</th><th>İlk poz ≤ 2 Å</th><th>İlk 9 içinde ≤ 2 Å</th></tr></thead>
+<tbody><tr><td>Ortak / ortak</td><td>1/6</td><td>1/6</td></tr>
+<tr><td>Ortak / yerel</td><td>0/6</td><td>1/6</td></tr>
+<tr><td>Yerel / ortak</td><td>1/6</td><td>1/6</td></tr>
+<tr><td>Yerel / yerel</td><td>1/6</td><td>2/6</td></tr></tbody></table>
+<p>En yakın poz 1,17 Å RMSD verdi. Her koşulda en çok bir tekrar yakın pozu ilk sıraya koydu.</p>
+<p><a href="docking/box_geometry_results/summary.csv">Kutu koşullarına göre sonuçlar (CSV)</a> ·
+<a href="docking/box_geometry_results/settings.json">Kutu ayarları (JSON)</a></p>
+</section>
+</details>
+</main>
+</div>
+<script src="porous_transport.js?v=10"></script>
+<script src="permeability_fit.js"></script>
+<script src="spread_display.js?v=8"></script>
+<script src="volume_view.js"></script>
+<script src="case_overlay.js?v=8"></script>
+<script>
+const ui = Object.fromEntries([...document.querySelectorAll('[id]')].map(node => [node.id,node]));
+let image = null, mask = null, imageNiftiFile = null;
+const volumeView = new VolumeView(ui.surface);
+let compoundVolume = null;
+function showCompoundVolume(item, field, previewImage=null, focus=true) {
+  compoundVolume = {item, field, previewImage};
+  readerMain.dataset.reviewScene=previewImage ? "synthetic" : "visible";
+  const mode = document.getElementById("surfaceMode");
+  mode.options[1].disabled = false;
+  mode.options[1].textContent = field.label;
+  mode.value = "0";
+  if (focus) {
+    document.getElementById("surfaceCut").value = "55";
+    ui.slice.max=item.dims[2]-1;
+    ui.slice.value=inspectSpread(field,normalizedSpreadThreshold(),item.dims).bestSlice;
+  }
+  update(false);
+  ui.surfaceDetails.open=true;
+  drawSurface();
+  if (focus) ui.scan.scrollIntoView({block:"center"});
+}
+document.addEventListener("onco-imaging-change",()=>{
+  compoundVolume = null;
+  drawSurface();
+});
+const uploaded = {image:false,mask:false};
+const format = n => n.toLocaleString('tr-TR',{maximumFractionDigits:2});
+function parse(buffer) {
+  const view = new DataView(buffer);
+  if (view.byteLength < 352) throw Error('NIfTI başlığı eksik.');
+  const le = view.getInt32(0,true) === 348;
+  const int = n => view.getInt16(n,le), float = n => view.getFloat32(n,le);
+  if (view.getInt32(0,le)!==348 || view.getUint32(344,false)!==0x6e2b3100 || int(40)!==3)
+    throw Error('Tek dosyalı 3B NIfTI-1 gerekli.');
+  const dims=[42,44,46].map(int), size=dims.reduce((a,b)=>a*b,1);
+  const enc={2:[1,'getUint8'],4:[2,'getInt16'],8:[4,'getInt32'],16:[4,'getFloat32'],64:[8,'getFloat64'],256:[1,'getInt8'],512:[2,'getUint16'],768:[4,'getUint32']}[int(70)];
+  const offset=float(108), slope=float(112)||1, bias=float(112)?float(116):0;
+  if (!enc || dims.some(n=>n<1||n>2048) || size>64000000 || !Number.isInteger(offset) || offset<352 || offset+size*enc[0]>buffer.byteLength)
+    throw Error('NIfTI veri biçimi veya boyutu desteklenmiyor.');
+  let affine=null;
+  const unit={1:1000,2:1,3:0.001}[view.getUint8(123)&7];
+  if(int(254)>0) affine=[0,1,2].map(i=>[0,1,2,3].map(j=>float(280+16*i+4*j)));
+  else if(int(252)>0) {
+    let [b,c,d]=[256,260,264].map(float);
+    const norm=Math.hypot(b,c,d);
+    if(norm>1){b/=norm;c/=norm;d/=norm;}
+    const a=Math.sqrt(Math.max(0,1-b*b-c*c-d*d));
+    const [x,y,z]=[80,84,88].map(float);
+    const q=z*(float(76)<0?-1:1);
+    affine=[[1-2*(c*c+d*d),2*(b*c-a*d),2*(b*d+a*c)],
+      [2*(b*c+a*d),1-2*(b*b+d*d),2*(c*d-a*b)],
+      [2*(b*d-a*c),2*(c*d+a*b),1-2*(b*b+c*c)]]
+      .map((row,i)=>[row[0]*x,row[1]*y,row[2]*q,float(268+4*i)]);
+  }
+  const spacingMm=unit?[80,84,88].map(n=>float(n)*unit):null;
+  if(affine && unit) affine=affine.map(row=>row.map(v=>unit*v));
+  else affine=null;
+  const values=new Float32Array(size);
+  for(let i=0;i<size;i++) values[i]=view[enc[1]](offset+i*enc[0],le)*slope+bias;
+  return {dims,values,affine,spacingMm};
+}
+async function read(file) {
+  if(!/\.nii(?:\.gz)?$/i.test(file.name))throw Error('Bu ekran 3B .nii veya .nii.gz dosyası açar. Tek bir ekran görüntüsünden üç boyutlu hacim ölçülemez.');
+  const stream=file.stream();
+  if(!file.name.toLowerCase().endsWith('.gz')) {
+    if(file.size>210000000) throw Error('Dosya çok büyük.');
+    return parse(await file.arrayBuffer());
+  }
+  if(!globalThis.DecompressionStream) throw Error('Bu tarayıcı .nii.gz açamıyor. .nii dosyası seç.');
+  const reader=stream.pipeThrough(new DecompressionStream('gzip')).getReader();
+  const chunks=[];let size=0;
+  for(;;){const {done,value}=await reader.read();if(done)break;
+    size+=value.length;if(size>210000000){await reader.cancel();throw Error('Açılan dosya çok büyük.');}chunks.push(value);}
+  return parse(await new Blob(chunks).arrayBuffer());
+}
+function voxelVolume(affine) {
+  if(!affine || affine.flat().some(value=>!Number.isFinite(value)))return 0;
+  const [[a,b,c],[d,e,f],[g,h,i]]=affine;
+  return Math.abs(a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g));
+}
+function match(a,b){
+  return a.dims.every((n,i)=>n===b.dims[i]) && voxelVolume(a.affine)>0 && voxelVolume(b.affine)>0 &&
+    a.affine.every((row,i)=>row.every((v,j)=>Number.isFinite(v)&&Math.abs(v-b.affine[i][j])<.001));
+}
+function measure(item){
+  const {dims:[nx,ny],values,affine}=item;
+  const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],sum=[0,0,0];
+  let count=0;
+  for(let i=0;i<values.length;i++){
+    if(values[i]!==0&&values[i]!==1) throw Error('Maske yalnızca 0 ve 1 değerlerini içermeli.');
+    if(!values[i])continue;
+    count++;const point=[i%nx,Math.floor(i/nx)%ny,Math.floor(i/(nx*ny))];
+    point.forEach((n,j)=>{lo[j]=Math.min(lo[j],n);hi[j]=Math.max(hi[j],n);sum[j]+=n;});
+  }
+  return {count,lo,hi,sum,affine};
+}
+function fieldForSlice(item){
+  if (compoundVolume) return compoundVolume.item===item ? compoundVolume.field : null;
+  return exposure?.viewFields[Number(ui.coverScenario.value)] || null;
+}
+function drawSurface(){
+  const mode = document.getElementById("surfaceMode");
+  const preview = !mask ? globalThis.getDraftVolume?.() : null;
+  const selected = compoundVolume?.item || mask || preview;
+  const fields = compoundVolume ? [compoundVolume.field, null] : exposure?.viewFields;
+  mode.options[1].disabled = !fields?.[0];
+  mode.options[1].textContent = compoundVolume ? compoundVolume.field.label : "Yayılım A";
+  mode.options[2].disabled = !fields?.[1];
+  if (mode.selectedOptions[0].disabled) mode.value = "shape";
+  const activeField = fields?.[Number(mode.value)] || null;
+  volumeView.setVolume(selected);
+  volumeView.setField(activeField);
+  ui.rotation.disabled = !volumeView.points.length;
+  const threshold = normalizedSpreadThreshold();
+  ui.coverLevel.textContent = "%" + format(100*threshold);
+  const stats = activeField && inspectSpread(activeField,threshold,selected.dims);
+  ui.surfaceNote.textContent = activeField
+    ? activeField.label + (stats.total
+      ? " · Turuncu: seçili eşiğe ulaşan hacim %" + format(100*stats.total/activeField.values.length) + "."
+      : " · Seçili eşikte turuncu bölge yok.") +
+      " Lacivert: eşik altı. İç kesit kaydırıcısı dış katmanı açar. Modelde ulaşılan tepe: %" + format(stats.peak*100) + "."
+    : preview ? "Mor yüzey otomatik veya elle oluşturulan inceleme taslağı." :
+      selected ? "Yeşil yüzey işaretli bölgenin sınırı." : "3B görünüm için önce bir bölge açın.";
+  volumeView.render({
+    yaw:Number(ui.rotation.value),pitch:Number(document.getElementById("surfacePitch").value),
+    zoom:Number(document.getElementById("surfaceZoom").value)/100,
+    cut:Number(document.getElementById("surfaceCut").value)/100,draft:Boolean(preview),threshold
+  });
+}
+let boundsOwner=null, maskBounds=null, manualOwner=null, corners=[], picking=false;
+function update(reset=true){
+  const previewImage=compoundVolume?.previewImage;
+  const activeImage=previewImage||image;
+  const activeMask=previewImage?compoundVolume.item:mask;
+  const separate=Boolean(activeImage&&activeMask&&!match(activeImage,activeMask));
+  ui.separateView.hidden=!separate;
+  const shownImage=separate&&ui.viewSource.value==='mask'?null:activeImage;
+  const shownMask=separate&&ui.viewSource.value==='image'?null:activeMask;
+  const item=shownImage||shownMask;
+  if(!item)return;
+  ui.overlayControls.hidden=!(shownImage&&shownMask);
+  ui.overlayNote.textContent=previewImage?'Sentetik MR · ilaç karşılaştırması':shownImage&&shownMask?
+    (fieldForSlice(shownMask)?'Simülasyon işaretli bölgede gösteriliyor.':'Yeşil maske MR kesitinin üzerinde.'):
+
+    separate?'Fiziksel gridler farklı. Üst üste görüntülemek için maskeyi kaynak MR gridine yeniden örnekle.':'';
+  ui.slice.max=item.dims[2]-1;
+  if(reset){
+    const region=shownMask?measure(shownMask):null;
+    ui.slice.value=region?.count?Math.round(region.sum[2]/region.count):Math.floor(item.dims[2]/2);
+  }
+  const [nx,ny]=item.dims, z=+ui.slice.value, start=nx*ny*z;
+  ui.position.value=z+1+' / '+item.dims[2];
+  ui.scan.width=nx;ui.scan.height=ny;
+  const ctx=ui.scan.getContext('2d'), pixels=ctx.createImageData(nx,ny);
+  let low=Infinity,high=-Infinity;
+  if(shownImage) for(let j=0;j<nx*ny;j++){const v=shownImage.values[start+j];if(Number.isFinite(v)){low=Math.min(low,v);high=Math.max(high,v);}}
+  const alpha=shownImage?Number(ui.overlayOpacity.value)/100:1;
+  for(let j=0;j<nx*ny;j++){
+    const v=shownImage ? Math.round(220*(shownImage.values[start+j]-low)/(high-low||1)) : 16;
+    pixels.data.set(!previewImage&&globalThis.previewCandidateAt?.(start+j)?[130+v*.4,45+v*.35,150+v*.35,255]:shownMask?.values[start+j]?[v*(1-alpha)+35*alpha,v*(1-alpha)+207*alpha,v*(1-alpha)+136*alpha,255]:[v,v,v,255],4*j);
+  }
+  ctx.putImageData(pixels,0,0);
+  drawCaseOverlay(item,shownMask,z,ctx);
+  if(!reset)return;
+  drawSurface();
+  for(const key of ['volume','extent','center','voxelExtent'])ui[key].textContent='—';
+  ui.measurementNote.textContent='Kesitleri gezebilirsin. Doku hacmini ölçmek için aynı serideki bölgeyi işaretleyen bir maske yükle.';
+  if(!mask)return;
+  const {count,lo,hi,sum,affine}=measure(mask);
+  ui.extent.dataset.fill=count?String(Math.round(100*count/lo.reduce((v,n,i)=>v*(hi[i]-n+1),1))):'';
+  if(!count){
+    ui.measurementNote.textContent='Maske boş. Pozitif işaretli voksel bulunamadı.';
+    return;
+  }
+  const extents=lo.map((n,j)=>hi[j]-n+1);
+  ui.voxelExtent.textContent=extents.join(' × ');
+  ui.measurementNote.textContent='Boyutlar, maskenin görüntü eksenlerine paralel sınır kutusudur.';
+  if(!affine||affine.flat().some(x=>!Number.isFinite(x))){
+    const spacing=mask.spacingMm;
+    if(spacing?.every(h=>Number.isFinite(h)&&h>0)){
+      ui.volume.textContent=format(count*spacing.reduce((a,b)=>a*b,1)/1000)+' mL';
+      ui.extent.textContent=extents.map((n,j)=>format(n*spacing[j])).join(' × ')+' mm';
+      ui.measurementNote.textContent='Boyut ve hacim NIfTI voksel aralıklarından hesaplandı. Fiziksel merkez ve görüntü bindirmesi için geçerli konum dönüşümü gerekli.';
+    }else{
+      ui.measurementNote.textContent='Voksel boyutu gösteriliyor. mm ve mL için NIfTI başlığında geçerli fiziksel birim ve aralık gerekli.';
+    }
+    return;
+  }
+  const det=voxelVolume(affine);
+  if(!det){
+    ui.measurementNote.textContent='Fiziksel dönüşüm geçersiz. Voksel boyutu gösteriliyor.';
+    return;
+  }
+  ui.volume.textContent=format(count*det/1000)+' mL';
+  ui.extent.textContent=extents.map((n,j)=>format(n*Math.hypot(...affine.map(row=>row[j])))).join(' × ')+' mm';
+  ui.center.textContent=affine.map(row=>format(row.slice(0,3).reduce((s,n,j)=>s+n*sum[j]/count,row[3]))).join(', ')+' mm';
+}
+function readCaseImaging() {
+  return {
+    image: !image ? "missing" : uploaded.image ? "loaded" : "synthetic",
+    mask: !mask ? "missing" : uploaded.mask ? "loaded" : "synthetic",
+    alignment: image && mask ? (match(image, mask) ? "aligned" : "separate") : "unavailable",
+    volume: mask ? ui.volume.textContent : "—",
+    loading: ui.image.disabled,
+  };
+}
+function publishCaseImaging() {
+  const current=readCaseImaging();
+  ui.imageCheck.textContent=current.image==='loaded'?'Görüntü açıldı.':
+    current.image==='synthetic'?'Örnek görüntü açık.':'Görüntü bekleniyor.';
+  ui.maskCheck.textContent=mask?.origin?mask.origin+' · kullanıcı kabulü.':current.mask==='loaded'?'Maske açıldı.':
+    current.mask==='synthetic'?'Örnek maske açık.':'Maske bekleniyor.';
+  ui.alignmentCheck.textContent=current.alignment==='aligned'?'Maske görüntüyle uyumlu.':
+    current.alignment==='unavailable'?'Uyum kontrolü için iki dosya gerekli.':
+    !voxelVolume(image.affine)||!voxelVolume(mask.affine)?'Uyum doğrulanamadı. Dosyaların fiziksel konum bilgilerini kontrol et.':
+    'Maske ve görüntü eşleşmiyor. Maskenin bu MR serisine ait olduğunu kontrol et.';
+  ui.measurementCheck.textContent=current.volume!=='—'?`Hacim ölçüldü: ${current.volume}.`:
+    mask?'Hacim ölçülemedi. Maske ölçüm notunu kontrol et.':'Hacim için maske gerekli.';
+  document.dispatchEvent(new Event("onco-imaging-change"));
+}
+function demoVolume(){
+  const dims=[128,112,44], affine=[[1,0,0,-64],[0,1,0,-56],[0,0,2,-44]];
+  const values=new Float32Array(128*112*44), labels=new Float32Array(values.length);
+  for(let i=0;i<values.length;i++){
+    const x=i%128,y=Math.floor(i/128)%112,z=Math.floor(i/(128*112));
+    const body=((x-64)/51)**2+((y-55)/44)**2+((z-22)/23)**2;
+    const lesion=((x-81)/13)**2+((y-51)/10)**2+((z-22)/7)**2;
+    labels[i]=+(lesion<=1);
+    values[i]=body<1?40+40*(1-body)+8*Math.sin(x*.3+y*.45)+labels[i]*39:0;
+  }
+  return {image:{dims,affine,values}, mask:{dims,affine,values:labels}};
+}
+function demo(){
+  clearTransport();
+  uploaded.image=uploaded.mask=false;
+  ({image,mask}=demoVolume());
+  imageNiftiFile=null;
+  ui.image.value=ui.mask.value='';ui.status.textContent='Sentetik örnek açık.';update();publishCaseImaging();
+}
+for(const kind of ['image','mask'])ui[kind].addEventListener('change',async()=>{
+  const file=ui[kind].files[0];if(!file)return;
+  ui.image.disabled=ui.mask.disabled=ui.demo.disabled=document.getElementById("flairDemo").disabled=true;
+  ui.status.textContent='Dosya okunuyor…';publishCaseImaging();
+  try{
+    let imageFile = file;
+    if (kind === 'image' && !/\.nii(?:\.gz)?$/i.test(file.name)) {
+      if (location.protocol !== 'http:' || location.hostname !== '127.0.0.1') {
+        throw Error('DICOM için yerel uygulamayı Vaka_Asistanini_Ac.command ile başlatın.');
+      }
+      const response = await fetch('/api/dicom', {method:'POST', body:file});
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw Error(data.error || 'Yerel DICOM dönüşümü tamamlanamadı.');
+      }
+      imageFile = new File([await response.blob()], 'converted.nii.gz');
+    }
+    const item=await read(imageFile);
+    if(kind==='mask'){
+      if(ui.mergeLabels.checked){
+        if(item.values.some(v=>!Number.isInteger(v)||v<0))throw Error('Etiketler sıfır veya pozitif tam sayı olmalı.');
+        item.values=item.values.map(v=>Number(v>0));
+      }
+      measure(item);
+    }
+    const other=kind==='image'?mask:image;
+    const isDemo=!uploaded[kind==='image'?'mask':'image'];
+    const mismatch=other&&!isDemo&&!match(item,other);
+    if(mismatch)ui.viewSource.value=kind;
+    if(kind==='image'){const replacing=Boolean(image);image=item;imageNiftiFile=imageFile;if(isDemo||replacing){mask=null;uploaded.mask=false;ui.mask.value='';}}
+    else{mask=item;if(isDemo)image=null;}
+    uploaded[kind]=true;
+    delete readerMain.dataset.exampleSource;
+    clearTransport();
+    ui.status.textContent=(image&&mask&&mismatch)?'İki dosya açıldı. Fiziksel gridler eşleşmediği için kesitleri ayrı görüntüle.':'Dosya açıldı.';
+    update();
+    if (kind === 'image') document.dispatchEvent(new CustomEvent('onco-new-image',{detail:{name:file.name}}));
+  }catch(error){ui[kind].value='';ui.status.textContent=(kind==='mask'?'Maske':'Görüntü')+' açılamadı. Önceki dosyalar ekranda kaldı. '+error.message;}
+  finally{ui.image.disabled=ui.mask.disabled=ui.demo.disabled=document.getElementById("flairDemo").disabled=false;publishCaseImaging();}
+});
+ui.demo.addEventListener('click',demo);
+ui.slice.addEventListener('input',()=>update(false));
+ui.overlayOpacity.addEventListener('input',()=>update(false));
+ui.viewSource.addEventListener('change',()=>update());
+for (const id of ["rotation","surfacePitch","surfaceZoom","surfaceCut"])
+  document.getElementById(id).addEventListener("input",drawSurface);
+document.getElementById("surfaceMode").addEventListener("input",event=>{
+  if (exposure && !compoundVolume && event.target.value!=="shape") {
+    ui.coverScenario.value=event.target.value;
+    update(false);
+  }
+  drawSurface();
+});
+document.getElementById("surfaceDetails").addEventListener("toggle",drawSurface);
+document.getElementById("spreadThreshold").onclick=()=>{
+  const panel=document.getElementById("surfaceDetails");
+  panel.open=true;
+  ui.coverThreshold.focus();
+};
+const transportForm = document.getElementById('transportForm');
+const transportResult = document.getElementById('transportResult');
+const transportStatus = document.getElementById('transportStatus');
+const fieldNumber = name => transportForm.elements.namedItem(name).valueAsNumber;
+function flowInputs(){
+  return {axis:Number(transportForm.elements.flowAxis.value),drop:fieldNumber('pressureDrop'),
+    conductivity:fieldNumber('conductivity'),porosity:fieldNumber('porosity')};
+}
+function clearTransport(){
+  ui.flowReport.textContent="";
+  transportResult.replaceChildren();transportStatus.textContent='';
+  document.getElementById('transportBrief').hidden=true;
+  exposure=null;compoundVolume=null;drawSurface();ui.exposurePanel.hidden=true;ui.fitResult.textContent='';
+  ui.coverageControls.hidden=true;
+  if(image||mask)update(false);
+  document.dispatchEvent(new Event('onco-transport-change'));
+}
+transportForm.addEventListener('input',clearTransport);
+transportForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  clearTransport();
+  try{
+    const args=['diffusion','loss','clearance','hours','low','high'].map(fieldNumber);
+    if(args.some(n=>!Number.isFinite(n)||n<=0))throw Error('Pozitif parametreler gir.');
+    const result={dims:mask?.dims,points:[],maps:[],finalFields:[],hours:args[3],p10:[],max:0};
+    result.physics=[];
+    result.parameters={diffusion:args[0],loss:args[1],clearance:args[2],permeability_A:args[4],permeability_B:args[5]};
+    const data=transport(mask,...args.slice(0,4),args.slice(4),(points,auc,index,field,physics)=>{
+      result.physics[index]=physics;
+      result.points=points;
+      result.finalFields[index]=field;
+      result.maps[index]=auc;
+      const sorted=auc.slice().sort();
+      result.p10[index]=sorted[Math.floor(.10*(sorted.length-1))];
+      result.max=Math.max(result.max,sorted[sorted.length-1]);
+    },undefined,flowInputs());
+    for(const [index,values] of data.entries()){
+      const row=transportResult.insertRow();
+      [...values,result.p10[index],result.physics[index].adv_in_ml,result.physics[index].adv_out_ml].forEach((v,i)=>{row.insertCell().textContent=v===null?'—':i===4?v.toExponential(2):v.toLocaleString('tr-TR',{maximumFractionDigits:4});});
+    }
+    result.faces = computeBoundaryAreas(mask, result.points);
+    result.viewFields = result.finalFields.map((values,index)=>({values,points:result.points,
+      areas:result.faces,label:(index ? "Yayılım B" : "Yayılım A")+" · "+result.hours+" saatteki simülasyon"}));
+    exposure=result;
+    ui.coverScenario.value="1";
+    drawSurface();
+    const plane=mask.dims[0]*mask.dims[1];
+    ui.exposureSlice.max=mask.dims[2]-1;
+    ui.exposureSlice.value=Math.floor(result.points[Math.floor(result.points.length/2)]/plane);
+    ui.exposurePanel.hidden=false;
+    drawExposure();update(false);
+    const brief=document.getElementById('transportBrief');
+    const [averageA, averageB]=data.map(values=>values[1]);
+    const difference=averageB-averageA;
+    const message=Math.abs(difference)<=1e-12
+      ? 'İki senaryoda da tümör içindeki ortalama madde düzeyi aynı.'
+      : `Senaryo ${difference>0?'B':'A'} için tümör içindeki ortalama madde düzeyi daha yüksek.`;
+    brief.querySelector('p').textContent=message+' Bu sonuç, seçilen varsayımlara ait bir simülasyondur.';
+    const fp=result.physics[0];
+    const summary=' Gözenek hızı '+Number(fp.velocity_mm_h.toPrecision(3)).toLocaleString('tr-TR',{maximumSignificantDigits:3})+' mm/sa, Péclet sayısı '+Number(fp.peclet.toPrecision(3)).toLocaleString('tr-TR')+
+      '. '+(fp.peclet===0?'Basınç kaynaklı taşıma kapalı.':fp.peclet>1?'Seçilen uzunluk ölçeğinde akışla taşıma daha güçlü.':'Seçilen uzunluk ölçeğinde difüzyon en az akış kadar güçlü.');
+    brief.querySelector('p').textContent+=summary;
+    ui.flowReport.textContent=summary+' İşaretli bölgenin voksel yüzey alanı '+format(fp.boundary_area_mm2)+' mm². Difüzyon süresine göre Damköhler sayısı '+format(fp.damkohler_diffusion)+'.';
+    brief.hidden=false;
+    document.dispatchEvent(new Event('onco-transport-change'));
+    transportStatus.textContent=mask.affine?'İki varsayımsal geçirgenlik senaryosu hesaplandı.':'İki varsayımsal senaryo, NIfTI başlığındaki voksel aralıkları ve dik grid varsayımıyla hesaplandı. Anatomik konum belirlenmedi.';
+  }catch(error){transportStatus.textContent=error.message;}
+});
+
+let exposure = null;
+function readBindingTransportSnapshot() {
+  return exposure ? {fields: exposure.finalFields, hours: exposure.hours,physics: exposure.physics,parameters: exposure.parameters} : null;
+}
+function drawExposure(){
+  if(!exposure)return;
+  const [width,height]=exposure.dims;
+  const slice=Number(ui.exposureSlice.value), plane=width*height;
+  const scenario=Number(ui.exposureScenario.value);
+  const canvas=ui.exposureCanvas;
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d'), pixels=ctx.createImageData(width,height);
+  const overlay=image&&mask&&match(image,mask)?image.values:null;
+  const start=slice*plane;
+  if(overlay){
+    let min=Infinity,max=-Infinity;
+    for(let i=0;i<plane;i++){
+      const v=overlay[start+i];
+      if(Number.isFinite(v)){min=Math.min(min,v);max=Math.max(max,v);}
+    }
+    if(Number.isFinite(min)&&max>min)for(let i=0;i<plane;i++){
+      const shade=115*(overlay[start+i]-min)/(max-min);
+      pixels.data.set([shade,shade,shade,255],i*4);
+    }
+  }
+  const values=exposure.maps[scenario];
+  let count=0;
+  for(let i=0;i<exposure.points.length;i++){
+    const pixel=exposure.points[i]-start;
+    if(pixel<0||pixel>=plane)continue;
+    const level=exposure.max?values[i]/exposure.max:0;
+    pixels.data.set([220*level+20,55+160*level,150-100*level,255],4*pixel);
+    count++;
+  }
+  ctx.putImageData(pixels,0,0);
+  ui.exposurePosition.value=(slice+1)+' / '+exposure.dims[2];
+  ui.exposureLegend.textContent='Ortak ölçek: 0 – '+format(exposure.max)+' norm.·sa'
+    +(count?' · koyu mavi düşük, sarı yüksek':' · bu kesitte maske yok');
+}
+function updateRegimens(){
+  ui.regimenResults.replaceChildren();
+  let count=0;
+  for(const field of document.querySelectorAll('.regimen')){
+    const name=field.value.trim();
+    if(!name)continue;
+    count++;
+    const row=ui.regimenResults.insertRow();
+    for(const value of [name,'Karşılaştırılabilir PK ve doku verisi gerekli','Doğrulanmış yanıt ve güvenlilik verisi gerekli']){
+      row.insertCell().textContent=value;
+    }
+  }
+  ui.clinicalStatus.textContent=count
+    ?'Klinik sıralama oluşturulmadı. Araştırma senaryoları girilen şemalara bağlanmaz.'
+    :'Karşılaştırılacak şema girilmedi.';
+}
+ui.clinicalPanel.addEventListener('input',updateRegimens);
+ui.exposureSlice.addEventListener('input',drawExposure);
+ui.exposureScenario.addEventListener('change',drawExposure);
+
+let fitWorker=null;
+function invalidateFit(){
+  if (fitWorker) fitWorker.terminate();
+  fitWorker=null;
+  ui.fitPermeability.disabled=false;
+  ui.fitResult.textContent="";
+}
+function displayFit(result,demoMode=false){
+  const formatP=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:5});
+  ui.fitResult.textContent=(demoMode?'Analitik sentetik kontrol · Gerçek P 0,12 mm/sa · ':'Ölçümle uyumlanan etkin P · ')+
+    'P ≈ '+formatP(result.value)+' mm/sa. Ölçüm belirsizliğine göre aralık '+formatP(result.min)+'–'+formatP(result.max)+' mm/sa.'+
+    (result.clipped ? ' Aralık arama sınırında kesiliyor.' : '')+
+    (result.check ? ' Ayrı '+format(result.check.hours)+' saatlik ölçümün tahmin hatası '+formatP(result.check.absoluteError)+' normalize birim.' : '')+
+    ' Aralık yalnız girilen ölçüm belirsizliğini yansıtır.';
+}
+ui.fitPermeability.addEventListener('click',()=>{
+  invalidateFit();
+  if (!mask || (image && !match(image,mask))) {
+    ui.fitResult.textContent="Kalibrasyon için uyumlu ve incelenmiş maske açın.";
+    return;
+  }
+  const args=['diffusion','loss','clearance','hours'].map(fieldNumber);
+  const additionalTime=document.getElementById("validationHours").valueAsNumber;
+  const additionalMean=document.getElementById("validationMean").valueAsNumber;
+  const validation=Number.isNaN(additionalTime) && Number.isNaN(additionalMean)
+    ? null:{hours:additionalTime,mean:additionalMean};
+  const data={item:mask,args,observed:ui.observedMean.valueAsNumber,error:ui.observedError.valueAsNumber,flow:flowInputs(),validation};
+  try{
+    if (location.protocol!=="http:") throw Error("Ölçümlü kalibrasyon için yerel uygulamayı komut dosyasından başlatın.");
+    const worker=new Worker("permeability_worker.js");
+    fitWorker=worker;
+    ui.fitPermeability.disabled=true;
+    ui.fitResult.textContent="Etkin geçirgenlik ölçüme uyduruluyor…";
+    worker.onmessage=event=>{
+      if (fitWorker!==worker) return;
+      invalidateFit();
+      if (event.data.error) ui.fitResult.textContent=event.data.error;
+      else displayFit(event.data.result);
+    };
+    worker.onerror=()=>{
+      if (fitWorker!==worker) return;
+      invalidateFit();
+      ui.fitResult.textContent="Kalibrasyon işlemi başlatılamadı.";
+    };
+    worker.postMessage(data);
+  }catch(error){ui.fitResult.textContent=error.message;}
+});
+ui.testPermeability.addEventListener('click',()=>{
+  invalidateFit();
+  try {displayFit(checkAnalyticPermeability(),true);}
+  catch(error) {ui.fitResult.textContent=error.message;}
+});
+for(const id of ['observedMean','observedError','validationHours','validationMean'])
+  document.getElementById(id).addEventListener('input',invalidateFit);
+document.addEventListener('onco-imaging-change',invalidateFit);
+transportForm.addEventListener('input',invalidateFit);
+
+demo();
+</script>
+<script src="case_flow.js"></script>
+<script src="evidence_flow.js"></script>
+<script src="binding_scenario.js"></script>
+<script src="docking/results/pose_data.js"></script>
+<script src="docking/pose_viewer.js"></script>
+<script src="docking/vendor/3Dmol-min.js"></script><script src="docking/structures/data.js?v=8"></script>
+<script src="research_ui.js?v=8"></script>
+
+<script src="research_results.js"></script>
+<script src="four_drugs_model.js"></script><script src="drug_workspace.js?v=8"></script><script src="docking/structures/sequences.js"></script><script src="docking/sequence_match.js"></script><script src="docking/protein_workspace.js?v=8"></script>
+<script src="compounds/catalog.js"></script><script src="clinical_validation/compound_response.js"></script><script src="compounds/simulate.js"></script><script src="compounds/workspace.js?v=8"></script><script src="clinical_validation/followup_volume.js?v=7"></script>
+<script src="research_assistant.js"></script>
+<script src="molecular_review.js?v=8"></script><script src="visit.js?v=9"></script>
+<script src="segmentation/flair_tree.js"></script><script src="segmentation/candidates.js?v=9"></script><script src="segmentation/export_mask.js"></script><script src="segmentation/editor.js?v=9"></script>
+<script src="workspace_shell.js?v=7"></script>
+<script src="case_timeline.js"></script>
+<script src="case_outcome.js?v=10"></script>
+</html>

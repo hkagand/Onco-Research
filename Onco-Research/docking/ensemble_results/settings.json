@@ -1,0 +1,21 @@
+{
+  "conformers": [
+    771,
+    1772,
+    2749,
+    3811
+  ],
+  "search_seeds": [
+    1031,
+    2087,
+    3067,
+    4021,
+    5059,
+    6073
+  ],
+  "max_evals_per_search": 40000,
+  "exhaustiveness_single": 16,
+  "exhaustiveness_per_conformer": 4,
+  "final_pose_limit": 9,
+  "comparison": "matched nominal ceiling, not runtime"
+}

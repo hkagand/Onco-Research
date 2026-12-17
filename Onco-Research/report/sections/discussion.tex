@@ -1,0 +1,16 @@
+\section{Tartışma}
+\subsection{Hücre hattı yanıtı ve derin öğrenme}
+Dış taramada sıra korelasyonunun iyileşmesi, modelin göreli duyarlılık hakkında bilgi taşıdığını gösterir. Ortak doz penceresinde bulunan sapma, sıra bilgisinden doğrudan sayısal ölçüm doğruluğu çıkarılamayacağını gösterir. Köprü kalibrasyonunun ayrı bir CTRPv2 grubunda iyileşme sağlaması, aynı taramadaki aktarım için kanıttır. Üçüncü tarama adaylarının doz kapsamı sabit hedefi sınamak için yetersiz kaldığından taramalar arası kalibrasyon aktarımı açık kalır.
+
+İki gizli katmanlı ağ bu benchmarkta ridge'i geçmedi. Bu sonuç, mimari ve veri büyüklüğüyle birlikte yorumlanmalıdır. RNA-seq boyutu yüksekken örnek sayısı ve bağımsız donör sayısı etkili model karmaşıklığını sınırlar. Dört ilaçlı panel, aynı hücre hattında araştırma amaçlı sıralamayı ölçer. Hasta düzeyinde üç tedavi adayının klinik fayda sırasını doğrulamak için ayrı klinik sonuç verisi ve değerlendirme tasarımı gerekir.
+
+\subsection{Yapı ve görüntü tarafının ölçüm sınırları}
+Paklitaksel pozunu test eden yapısal deney, molekülün uzaydaki konumunu ölçer. Bağlanma afinitesi için ayrı deneysel ölçüm, taşınım için dolaşımdaki ve dokudaki konsantrasyon bilgisi gerekir \cite{parness1981,penetration}. MR ve segmentasyon maskesi ile elde edilen tümör geometrisi, difüzyon alanının şeklini tanımlar. Geçirgenlik veya maruziyet gibi parametrelerin belirsizliği, geometri bilinse bile model sonuçlarına aktarılır.
+
+\subsection*{Ek analiz: RNA-seq ilaç sıralamasını iyileştirdi mi?}
+Dört ilaçlı panelde, 427 donör grubunda üç çapraz doğrulama tekrarının sabit test tahminleri kullanıldı. Aynı donör ağırlıkları her modele ve tekrara uygulandı. 10.000 eşleştirilmiş bootstrap örneğinde her metrik önce tekrar içinde hesaplandı, sonra tekrarlar ortalandı. Yüzdelik aralıklar sabit tahminlerde donör örneklemesine koşulludur. Model yeniden eğitimi ve bağımsız tarama varyasyonu bu aralıklara dahil değildir.
+
+İlaç başına eğitim ortalamasına göre ridge, AUC MAE'de $-0{,}00412$ fark verdi (\%95 aralık $-0{,}00533$ ile $-0{,}00293$). İkili sıralama farkı $-0{,}22$ yüzde puan ($-0{,}81$ ile $+0{,}36$), ilk ilaç eşleşme farkı $+0{,}55$ yüzde puandı ($-1{,}17$ ile $+2{,}26$). MLP de MAE'yi düşürdü fakat ikili sıralamada $-0{,}78$ yüzde puan fark verdi ($-1{,}42$ ile $-0{,}13$). Bu panelde sayısal hata azalsa da kişiselleştirilmiş ilaç sırası için referansa göre bir iyileşme gösterilemedi. Docking ve görüntü ölçümleri bu tahminlerin girdisi değildi.
+
+\section{Sonuç}
+Araştırma prototipi, RNA-seq ile paklitaksel yanıt sıralamasının bağımsız bir hücre hattı taramasında ölçülebilir sinyal taşıdığı bir örnek sunar. Sayısal yanıtın üçüncü taramaya aktarılması ve görüntü, ekspresyon, maruziyet ile klinik sonuçların aynı örneklerde birleştirilmesi açık araştırma sorularıdır. Bu soruları yanıtlayacak veri, bağımsız değerlendirme ve kullanım tasarımı klinik geçiş bölümünde açıklanmıştır \cite{tripod,externalclin}.

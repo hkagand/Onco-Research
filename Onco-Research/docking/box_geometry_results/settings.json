@@ -1,0 +1,46 @@
+{
+  "input_sha256": {
+    "receptor_aligned.pdbqt": "aa23c9c0bdaf6eb84831e24363463e88102adb6ad836603bb678e6d1dadabc32",
+    "ligand.pdbqt": "84ebcd13ad65d8de20f18c361a38974dc9edcb8a1b984e9815ac4fcdf74864c9",
+    "reference.sdf": "80836c8a5d760d064fa771663084b2573c0878d239855e928fc0bd3a804cc418",
+    "common_box.txt": "1b4052fbec42d7fb1d3881b92c6dc214645eb09688407a13e2e929071eaa8f80"
+  },
+  "boxes": {
+    "common_center_common_size": {
+      "center_x": 97.988,
+      "center_y": 79.866,
+      "center_z": 144.4875,
+      "size_x": 23.33,
+      "size_y": 20.618,
+      "size_z": 19.767,
+      "reference_margin_angstrom": 4.861400000000005
+    },
+    "common_center_local_size": {
+      "center_x": 97.988,
+      "center_y": 79.866,
+      "center_z": 144.4875,
+      "size_x": 22.6881,
+      "size_y": 20.5086,
+      "size_z": 19.2967,
+      "reference_margin_angstrom": 4.806700000000006
+    },
+    "local_center_common_size": {
+      "center_x": 97.8208,
+      "center_y": 79.6727,
+      "center_z": 144.4147,
+      "size_x": 23.33,
+      "size_y": 20.618,
+      "size_z": 19.767,
+      "reference_margin_angstrom": 5.054699999999999
+    },
+    "local_center_local_size": {
+      "center_x": 97.8208,
+      "center_y": 79.6727,
+      "center_z": 144.4147,
+      "size_x": 22.6881,
+      "size_y": 20.5086,
+      "size_z": 19.2967,
+      "reference_margin_angstrom": 4.999999999999993
+    }
+  }
+}

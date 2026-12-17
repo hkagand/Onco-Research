@@ -1,0 +1,1 @@
+{"case":"01019","predicted_voxels":88886,"reference_voxels":161243,"intersection":85504,"dice":0.6836792215216948,"sensitivity":0.5302803842647432,"precision":0.9619512634160611}

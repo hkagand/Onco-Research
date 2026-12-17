@@ -1,0 +1,73 @@
+<pre id="browser-test-result" role="status" style="position:fixed;top:0;left:0;z-index:100;background:white;color:black;padding:16px">Running imaging browser test…</pre>
+<script>
+(async ()=>{
+const status=document.getElementById('browser-test-result');
+const check=(ok,msg)=>{if(!ok)throw Error(msg);};
+const get=id=>document.getElementById(id);
+async function upload(id, name) {
+  let content;
+  if (typeof offlineFixtures !== 'undefined') {
+    check(Object.hasOwn(offlineFixtures, name), 'Missing fixture '+name);
+    content = Uint8Array.from(atob(offlineFixtures[name]), byte => byte.charCodeAt(0));
+  } else {
+    const response=await fetch(name);
+    check(response.ok,'Missing fixture '+name);
+    content=await response.blob();
+  }
+  const data=new DataTransfer();
+  data.items.add(new File([content],name));
+  get(id).files=data.files;
+  const done = new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(Error('Upload timeout '+name)),20000);
+    const observe=()=>{if(get('image').disabled)return;
+      clearTimeout(timeout);document.removeEventListener('onco-imaging-change',observe);resolve();};
+    document.addEventListener('onco-imaging-change',observe);
+  });
+  get(id).dispatchEvent(new Event('change'));
+  await done;
+}
+try{
+const cases=typeof offlineCases!=='undefined' ? offlineCases : typeof allCases!=='undefined' ? await (await fetch('cases.json')).json() : [
+ {case:'BraTS2021_01017',image:'BraTS2021_01017_flair.nii.gz',mask:'BraTS2021_01017_positive_labels.nii.gz',
+  volume:98.447,extent:[54,92,68],slices:[{z:68,count:3},{z:103,count:2530},{z:135,count:17}]}
+];
+const canvas=get('scan'), results=[];
+const formatMeasure=value=>value.toLocaleString('tr-TR',{maximumFractionDigits:2});
+for(const sample of cases){
+ await upload('image',sample.image);
+ await upload('mask',sample.mask);
+ check(readCaseImaging().alignment==='aligned',sample.case+' alignment');
+ check(get('volume').textContent===formatMeasure(sample.volume)+' mL',sample.case+' volume');
+ check(get('extent').textContent===sample.extent.map(formatMeasure).join(' × ')+' mm',sample.case+' extents');
+ for(const slice of sample.slices){
+  get('slice').value=slice.z;
+  get('slice').dispatchEvent(new Event('input'));
+  const colors=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+  const bitmap=new Uint8Array(colors.length/4);
+  for(let i=0;i<bitmap.length;i++)bitmap[i]=+(colors[i*4+1]>colors[i*4]);
+  if(slice.sha256){
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bitmap)),
+                         byte=>byte.toString(16).padStart(2,'0')).join('');
+   check(hash===slice.sha256,sample.case+' mask position at slice '+slice.z);
+   if (typeof addReviewSlice === 'function') addReviewSlice(sample, slice, canvas.toDataURL());
+  }else{
+   check(bitmap.reduce((total,value)=>total+value,0)===slice.count,'Mask count at slice '+slice.z);
+  }
+ }
+ results.push(sample.case+': '+get('volume').textContent);
+}
+await upload('image','image.nii');
+await upload('mask','shifted_mask.nii');
+check(readCaseImaging().alignment==='separate','Mismatch was not detected');
+get('viewSource').value='image';get('viewSource').dispatchEvent(new Event('change'));
+const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+for(let i=0;i<pixels.length;i+=4)check(pixels[i]===pixels[i+1],'Mismatch overlaid');
+if (typeof finishVisualReview === 'function') finishVisualReview();
+status.textContent='PASS · '+results.join(' · ')+' · mismatched mask excluded';
+}catch(error){
+ status.textContent='FAIL · '+error.message;
+ const reviewStatus=get('review-status');
+ if(reviewStatus)reviewStatus.textContent='Kesitler hazırlanamadı. Teknik kontrol: '+error.message;
+}
+})();
+</script>

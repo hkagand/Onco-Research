@@ -1,0 +1,106 @@
+{
+  "train_n": 222,
+  "test_baseline_n": 112,
+  "test_n": 110,
+  "test_pcr": 42,
+  "shared_unique_symbols": 20512,
+  "selected_C": {
+    "clinical": 0.1,
+    "clinical_plus_rnaseq": 0.1
+  },
+  "selected_rna_symbols": [
+    "ANKRD22",
+    "AQP9",
+    "ASPM",
+    "BORA",
+    "BRCA2",
+    "CCL3",
+    "CCL4",
+    "CCL5",
+    "CCNA2",
+    "CD80",
+    "CLEC12A",
+    "CLEC6A",
+    "CSF2RB",
+    "CTSC",
+    "CXCL10",
+    "CXCL9",
+    "CYTIP",
+    "DEK",
+    "EED",
+    "EMBP1",
+    "FEN1",
+    "GBP1",
+    "GBP5",
+    "GSG2",
+    "GTSE1",
+    "GZMB",
+    "HIST1H1A",
+    "HK3",
+    "IL2RA",
+    "KIF18A",
+    "KIF4A",
+    "LRP8",
+    "LYZ",
+    "MGC12916",
+    "MKI67",
+    "MNDA",
+    "PATL2",
+    "PDCD1LG2",
+    "PIK3AP1",
+    "PSAT1",
+    "RANBP6",
+    "RHOF",
+    "SCUBE2",
+    "STK17A",
+    "TDO2",
+    "TNFAIP8",
+    "TTK",
+    "UBASH3B",
+    "VNN2",
+    "WARS"
+  ],
+  "sklearn": "1.9.1",
+  "scores": {
+    "prevalence": {
+      "auroc": 0.5,
+      "average_precision": 0.38181818181818183,
+      "brier": 0.2364934959529555
+    },
+    "clinical": {
+      "auroc": 0.6565126050420168,
+      "average_precision": 0.4898708064570584,
+      "brier": 0.2208835667868064
+    },
+    "clinical_plus_rnaseq": {
+      "auroc": 0.7307422969187676,
+      "average_precision": 0.6345383081325141,
+      "brier": 0.22697185632261502
+    }
+  },
+  "delta_auroc": 0.07422969187675077,
+  "delta_auroc_95pct_interval": [
+    -0.02699579831932763,
+    0.17507002801120441
+  ],
+  "source_sha256": {
+    "train_metadata": "2f4ac77047e853b5ee25c3c2c53231cce3f3809612210393b63271999d0e060a",
+    "train_expression": "b3b6eee8efb07449e4007ba0f476f67b640488d1064b0bff22eea63a5a43fd18",
+    "test_metadata": "f7279ba6ca474d22e880d134bea688101050fab4a7653cd33ec3367f975a9d53",
+    "test_expression": "75a5d1b2236e90de539212945b6898fb9707637a3b0cec84b89c3358a3b0fdb7"
+  },
+  "calibration": {
+    "clinical": {
+      "observed_rate": 0.38181818181818183,
+      "mean_probability": 0.4385247407554986,
+      "intercept": -0.2565243286878682,
+      "slope": 1.0141755953753053
+    },
+    "clinical_plus_rnaseq": {
+      "observed_rate": 0.38181818181818183,
+      "mean_probability": 0.4763303658706857,
+      "intercept": -0.6049692461255858,
+      "slope": 0.5383283120228906
+    }
+  }
+}

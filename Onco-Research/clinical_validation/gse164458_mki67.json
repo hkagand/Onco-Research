@@ -1,0 +1,23 @@
+{
+  "accession": "GSE164458",
+  "gene": "MKI67",
+  "contrast": "B versus C",
+  "n": 245,
+  "pcr": 109,
+  "arm_n": {
+    "B": 122,
+    "C": 123
+  },
+  "expression_center": 4.542702980570572,
+  "expression_sd": 0.8784117199028062,
+  "interaction_odds_ratio_per_sd": 1.150670769080486,
+  "wald_95pct": [
+    0.6596279662855161,
+    2.007257555000591
+  ],
+  "likelihood_ratio_p": 0.6215306831701874,
+  "source_sha256": {
+    "metadata": "8e80fd0c211f8eedfe6aad4538b11f02b93a17992b64f3a3ab5d0a4f1ba57d24",
+    "expression": "7209cd0e5528e1fdb1fb6ffe69f91d7ff7e666df6a9453664a6a78dc6f8bd9e8"
+  }
+}

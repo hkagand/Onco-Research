@@ -1,0 +1,77 @@
+\section{Uygulama kullanım kılavuzu}
+\label{sec:kullanim}
+
+\subsection{Uygulamayı açma ve örnek görüntüyü inceleme}
+
+Proje klasöründe Terminal'i açın ve aşağıdaki komutu çalıştırın.
+\begin{lstlisting}
+python3 -m http.server 8768 --bind 127.0.0.1
+\end{lstlisting}
+Tarayıcıda \url{http://127.0.0.1:8768/Onco_Research_Pilot.html} adresini açın.
+Bu adres yerel sunucu çalıştığı sürece açılır. Bağlantı reddedilirse
+Terminal'de komutun çalıştığını kontrol edin. Menüdeki
+\textbf{Kullanım kılavuzu} bağlantısı tarayıcı içi yönergeleri açar.
+
+\begin{enumerate}
+  \item \textbf{Örnek görüntüyü aç} düğmesine basın. Sentetik görüntü ve
+  maske ekranda görünür.
+  \item \textbf{Kesit} sürgüsüyle görüntüde ilerleyin. Yeşil alan tümör
+  maskesidir. \textbf{Maske saydamlığı} ile alttaki görüntüyü daha belirgin
+  hâle getirebilirsiniz.
+  \item \textbf{Maskeden ölçülen tümör} alanında hacmi ve üç eksendeki
+  sınır ölçülerini okuyun. \textbf{Tümörü 3B görünümde aç} ile maskeyi
+  döndürebilirsiniz.
+  \item Araştırma dosyalarıyla çalışırken \textbf{3B görüntü} ve
+  \textbf{İkili tümör maskesi} alanlarına eşleşen NIfTI dosyalarını seçin
+  (\texttt{.nii} veya \texttt{.nii.gz}). Bindirme öncesi dosya kontrollerini
+  okuyun. Izgara uyumsuzsa uygulama görüntü ile maskeyi ayrı gösterir.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=.56\textheight,keepaspectratio]{figures/onco-goruntu.jpg}
+  \caption{Onco Research ana ekranı. Görüntü ve maske sentetik örneğe aittir.}
+\end{figure}
+
+\subsection{Yayılım, vaka akışı ve model sonuçları}
+
+\begin{description}
+  \item[Yayılım simülasyonu] \textbf{Tümör içinde yayılımı simüle et}
+  bölümünü açın. İki senaryonun girdilerini seçin ve hesaplanan dağılımları
+  karşılaştırın. Ekrandaki değerler girilen varsayımlara bağlıdır.
+  \item[Vaka akışı] \textbf{Örnek vaka ve kaynaklı kanıt kartları}
+  bölümünü açın. Bütünleşik örnek vaka, görüntüden gelen ölçümlerin ve
+  araştırma kanıtlarının aynı çalışma alanında nasıl görüntülendiğini gösterir.
+  \item[Model sonuçları] \textbf{Model eğitimi ve doğrulama tabloları}
+  bölümünü açın. Paklitaksel için ağaç modelleri, derin öğrenme ve CTRPv2
+  dış doğrulama tablolarına ulaşabilirsiniz. Çok ilaçlı çalışmada modeller
+  ilaç başına eğitim ortalamasını tutarlı biçimde geçemedi. Bulgular hücre
+  hattı araştırması kapsamındadır.
+  \item[İlaç yapıları] \textbf{İlaç yapıları, bağlanma ve docking
+  deneyleri} bölümünü açın. Deneysel bağlanma pozu ile hesaplanan pozun
+  görsel karşılaştırmasını ve deney tablolarını inceleyin.
+\end{description}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=.56\textheight,keepaspectratio]{figures/onco-model.jpg}
+  \caption{Paklitaksel derin öğrenme karşılaştırmasının uygulamadaki görünümü.}
+\end{figure}
+
+\subsection{BraTS incelemesi ve ilk DICOM vakası}
+
+BraTS inceleme ekranı üç açık vakaya ait dokuz kesitte uygulama bindirmesini
+NiBabel referansıyla yan yana sunar. Uzman her kesitte anatomik yönü ve
+maske sınırını değerlendirip bulgularını CSV olarak indirebilir. Teknik
+piksel karşılaştırması tamamlandı. Uzman değerlendirmesi beklemededir.
+
+DICOM provasında yedi sentetik kesit dönüştürüldü. 504 vokselin koordinatları
+ve yoğunlukları beklenen değerlerle eşleşti. Uygulama ve NiBabel, 24
+voksellik maskede 0,576~mL hacim ve $6\times12\times8$~mm sınır kutusu buldu.
+Otomatik pilot komutu eşleşmeyen maske girişini reddetti.
+
+İlk hastane vakasında merkezde kimliksizleştirilmiş bir MR DICOM serisi ve
+aynı serinin uzman NIfTI maskesi kullanılır. Otomatik komut dönüşümü,
+görüntü ve maske ızgarasını ve ölçüm eşleşmesini denetler. Uzman kaynak
+DICOM ile anatomik yönü karşılaştırır ve maske hizasını en az üç kesitte
+kaydeder. Gerçek hastane vakasıyla bu doğrulama henüz yapılmadı.

@@ -1,0 +1,42 @@
+"cancer_type","matched","expression_missing","mapping_missing_or_ambiguous","total","match_fraction"
+"Non-Small Cell Lung Carcinoma",57,7,1,65,0.876923076923077
+"Colorectal Carcinoma",33,6,0,39,0.846153846153846
+"Small Cell Lung Carcinoma",28,6,0,34,0.823529411764706
+"Melanoma",22,7,0,29,0.758620689655172
+"Gastric Carcinoma",20,3,0,23,0.869565217391304
+"Neuroblastoma",14,9,0,23,0.608695652173913
+"B-Cell Non-Hodgkin's Lymphoma",16,6,0,22,0.727272727272727
+"Glioblastoma",18,4,0,22,0.818181818181818
+"Esophageal Squamous Cell Carcinoma",18,2,0,20,0.9
+"Acute Myeloid Leukemia",13,6,0,19,0.68421052631579
+"Ewing's Sarcoma",4,14,1,19,0.210526315789474
+"Oral Cavity Carcinoma",14,4,0,18,0.777777777777778
+"Bladder Carcinoma",15,2,0,17,0.88235294117647
+"Other Solid Cancers",11,6,0,17,0.647058823529412
+"T-Lymphoblastic Leukemia",10,7,0,17,0.588235294117647
+"B-Lymphoblastic Leukemia",9,7,0,16,0.5625
+"Kidney Carcinoma",12,4,0,16,0.75
+"Mesothelioma",7,9,0,16,0.4375
+"Other Sarcomas",11,4,0,15,0.733333333333333
+"Hepatocellular Carcinoma",12,2,0,14,0.857142857142857
+"Squamous Cell Lung Carcinoma",12,2,0,14,0.857142857142857
+"Thyroid Gland Carcinoma",12,2,0,14,0.857142857142857
+"Burkitt's Lymphoma",8,5,0,13,0.615384615384615
+"Plasma Cell Myeloma",13,0,0,13,1
+"Cervical Carcinoma",11,1,0,12,0.916666666666667
+"Glioma",7,4,0,11,0.636363636363636
+"Endometrial Carcinoma",10,0,0,10,1
+"Head and Neck Carcinoma",4,6,0,10,0.4
+"Osteosarcoma",8,2,0,10,0.8
+"Esophageal Carcinoma",7,2,0,9,0.777777777777778
+"Chronic Myelogenous Leukemia",8,0,0,8,1
+"Non-Cancerous",1,6,0,7,0.142857142857143
+"Hodgkin's Lymphoma",5,1,0,6,0.833333333333333
+"T-Cell Non-Hodgkin's Lymphoma",5,1,0,6,0.833333333333333
+"Other Blood Cancers",1,4,0,5,0.2
+"Prostate Carcinoma",4,1,0,5,0.8
+"Rhabdomyosarcoma",4,1,0,5,0.8
+"Biliary Tract Carcinoma",2,2,0,4,0.5
+"Chondrosarcoma",2,2,0,4,0.5
+"Breast Carcinoma",3,0,0,3,1
+"Ovarian Carcinoma",1,1,0,2,0.5

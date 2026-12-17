@@ -1,0 +1,51 @@
+\appendix
+\section{Uygulama kararlarının izlenebilirliği}
+
+\begin{longtable}{@{}p{.24\textwidth}p{.34\textwidth}p{.35\textwidth}@{}}
+\toprule
+Aşama & Gözlenen sorun veya ihtiyaç & Uygulanan karar \\
+\midrule
+\endhead
+Sentetik başlangıç & Gerçek ilişkilerden önce eğitim kodu, rapor ve ekran akışı incelenmeliydi. & Sentetik hedefle baştan sona koşu, ardından gerçek veriyle ayrı hedef tanımı. \\
+İlk veri taraması & IC50'lerin büyük kısmı test edilen sınırın ötesinde. & Yaygın doz protokolünde AUC ana hedef, log-IC50 ikincil hedef. \\
+Eşleştirme & Doku ve eş adlar kimlik sorununa yol açabilir. & Sanger--DepMap bağı, belirsiz eşleşmenin dışlanması ve bağımsız RNA-seq kapsam denetimi. \\
+İlk test & Tek bölmede model karşılaştırması değişken olabilir. & Üç tekrar, beş donör gruplu kat ve iç ceza seçimi. \\
+Karmaşık model & Sinir ağı ortalama hatayı azaltmadı. & Dış teste ridge ve doku referansının sabitlenerek taşınması. \\
+Bağımsız tarama & Aynı biyolojik hat farklı taramalarda bulunabilir. & Önceden kullanılmış hat ve donörleri ana testten dışlama, eşleşme yöntemi duyarlılık analizi. \\
+Sayısal ölçek & Orijinal doz pencereleri aynı değildi. & Ham doz noktalarıyla ortak log-doz penceresi oluşturma. \\
+Kalibrasyon & Ortak pencere sonrasında pozitif sistematik hata sürdü. & Ayrı CTRPv2 kalibrasyon grubunda sabit sapma, ikincil olarak sabit ve eğim düzeltmesi. \\
+Üçüncü tarama & CCLE paklitaksel ölçümleri alt sınırı kapsamıyor. & Sabit hedefi ve ekstrapolasyon dışlama kuralını koruma. \\
+Teslim & Prototip ve ardışık deneylerin izlenmesi gerekiyor. & Model, çalışma komutları, sonuç tabloları, doğrulama kodu, HTML ve LaTeX raporunu aynı proje altında toplama. \\
+\bottomrule
+\end{longtable}
+
+\section{Veri sözlüğü ve çıktıların yorumu}
+\begin{description}
+\item[\texttt{ModelID}] DepMap'teki ACH hücre hattı kimliği. RNA-seq ve model tahmini için temel anahtar.
+\item[\texttt{PatientID}] DepMap'teki kamuya açık donör grup kodu. Aynı donörün türev hatlarını aynı bölmede tutmak için kullanılır.
+\item[\texttt{SANGER\_MODEL\_ID}] GDSC hücre hattı anahtarı. Eşleştirme önce bu anahtar üzerinde yapılır.
+\item[\texttt{DRUG\_ID}] GDSC bileşik kodu. Bu çalışmada paklitaksel için 1080.
+\item[\texttt{LN\_IC50}] Eğriden elde edilen IC50'nin doğal logaritması. Alt ve üst deney dozlarıyla birlikte incelenir.
+\item[\texttt{AUC}] İlk analizde kaynak çalışmanın yayımlanmış doz--yanıt alanı. Makine öğrenmesinde ortak deney aralığına ilişkin hedef.
+\item[\texttt{partial\_auc}] Sonraki analizde sabit log-doz penceresindeki ortalama göreli canlılık. Aynı integrasyon kuralıyla iki taramadan türetilir.
+\item[\texttt{gdsc2\_scale}] Sabit gen panelinden GDSC2 ölçüm ölçeğinde tahmin edilen kısmi AUC.
+\item[\texttt{ctrpv2\_calibrated}] GDSC2 tahminine CTRPv2 kalibrasyon grubundaki ortalama artık eklenmiş kısmi AUC.
+\end{description}
+
+\section{Projeyi yerel olarak çalıştırma}
+
+\subsection{Ekran ve sabit model}
+\begin{lstlisting}[language=bash]
+python3 verify_release.py
+Rscript predict_auc.R frozen_calibrated_auc.rds input.csv predictions.csv
+\end{lstlisting}
+İlk komut yayınlanan sonuç tablolarının satır ve donör kontrollerini yapar, kalibrasyon MAE ve sapmasını hücre hattı tahminlerinden yeniden hesaplar ve HTML bölümlerinin bir kez bulunduğunu doğrular. İkinci komut sabit modelden araştırma tahmini üretir. Girdide \texttt{ModelID} ve modelin beklediği 256 benzersiz sayısal gen özelliği bulunmalıdır. Girdi dosyasında daha fazla gen varsa yalnızca kayıtlı panel kullanılır. Negatif, sonlu olmayan, eksik veya tekrarlı veri ile işlem durur. Hasta tümör ekspresyonu için veri kabul akışı tasarlanmadı.
+
+\subsection{Temel deneyleri yeniden üretme}
+\begin{lstlisting}[language=bash]
+bash reproduce.sh "$HOME/Downloads"
+\end{lstlisting}
+Dosya adları ve klasör düzeni proje kılavuzunda belirtilmiştir. Bu komut yeni bir sonuç dizini açar. Ham veriyi yeniden okur, başlangıç AUC ve log-IC50 modellerini çalıştırır, tekrarlı iç doğrulamayı yürütür, GDSC2 modelini sabitler, CTRPv2 dış testini ve ortak kısmi AUC analizini yapar, kalibrasyonu öğrenir ve CCLE denetimini oluşturur. Arşivdeki rapor sayıları sonuç tablosu ve doğrulama çıktılarına dayanır.
+
+\subsection{Dosya kapsamı ve paylaşım}
+Sabit model nesneleri, analiz kaynak kodu, doğrulama CSV'leri, hazırlık ve yürütme komutları, fizik simülasyonu ekranı ve bu LaTeX raporu proje ağacında bulunur. Yaklaşık gigabayt ölçeğindeki kamu kaynak dosyaları projeye gömülmez. Kaynak sürümleri ve dosya hash kayıtları kaynak izlenebilirliğini sağlar. Özel depo erişimi, üçüncü taraf verilerinin lisans ve kullanım koşullarını değiştirmez. Klinik çalışma için erişim ve veri yönetişimi ayrı olarak tanımlanmalıdır.

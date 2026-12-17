@@ -1,0 +1,8 @@
+R: 4.5.2
+bootstrap_seed: 3991
+                          frozen_ridge.rds 
+        "aa9c4f72a1b3bc0b022de1d4bcb5c641" 
+       ../ctrp_prepared_final/ctrp_auc.csv 
+        "bedb889d160436bcfddd642c389c01a5" 
+../ctrp_prepared_final/ctrp_expression.csv 
+        "095dea8569544e1c18999670cbc5df82" 

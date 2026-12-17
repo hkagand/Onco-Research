@@ -1,0 +1,44 @@
+Onco Research · MR, 3B taşınım, protein ve vaka sonucu
+
+Docker kurulumu için Onco-Research/DOCKER_TR.md dosyasını açın.
+Saat kaydırıcısı, 3B ilaç haritası ve vaka sonucu için
+Onco-Research/VAKA_ZAMAN_AKISI.md dosyasına bakın.
+
+Mac'te Onco-Research klasöründeki Onco_Goruntulemeyi_Ac.command dosyasını açın.
+İlk açılışta yerel görüntüleme bağımlılıkları kurulur. Uygulama adresini
+başlatma penceresi gösterir. Kurulum için uygun bir Python 3 ve internet gerekir.
+Temel NIfTI ve FLAIR incelemesi için START.html dosya modunda açılabilir.
+
+MR ve 3B
+1. MR ve maske ekranında çekime uygun Görüntü protokolü alanını seçin.
+2. Beyin için kafatası çıkarılmış yaklaşık 1 mm izotropik FLAIR serisini açın.
+   Meme DCE için ana dosya olarak kontrast öncesi fazı, ikinci dosya olarak
+   aynı çekimin erken kontrast sonrası fazını açın.
+3. Mor taslağı hem kesitlerde hem döndürülebilir 3B görünümde inceleyin.
+   Araştırmada kullanmak için Onayla ve 3B yayılımı hesapla düğmesini seçin.
+   Taslağa müdahale gerektiğinde MR ekranından uygun işaretleme dosyasını açın.
+
+Protein ve kaynaklar
+Protein 3B ekranında doğrulanmış EGFR veya BRAF amino asit dizisini karşılaştırın.
+Katalogdaki deneysel referanslar, bağlanma cebini ve desteklenen varyantları gösterir.
+Vaka Sonucu > Araştırma bulguları içinden konuyu seçip Kaynakları getir'e basın.
+Yayın kayıtları uygulama klasöründeki .onco-data/literature.sqlite içinde kalır.
+Birden çok kopya için ONCO_LITERATURE_DB ile aynı veri tabanı yolu kullanılabilir.
+
+Araştırma
+MR modeli bir sınır taslağı üretir. Onaylanan alanın geometrisi taşınım
+simülasyonuna girer. İlaç yayılımı seçilen difüzyon, geçirgenlik ve akış
+parametrelerine bağlı bir senaryodur. Vaka Sonucu ekibin girdiği seçenekleri,
+görüntü bulgularını ve araştırma kaynaklarını bir araya getirir. Kişisel
+tedavi sıralaması için ayrı klinik doğrulama gerekir.
+
+Tanı veya maske olmadan MR inceleme
+1. 3B MR serisini yükleyin. Yükleme bittikten sonra çekim protokolünü seçin.
+2. Beyin FLAIR incelemesi için kafatası çıkarılmış yaklaşık 1 mm izotropik
+   üç boyutlu seriyi seçin. Meme DCE-MR için aynı çekimin kontrast öncesi
+   ve erken sonrası fazlarını açın.
+3. İşaretlenen adaylar kesitlerde ve 3B görünümde ayrı ayrı incelenebilir.
+   Aday bulunmaması klinik dışlama sağlamaz. Uygun olmayan çekim ve eksik
+   veri için inceleme yapılamadı bilgisi gösterilir.
+4. Maskesiz bir MR da Vaka Bilgileri ekranında vakaya bağlanabilir.
+   İşlemin durumu Vaka Sonucu ekranına taşınır.

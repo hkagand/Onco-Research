@@ -1,0 +1,134 @@
+\section{Kaynaklı klinik kanıt ekranı ve ek model karşılaştırması}
+İlk kanıt ekranı primer cerrahi sonrası ilk basamak, FIGO III--IV yüksek
+dereceli seröz over kanseriyle sınırlandı. Bu kapsam, tek bir araştırma
+bağlamında kanıt kartlarının izlenebilirliğini test etmek için seçildi.
+Patoloji, evre ve tedavi bağlamı eksikse kart üretilmez. NCI PDQ'ya
+dayanan referans kemoterapi kartı ve GOG-0218 çalışma bağlamını özetleyen
+bevacizumab kartı eklendi \cite{ovarianpdq,gog0218}. Evre III'te rezidü
+bilgisi eksikse GOG-0218 kartı için bu bilgi istenir. Ekran hastaya özgü
+uygunluk, doz veya tedavi sırası üretmez. MR, RNA-seq ve hücre hattı
+modeli bu kartların seçiminde kullanılmadı.
+
+Paklitaksel araştırmasında Ridge, Random Forest ve XGBoost aynı 472 hattın
+daha önce sabitlenmiş üç tekrarlı beş dış donör katında karşılaştırıldı.
+Her dış eğitim katında ayrı bir donör gruplu doğrulama bölmesiyle model
+ayarı seçildi. En değişken 256 gen ve standardizasyon yalnız ilgili eğitim
+parçasından öğrenildi. Ortalama MAE Ridge için 0,04026, Random Forest için
+0,04111 ve XGBoost için 0,04119 oldu. Spearman sırasıyla 0,342, 0,297 ve
+0,269 bulundu. Ridge üç tekrarın tamamında ağaç modellerinden daha düşük
+MAE verdi. Bu farklar iç değerlendirme sonuçlarıdır ve bağımsız taramada
+bu üç algoritmanın karşılaştırması yapılmadı. Bu deneye dayanarak daha
+önce sabitlenen araştırma modeli değiştirilmedi.
+
+\subsection{Yapılandırılmış moleküler bulgu ve derin sinir ağı}
+Vaka özeti, test türünü, örnek türünü, raporlanan sonucu ve kaynak türünü
+manuel alanlarla kaydeder. Eksik alanlar görünür. Bu kayıt ham RNA-seq veya
+varyant dosyasından otomatik olarak çıkarılmadı. Kanıt kartlarının seçimi
+önceden belirlenen patoloji, evre ve tedavi bağlamı kurallarına dayanır.
+
+Aynı 472 paklitaksel hattı ve 15 dış donör katında, 32, 16 ve 8 birimli üç
+gizli katmandan oluşan bir ReLU ağı Ridge ile tekrar karşılaştırıldı.
+Girdi genleri ve AUC hedefi yalnız eğitim verisinin istatistikleriyle
+standartlaştırıldı. Adam ile öğrenilen ağın L2 cezası (1 veya 10) ve
+eğitim bütçesi (40 veya 80 tur), iç donör ayırımıyla seçildi.
+Ridge için ortalama MAE 0,04026 ve Spearman 0,342 idi.
+MLP için ortalama MAE 0,04221 ve Spearman 0,238 bulundu.
+Bu karşılaştırmada Ridge daha iyi sonuç verdi ve sabit araştırma modeli
+olarak korundu. Sonuçlar bu mimari ve ayar taramasıyla sınırlıdır.
+Bağımsız bir taramada yeni sinir ağının performansı ölçülmedi.
+
+\subsection{Aynı hücre hattında dört ilaç sıralaması}
+GDSC2 yayınlanmış eğri özetlerinde paklitakselin 0,00001--0,01~\uM{}
+pencere uçlarına sahip kayıtlar tarandı. SN-38 için 466, daktinomisin ve
+romidepsin için ayrı ayrı 432 hat paklitakselle örtüştü. Dört ilacın sonuçları
+427 hatta eksiksizdi. Bu panel veri kapsamından türedi. Ortak konsantrasyon
+uçları klinik maruziyeti eşitlemez.
+
+Önceden kaydedilmiş donör katları 427 hatta daraltıldı. Ridge ve 32--16--8
+birimli çok çıktılı MLP, her hat için dört AUC üretti. Her ilaç için ayrı
+eğitim ortalaması sabit referanstı. Ridge'in MAE değeri 0,04510, MLP'nin
+0,04657, referansın 0,04923 oldu. Buna karşılık çift sıralama uyumu
+sırasıyla yüzde 80,33, 79,77 ve 80,55 idi. En düşük AUC'li ilaç 427 hattın
+335'inde romidepsindi. Bu dağılım güçlü bir ilaç ana etkisi oluşturuyor.
+Ridge sayısal tahmini iyileştirdi, ancak aynı hatta ilaçları birbirine göre
+sıralamada referansa karşı tutarlı üstünlük göstermedi. Bu deney GDSC2
+içinde yapıldı ve tedavi kartı sıralamasında kullanılmadı.
+
+\subsection{Yapısal referans ve koşullu hedef doluluğu}
+Paklitaksel ile stabilize mikrotübülün deneysel 6WVR kaydı, yapısal inceleme
+için arayüzden erişilebilir \cite{pdb6wvr}. Kayıt sığır tübülinine aittir.
+Standart gen ekspresyon tablosu bir amino asit dizisi içermez. Hastaya özgü
+bir yapı tahmini için doğrulanmış varyant ve izoform, uygun protein kompleksi
+ve yapısal belirsizlik ayrıca değerlendirilmelidir \cite{alphafoldlimits}.
+
+Kullanıcının verdiği başlangıç serbest sınır konsantrasyonu $C_0$ ve bağlanma
+sabiti $K_d$ ile, taşınım çözümünün son zamanındaki normalize alanı
+$u_i(t)$ için koşullu voksel doluluğu hesaplanır.
+\[
+  C_i = C_0 u_i(t),\qquad F_i = \frac{C_i}{C_i+K_d}.
+\]
+Model, tek tip bağımsız bağlanma yeri ve hızlı denge varsayar. Doluluk
+ortalaması doğrusal olmayan dönüşümden sonra alınır. Hedef bölgesindeki
+serbest konsantrasyonu ölçeklenmiş doku alanına eşitlemek bir senaryo
+varsayımıdır. Vasküler kaynaklar, hücre içi birikim, hedef yoğunluğu,
+bağlanma--taşınım geri beslemesi ve farmakodinamik etki hesaplanmaz
+\cite{penetration}. Voksel min--maks değerleri, parametre belirsizliği
+aralığı veya klinik yanıt olasılığı olarak yorumlanmaz.
+
+\subsection{Bağlanma parametrelerinin duyarlılık aralığı}
+Serbest başlangıç dış konsantrasyonu ve $K_d$ birer aralık olarak
+verilebilir. Sabit taşınım alanında doluluk konsantrasyonla artar ve
+$K_d$ ile azalır. Alt sınır, konsantrasyonun alt ve $K_d$'nin üst ucu;
+üst sınır, konsantrasyonun üst ve $K_d$'nin alt ucu ile hesaplanır.
+Her iki uçta da dönüşüm, maske ortalamasından önce voksel düzeyinde
+uygulanır. Sonuç, seçilen varsayımların duyarlılık zarfıdır.
+
+Polimerleşmiş tübülin bağlanma çalışması deney koşullarına özgü görünür
+bağlanma sabiti bildirir \cite{parness1981}. İnsan meme tümörü
+biyopsisindeki HPLC konsantrasyonu, hedef bölgesindeki serbest bileşik
+yerine toplam doku konsantrasyonunu temsil eder \cite{zasadil2014}.
+Bu iki kaynağın değerleri birleştirilerek hasta parametresi türetilmedi.
+
+\subsection{Paklitaksel deneysel pozunun yeniden yerleştirilmesi}
+6WVR deneysel yapısının B zincirindeki TA1 ligandı referans olarak
+alındı \cite{pdb6wvr}. Kimyasal Bileşen Sözlüğü ile 62 ağır atom
+eşleştirildi. Deneysel ligandın sınır kutusuyla bilinen cep tanımlandı.
+CCD stereokimyası korunarak ligandın bağımsız üç boyutlu başlangıç
+konformeri oluşturuldu. Vina araması rijit protein modelinde yapıldı.
+Ağır atom RMSD'si molekül simetrisi hesaba katılarak sabit protein
+koordinatlarında hesaplandı.
+
+Kısa arama üç tohumun hiçbirinde 2~\AA{} eşiğini sağlamadı.
+Aynı konformerle genişletilmiş arama bir tohumda 1,997~\AA{} ile
+eşik civarında sonuç verdi. Farklı konformerle yapılan daha kapsamlı
+arama üç tohumun hiçbirinde eşiği karşılamadı. Tüm global aramaların
+en iyi Vina skorlu pozunda RMSD 4,288~\AA{} idi. Deneysel pozdan
+başlatılan yerel kontrol 0,151~\AA{} uzaklıktaydı ve global aramalardan
+ayrı tutuldu. Sonuçlar, araştırılan yöntemle pozun güvenilir biçimde
+geri kazanılmadığını gösterir. Doluluk modülünde kullanılan afinite
+parametresi bu skorlardan türetilmedi.
+
+\subsection{Eşit bütçeli konformer ve puanlama denetimi}
+Başlangıç konformerleri 771 ve 1772 sabit arama bütçesinde (exhaustiveness
+16 ve 40.000 değerlendirme sınırı) üç aynı tohumla karşılaştırıldı.
+İki konformerden elde edilen 54 Vina pozunun koordinatları değiştirilmeden
+Vina ve Vinardo ile yeniden puanlandı \cite{vinardo}. İki fonksiyon da
+havuzdaki tek 2~\AA{} sınırı içindeki pozu (1,997~\AA{}) birinci sıraya
+koydu. Konformer 1772 yakın poz üretmedi. Konformer 771 ile doğrudan
+Vinardo araması da üç tohumda eşiği karşılamadı. Bu yapıda yakın aday
+üretiminin iyileştirilmesi, tek başına puanlama işlevi değişikliğinden
+daha çok araştırma gerektirir. Deney, aynı 6WVR kompleksiyle sınırlıdır.
+
+\subsection{Eşit bütçe altında çok konformerli arama}
+Tek konformer (exhaustiveness 16) ve dört konformer (her biri
+exhaustiveness 4) aynı altı yeni Vina tohumunda karşılaştırıldı.
+Her çalıştırmada 40.000 değerlendirme sınırı kullanıldı. Bu tasarım
+eşit nominal arama tavanı sağlar. Gerçek hesaplama süresi ölçüt
+olarak eşitlenmedi. Skor sırasındaki ilk dokuz poz iki kol için
+ayrı tutuldu ve kırpma öncesindeki tüm adaylar da denetlendi.
+
+Tekli kolda 54, çoklu kolda 215 aday poz üretildi. Her iki kolda
+ne en iyi skorlu pozda ne ilk dokuz pozda 2~\AA{} sınırı karşılandı
+(0/6). Kırpılmamış havuz da 2~\AA{} içinde poz içermedi.
+Bu nedenle test edilen arama bütçesinde daha çok başlangıç
+konformeri kullanmak deneysel pozun geri kazanılmasını iyileştirmedi.

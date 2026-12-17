@@ -1,0 +1,118 @@
+# Paklitaksel–mikrotübül yeniden yerleştirme deneyi
+
+Deneysel referans **6WVR yazar zinciri B, TA1**. 62 ağır atom, Kimyasal
+Bileşen Sözlüğü kimlikleriyle eşlendi. Bağlanma kutusu deneysel ligandın
+konumuna göre önceden tanımlandı. Bu nedenle deney bilinen cepte redocking
+yapar. Tüm protein üzerinde bilinmeyen cep araması yapmaz.
+
+Başlangıç konformerleri CCD stereokimyasını koruyarak RDKit ETKDG ile
+üretildi ve MMFF ile iyileştirildi. Deneysel ligand koordinatları ana
+aramaların başlangıcı olarak kullanılmadı. Dört protein zinciri rijit
+tutuldu. Su, nükleotidler, metal ve ligandlar çıkarıldı. En yakın çıkarılan
+kofaktör GDP ile deneysel ligand arasındaki en kısa ağır atom mesafesi 11,05 Å.
+Receptor Meeko ile hazırlandı. Vina sürümü 1.2.7.
+
+RMSD, protein koordinat çerçevesinde ligandın ağır atomlarının konum hatasıdır.
+Atom simetrisi dikkate alınır ve ligandlar yeniden hizalanmaz. 2 Å eşiği bu
+deneyde yakın poz ölçütü olarak kullanıldı. Üç tohum ayrı raporlanır.
+Genişletilmiş arama ilk sonuçlara bakıldıktan sonra yapıldığından bu sonuçlar
+keşif amaçlıdır. Vina skorları deneysel Kd, hedef doluluğu veya tedavi
+etkisi olarak kullanılmaz.
+
+Ayrı bir yerel optimizasyon kontrolü deneysel pozdan başladı ve 0,151 Å
+uzaklıkta kaldı. Bu kontrol, kullanılan rijit modelde deneysel poza yakın
+bir çözümün korunabildiğini gösterir. Bağımsız redocking koşularına dahil değildir.
+
+## Yeniden çalıştırma
+
+1. [6WVR mmCIF](https://files.rcsb.org/download/6WVR.cif) ve
+   [TA1 bileşeni](https://files.rcsb.org/ligands/download/TA1.cif) dosyalarını indir.
+2. Python bağımlılıklarını `docking/requirements.txt` ile kur.
+3. [AutoDock Vina 1.2.7](https://github.com/ccsb-scripps/AutoDock-Vina/releases/tag/v1.2.7)
+   çalıştırılabilir dosyasını platformuna göre indir.
+
+```sh
+bash docking/run_redocking.sh 6WVR.cif TA1.cif /path/to/vina .venv/bin/python docking_output
+```
+
+## Sonuç
+
+Kısa aramada 0/3, genişletilmiş aramada 1/3, yeni konformerle daha kapsamlı
+aramada 0/3 koşu 2 Å eşiğini sağladı. En yakın poz 1,997 Å RMSD verdi.
+Tüm global koşularda en iyi Vina skoruna sahip pozun RMSD'si 4,288 Å idi.
+Dolayısıyla arama ayarları altında deneysel pozu güvenilir biçimde yeniden
+bulma koşulu sağlanmadı. HTML ekranı en iyi skorlu pozu deneysel ligandla
+aynı koordinat çerçevesinde gösterir. İki yapı da SDF olarak indirilebilir.
+
+## Eşit bütçeli konformer ve puanlama kontrolü
+
+Konformer 771 ve 1772, Vina ile aynı 16 exhaustiveness ve en çok 40.000
+değerlendirme bütçesinde tekrar karşılaştırıldı. Her konformer için üç aynı
+arama tohumu kullanıldı. Üretilen 54 pozun koordinatları korunarak Vina ve
+Vinardo ile score-only değerlendirmesi yapıldı. Her iki puanlama fonksiyonu
+da havuzdaki tek 2 Å eşiği içindeki pozu (1,997 Å) ilk sıraya koydu.
+Konformer 1772 eşit bütçede eşiği karşılayan poz üretmedi. Konformer 771 ve
+eşit bütçeyle doğrudan Vinardo araması da üç tohumda eşiği karşılamadı.
+
+Yerel kontrol ve bu deney birlikte, kullanılan koşullarda deneysel poza yakın
+aday üretmenin sınırlayıcı olabileceğini gösterir. Tek protein–ligand örneği
+başka komplekslerde genelleme veya klinik etki kanıtı sağlamaz.
+
+```sh
+bash docking/run_controlled.sh docking_output /path/to/vina .venv/bin/python controlled_output
+```
+
+## Çok konformerli arama ve eşit toplam bütçe
+
+Tek konformer kolunda ETKDG tohumu 771 ve Vina exhaustiveness 16 kullanıldı.
+Çok konformer kolunda dört bağımsız ETKDG başlangıcı (771, 1772, 2749, 3811)
+için dörder arama birimi ayrıldı. Her Vina çalıştırmasında değerlendirme
+üst sınırı 40.000, skor fonksiyonu Vina ve enerji aralığı 5 olarak sabit
+tutuldu. Böylece nominal toplam arama tavanı eşitlendi. Gerçek iş süresi veya
+değerlendirme sayısı eşitlenmedi.
+
+Her iki kol aynı altı Vina tohumunda değerlendirildi. Çok konformerli kolun
+çıktıları birleştirildikten sonra en yüksek skorlu en fazla dokuz poz
+tutuldu. Böylece daha çok poz döndürmenin avantajı birincil performansa
+yansıtılmadı. Birinci poz ve ilk dokuz poz içinde RMSD ≤ 2 Å ayrı izlendi.
+Havuzda gerçekleşen yakın pozun skor nedeniyle elenip elenmediğini görmek
+için ilk dokuzdan önceki aday havuzu da raporlandı. Altı tohum aynı deneysel
+kompleksin tekrarlarıdır. Yeni bir protein veya ligand doğrulaması değildir.
+
+```sh
+.venv/bin/python docking/benchmark_ensemble.py 6WVR.cif TA1.cif /path/to/vina ensemble_output
+```
+
+Altı tohumda tek konformer 54, dört konformer 215 aday poz üretti. Her
+tohum için her iki kolda da skor sırasındaki ilk dokuz poz tutuldu. Ne ilk
+pozda, ne ilk dokuzda, ne de kesilmemiş aday havuzunda 2 Å eşiğinde poz
+bulundu. Bu ayarlarda çeşitlilik yakın poz üretimini iyileştirmedi.
+
+### Second experimental receptor
+
+Download `5SYF.cif` from https://files.rcsb.org/download/5SYF.cif.
+Run `python docking/benchmark_receptors.py 6WVR.cif 5SYF.cif TA1.cif /path/to/vina receptor_test`.
+This pairs the same six search seeds and the same starting ligand across two
+within-structure, ligand-centered redocking tests. Each receptor uses its own
+experimental TA1 reference and box generated by the same rule. Chain context,
+specimen, reconstruction and actual box dimensions differ. See
+`receptor_results/` for pose metrics and preparation metadata.
+
+Add `--common-box` to run the paired sensitivity analysis. The 5SYF
+receptor and reference pose are moved into the 6WVR coordinate frame using
+matched chain B C-alpha atoms from the experimentally observed ligand pocket
+in both structures. Preparation runs on the original inputs before the rigid
+transformation. In common-box mode both arms use the unmodified 6WVR grid
+settings. The 6WVR arm doubles as a reproducibility control.
+See `common_box_results/` for paired pose metrics, source hashes, common grid
+settings, matched anchor residues and the applied rigid transformation.
+
+### Box center and size sensitivity
+
+After creating `common_box_run` with `benchmark_receptors.py --common-box`, run
+`python docking/benchmark_box_geometry.py common_box_run /path/to/vina box_geometry_run`.
+This holds the aligned 5SYF receptor, starting ligand and reference pose fixed.
+It crosses the published common-box center and dimensions with the center and
+dimensions computed from the aligned 5SYF reference. The common-center,
+common-size arm repeats the previous 5SYF control. Results are in
+`box_geometry_results/`.

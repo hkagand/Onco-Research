@@ -1,0 +1,6 @@
+R: 4.5.2
+seeds: 1729, 2819, 4133
+     ../paclitaxel_common_range.csv ../depmap_paclitaxel_expression.csv 
+ "93341016a914071ebda403b92e5d3456"  "55706c9614b4baada76c52fbe5809f49" 
+           ../depmap_unique_ids.csv 
+ "48187dc90ea44229ee02b873ff5a1f2c" 

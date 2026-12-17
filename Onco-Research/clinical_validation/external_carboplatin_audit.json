@@ -1,0 +1,41 @@
+{
+  "calgb_public_geo_samples": 389,
+  "public_platform_files": [
+    {
+      "file": "11154.gz",
+      "samples": 232,
+      "characteristics": [
+        "tissue",
+        "treatment"
+      ],
+      "sha256": "01678a3fb48d07bce86fa9e0a2766e662871883850739cf42bc7464cd70cdc7d"
+    },
+    {
+      "file": "16791.gz",
+      "samples": 157,
+      "characteristics": [
+        "tissue",
+        "treatment"
+      ],
+      "sha256": "b63cc8622f65f3ad08525cf3478e3d4eb426314d60bbb299bdb41bfbcef2c88d"
+    }
+  ],
+  "published_counts_source": "10.1200/OA-26-00101",
+  "idealized_capacity": {
+    "CALGB_40603": {
+      "published_n": 351,
+      "approximate_power_for_10pp": 0.4930501791361304,
+      "detectable_slope_at_80pct_power": 0.14423128513452294
+    },
+    "GeparSixto": {
+      "published_n": 262,
+      "approximate_power_for_10pp": 0.3891954001906093,
+      "detectable_slope_at_80pct_power": 0.16694075979559467
+    },
+    "both_optimistic_ceiling": {
+      "published_n": 613,
+      "approximate_power_for_10pp": 0.7280789794245655,
+      "detectable_slope_at_80pct_power": 0.10913970967445398
+    }
+  }
+}

@@ -1,0 +1,24 @@
+\section{Giriş}
+\subsection{Problem ve araştırma boşluğu}
+Aynı tümör ailesindeki hücre hatları bir ilaca farklı yanıt verebilir. Doku kökeni bu değişkenliğin bir bölümünü açıklarken gen ekspresyonu, benzer doku kökenli örnekleri ayırmaya yarayabilecek moleküler bilgi sağlar \cite{iorio,ccle}. Farklı laboratuvar taramalarında dozlar, deney protokolleri ve yanıt dağılımları değişebildiği için iç doğrulama tek başına genelleme kanıtı oluşturmaz \cite{haverty,sharifi}.
+
+Onco Research bir preklinik araştırma prototipidir. Projenin ana deneyi paklitaksel için hücre hattı RNA-seq verisine dayanır. Görüntüden geometri çıkarımı, koşullu taşınım simülasyonu ve yapısal poz analizi aynı ekranın tamamlayıcı bileşenleridir. Bu bileşenlerin girdileri ve deneysel hedefleri farklıdır. Birlikte sunulmaları, aynı örnekte ortak etiketlerle eğitilmiş bir multimodal model oldukları anlamına gelmez.
+
+\subsection{Amaç ve araştırma sorusu}
+Temel amaç, kanser hücre hattının tedavi öncesi ekspresyon profilinin, doku kökeninin ötesinde, paklitaksel yanıtı hakkında ölçülebilir ve başka bir taramaya aktarılabilir bilgi taşıyıp taşımadığını sınamaktır. İkincil amaç, yapısal yerleştirme ve tümör taşınımı için hangi gözlemlerin ayrıca gerekli olduğunu çalışan bir prototip üzerinde göstermektir.
+
+\subsection{Hipotezler ve ölçülebilir karşılıkları}
+Aşağıdaki hipotezler raporun bu sürümünde, yürütülmüş deneyleri ortak bir araştırma düzenine oturtmak için formülleştirildi. Bunlar geriye dönük raporlama çerçevesidir. Yapı karşılaştırmasının eşikleri ve koşulları ise sonuçlar incelenmeden önce sabitlendi.
+
+\begin{tabularx}{\textwidth}{@{}p{.09\textwidth}YY@{}}
+\toprule
+Hipotez & Beklenen sonuç & Değerlendirme \\
+\midrule
+H1 & RNA-seq kullanan ridge, doku kökeni modeline göre tahmine ek bilgi sağlar. & Donör gruplu iç testte daha düşük MAE ve CTRPv2 dış testinde daha yüksek Spearman korelasyonu. \\
+H2 & Aynı doz penceresi tek başına laboratuvarlar arası sistematik yanıt farkını gidermeye yetmez. & Ortak AUC tanımı altında hata ve ortalama işaretli sapma. Ayrı köprü grubuyla öğrenilen düzeltmenin etkisi. \\
+H3 & İki gizli katmanlı ağ, aynı veri bölmelerinde ridge ile yarışabilir. & Aynı test hatlarında MAE, RMSE ve Spearman karşılaştırması. \\
+H4 & Alternatif deneysel reseptörde arama, deneysel pozun geri kazanılma oranını artırabilir. & Altı eşlenik aramada ilk sırada veya döndürülen pozlar arasında simetri düzeltilmiş ağır atom RMSD'si en çok 2~\AA{} olan tekrar sayısı. \\
+\bottomrule
+\end{tabularx}
+
+H1 için performans, doku referansına göre iyileşme göstermediğinde hipotez desteklenmez. H3 için ağın hata ve sıralama ölçütleri ridge ile birlikte raporlanır. H4 kapsamındaki altı tohum aynı iki yapı üzerindeki arama tekrarlarıdır. Bunlar biyolojik örnek sayısını artırmaz.

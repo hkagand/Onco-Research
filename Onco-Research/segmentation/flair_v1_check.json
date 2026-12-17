@@ -1,0 +1,10 @@
+{
+  "case": "01019",
+  "evaluation": "Excluded from fitting. Previously used by project for imaging.",
+  "predicted_voxels": 117228,
+  "reference_voxels": 161243,
+  "intersection": 90144,
+  "dice": 0.6474210959130394,
+  "sensitivity": 0.5590568272731219,
+  "precision": 0.7689630463711741
+}

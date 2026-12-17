@@ -1,0 +1,13 @@
+source,drug,labels,compound_ids,response_records,cell_lines,eligible_curves,eligible_lines
+CTRPv2,Paclitaxel,paclitaxel,26956,861,843,0,0
+CCLE 2015,Paclitaxel,Paclitaxel,,503,503,,
+gCSI,Paclitaxel,Paclitaxel,,550,,,
+CTRPv2,SN-38,SN-38,375637,732,713,0,0
+CCLE 2015,SN-38,,,0,0,,
+gCSI,SN-38,,,0,,,
+CTRPv2,Dactinomycin,,,0,0,0,0
+CCLE 2015,Dactinomycin,,,0,0,,
+gCSI,Dactinomycin,,,0,,,
+CTRPv2,Romidepsin,,,0,0,0,0
+CCLE 2015,Romidepsin,,,0,0,,
+gCSI,Romidepsin,,,0,,,
